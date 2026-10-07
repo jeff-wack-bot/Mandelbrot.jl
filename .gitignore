@@ -2,3 +2,5 @@
 /docs/Manifest*.toml
 /docs/build/
 /docs/pdfs/
+/docs/src/generated/
+/spiderlab/Manifest*.toml
