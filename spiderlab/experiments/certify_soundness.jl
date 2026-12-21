@@ -21,7 +21,7 @@ function main(pmax)
             for θ in angles
                 ctrue = ComplexF64(reference(θ).c)
                 S = M.standardspider(θ)
-                for _ in 1:k; S = M.spider_map(S); end
+                for _ in 1:k; S = M.spidermap(S); end
                 for c in nuclei
                     v = M.certify(S, c; steps=steps, vkw...)
                     good = abs(c - ctrue) < 1e-9

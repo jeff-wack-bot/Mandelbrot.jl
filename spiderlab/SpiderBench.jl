@@ -13,10 +13,11 @@ using Random
 const M = Mandelbrot
 include(joinpath(@__DIR__, "LegacySpider.jl"))
 include(joinpath(@__DIR__, "UpgradeSpider.jl"))
+include(joinpath(@__DIR__, "Release07Spider.jl"))
 include(joinpath(@__DIR__, "GroundTruth.jl"))
 using .GroundTruth
 
-export LegacySpider, UpgradeSpider, GroundTruth, run_legacy, run_new, classify, reference,
+export LegacySpider, UpgradeSpider, Release07Spider, GroundTruth, run_legacy, run_v07, run_new, classify, reference,
        periodic_angles, preperiodic_angles, family, Row, write_csv, read_csv
 
 #---------------------------------------------------------------------------
@@ -205,6 +206,58 @@ function run_legacy(θ::Rational; maxiter::Int=250, fixindex::Bool=false, tol_ok
                 np = sum(length, S.legs)
                 maxpts = max(maxpts, np)
                 if abs(c - c_last) < 1e-15
+                    converged = true
+                    break
+                end
+                np > maxpoints && error("too many points")
+                c_last = c
+            end
+        catch e
+            row.note = sprint(showerror, e)[1:min(end, 80)]
+            c = complex(NaN, NaN)
+        end
+        pts = sum(length, S.legs)
+        converged
+    end
+    row.time = stats.time; row.bytes = stats.bytes
+    row.iterations = it; row.points = pts; row.maxpoints = maxpts
+    row.finish = stats.value ? "converged" : "maxiter"
+    classify!(row, c, ref; tol_ok=tol_ok)
+    if row.status == "ok" && !stats.value
+        row.note *= " (maxiter)"
+    end
+    return row
+end
+
+"""
+Implementation released in v0.7.0, exactly as `parameter(theta, maxiter)` there
+(relative stopping tolerance 8eps), instrumented.
+"""
+function run_v07(θ::Rational; maxiter::Int=1000, rtol=8 * eps(), tol_ok=1e-10,
+                 maxpoints::Int=20_000_000)
+    ref = reference(θ)
+    row = Row(impl="v0.7.0", angle=string(θ), preperiod=ref.preperiod, period=ref.period)
+    if ref.period > 62 || denominator(θ) > big(2)^62
+        row.status = "exception"; row.note = "Rational{Int} overflow"; return row
+    end
+    θi = Rational{Int}(θ)
+    local c, it, pts, maxpts
+    GC.gc()
+    stats = @timed begin
+        S = Release07Spider.standardspider(θi)
+        c_last = S.legs[2][1] / 2
+        c = c_last
+        it = 0
+        maxpts = sum(length, S.legs)
+        converged = false
+        try
+            for ii in 1:maxiter
+                S = Release07Spider.spidermap(S)
+                it = ii
+                c = S.legs[2][1] / 2
+                np = sum(length, S.legs)
+                maxpts = max(maxpts, np)
+                if abs(c - c_last) <= rtol * max(1, abs(c))
                     converged = true
                     break
                 end

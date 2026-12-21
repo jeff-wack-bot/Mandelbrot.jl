@@ -24,7 +24,7 @@ function dense(P)
     for k in 1:length(P)-1; rec(P[k], P[k+1]); end
     return out
 end
-reference_step(S) = U.spider_map(U.Spider{Float64,Float64}(S.angle, S.orbit, S.kneading_sequence,
+reference_step(S) = U.spidermap(U.Spider{Float64,Float64}(S.angle, S.orbit, S.kneading_sequence,
                                  [dense(P) for P in S.legs], copy(S.feet)); refine=false, prune=false)
 function wronglegs(S, R)
     bad = 0
@@ -45,7 +45,7 @@ for θ in angles, (name, mod) in (("upgrade", U), ("feetfirst", M))
     badsteps = 0; badlegs = 0; feetbad = 0; first = 0
     for it in 1:steps
         R = reference_step(S)
-        S = mod.spider_map(S)
+        S = mod.spidermap(S)
         fm = maximum(abs.(S.feet .- R.feet)) > 1e-8 * max(1, maximum(abs, R.feet))
         b = fm ? 0 : wronglegs(S, R)
         if fm || b > 0

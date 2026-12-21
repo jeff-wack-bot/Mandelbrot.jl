@@ -17,7 +17,7 @@ function histories()
         for (name, kw) in (("new", (;)), ("new-noprune", (prune=false,)), ("new-norefine", (refine=false,)))
             S = M.standardspider(θ)
             for k in 1:400
-                S = try M.spider_map(S; maxpoints=2_000_000, kw...) catch; break end
+                S = try M.spidermap(S; maxpoints=2_000_000, kw...) catch; break end
                 e = Float64(abs(S.feet[2]/2 - ref.c))
                 println(out, "$θ,$name,$k,$e,$(sum(length, S.legs))")
                 e < 1e-15 && break

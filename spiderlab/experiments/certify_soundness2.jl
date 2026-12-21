@@ -27,7 +27,7 @@ function main(pmax, bmax)
             cnt = zeros(Int, 6)
             for θ in periodic_angles(p)
                 ctrue = ComplexF64(reference(θ).c)
-                S = M.standardspider(θ); for _ in 1:k; S = M.spider_map(S); end
+                S = M.standardspider(θ); for _ in 1:k; S = M.spidermap(S); end
                 for c in cands
                     v = M.certify(S, c); good = abs(c - ctrue) < 1e-9
                     cnt[(good ? 0 : 3) + (v === :certified ? 1 : v === :rejected ? 2 : 3)] += 1
@@ -56,7 +56,7 @@ function main(pmax, bmax)
             cnt = zeros(Int, 6)
             for θ in types[t]
                 ctrue = ComplexF64(reference(θ).c)
-                S = M.standardspider(θ); for _ in 1:k; S = M.spider_map(S); end
+                S = M.standardspider(θ); for _ in 1:k; S = M.spidermap(S); end
                 for c in cands
                     v = M.certify(S, c); good = abs(c - ctrue) < 1e-9
                     cnt[(good ? 0 : 3) + (v === :certified ? 1 : v === :rejected ? 2 : 3)] += 1

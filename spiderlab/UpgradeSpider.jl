@@ -760,4 +760,8 @@ function parameter(theta::Rational, max_iter::Int=1000; kwargs...)
     return spider_solve(theta; maxiter=max_iter, kwargs...).c
 end
 
+
+# not part of the copy: the package renamed spider_map to spidermap in v0.7.0
+const spidermap = spider_map
+
 end
