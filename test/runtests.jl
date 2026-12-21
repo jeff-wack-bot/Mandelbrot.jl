@@ -49,6 +49,8 @@ using Test
         @test lands(1 // 6, 0.0 + 1.0im)
         @test lands(5 // 12, -1.5436890126920764 + 0.0im)
         @test lands(9 // 56, -0.10109636384562216 + 0.9562865108091415im)
+
+        include("testspider.jl")
     end
 
 end

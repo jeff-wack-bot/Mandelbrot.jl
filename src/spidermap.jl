@@ -782,23 +782,38 @@ function spider_solve(S::Spider{T,L}; maxiter::Int=2000, tol::Real=8 * eps(T), p
 end
 
 """
-    parameter(S0::Spider, max_iter::Int; kwargs...)
-    parameter(theta::Rational, max_iter::Int=1000; kwargs...)
+    parameter(S0::Spider, max_iter::Int; rtol = 8eps(), kwargs...)
+    parameter(theta::Rational, max_iter::Int = 1000; rtol = 8eps(), kwargs...)
 
-Computes the parameter (center) of a hyperbolic component using the spider algorithm
-described in [Hubbard_Schleicher_1995](@cite). For a preperiodic angle the result is
-the corresponding Misiurewicz parameter.
+For a given external angle θ, iteratively apply the spider map described in
+[Hubbard_Schleicher_1995](@cite) and return the critical value c.
 
-Keyword arguments are passed to [`spider_solve`](@ref); for example
+When θ is periodic, c is the center of the corresponding hyperbolic component. When θ
+is preperiodic, c is the corresponding Misiurewicz parameter.
+
+`rtol` is the relative stopping tolerance of the spider iteration. Other keyword
+arguments are passed to [`Mandelbrot.spider_solve`](@ref); for example
 `parameter(1//7; feet=BigFloat)` returns the parameter in extended precision.
 
-# References
-- [Hubbard_Schleicher_1995](@cite): The spider algorithm
+# Examples
+```julia
+julia> parameter(1//7, 1000)
+-0.1225611668766532 + 0.7448617666197447im
+```
 """
 function parameter(S::Spider, max_iter::Int; kwargs...)
-    return spider_solve(S; maxiter=max_iter, kwargs...).c
+    return _parameter(S, S.angle, max_iter; kwargs...)
 end
 
-function parameter(theta::Rational, max_iter::Int=1000; kwargs...)
-    return spider_solve(theta; maxiter=max_iter, kwargs...).c
+function parameter(theta::Rational, max_iter::Int = 1000; kwargs...)
+    return _parameter(theta, theta, max_iter; kwargs...)
+end
+
+function _parameter(x, angle, max_iter; rtol::Union{Real,Nothing} = nothing, kwargs...)
+    tol = rtol === nothing ? () : (tol = rtol,)
+    r = spider_solve(x; maxiter = max_iter, tol..., kwargs...)
+    if !r.converged
+        @warn "The spider algorithm did not converge in $max_iter iterations; returning the last iterate." angle
+    end
+    return r.c
 end
