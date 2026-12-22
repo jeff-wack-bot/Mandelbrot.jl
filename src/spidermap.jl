@@ -93,10 +93,15 @@ function spidermap(S::Spider; R = 1.0e6)
         end
     end
 
+    # The chords of the lifted legs may cross even though the true lifts do not.
+    separate!(newLegs)
+
+    # Prune one leg at a time against the current state of the others: each removal is an
+    # isotopy that avoids the feet and the other legs, so the legs stay disjoint.
     for ii in 1:n
         others = [k for k in 1:n if k != ii]
         obs = newfeet[others]
-        prune!(newLegs[ii], obs)
+        prune!(newLegs[ii], obs, newLegs[others])
     end
 
     for leg in newLegs

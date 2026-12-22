@@ -49,6 +49,27 @@ using Test
         @test lands(1 // 6, 0.0 + 1.0im)
         @test lands(5 // 12, -1.5436890126920764 + 0.0im)
         @test lands(9 // 56, -0.10109636384562216 + 0.9562865108091415im)
+
+        # the legs of every iterate are disjoint, i.e. each iterate is again a spider
+        # (pruning and chord lifts used to make legs cross, e.g. for 35/93 after 6 steps)
+        function legscross(S)
+            for i in eachindex(S.legs), j in (i + 1):length(S.legs)
+                Li, Lj = S.legs[i], S.legs[j]
+                for s in 1:(length(Li) - 1), t in 1:(length(Lj) - 1)
+                    Mandelbrot.crosses_properly(Li[s], Li[s + 1], Lj[t], Lj[t + 1]) && return true
+                end
+            end
+            return false
+        end
+        for theta in (35 // 93, 16 // 127, 32 // 127, 89 // 255, 16 // 63)
+            S = Mandelbrot.standardspider(theta)
+            ok = true
+            for _ in 1:30
+                S = Mandelbrot.spidermap(S)
+                ok &= !legscross(S)
+            end
+            @test ok
+        end
     end
 
 end
