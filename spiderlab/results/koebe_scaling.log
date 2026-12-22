@@ -1,0 +1,98 @@
+┌ Warning: orbit angles of 1//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 140737488355327//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 9223372036854775807//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 46912496118443//281474976710655 are only 1.065814103640154e-14 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1024819115206086201//6148914691236517205 are only 1.6263032587282567e-19 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 70368744177664//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 4611686018427387904//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+cusp      p= 4 ok=true  certified                    err=1.30e-78 true=1.30e-78 inr=1.10e-02 t=0.000s
+cusp      p= 8 ok=true  certified                    err=2.09e-78 true=2.09e-78 inr=1.54e-03 t=0.000s
+cusp      p=12 ok=true  certified                    err=3.03e-78 true=3.03e-78 inr=4.65e-04 t=0.000s
+cusp      p=16 ok=true  certified                    err=1.30e-78 true=1.30e-78 inr=1.98e-04 t=0.000s
+cusp      p=20 ok=true  certified                    err=2.01e-79 true=2.01e-79 inr=1.01e-04 t=0.001s
+cusp      p=24 ok=true  certified                    err=5.48e-79 true=5.48e-79 inr=5.87e-05 t=0.001s
+cusp      p=28 ok=true  certified                    err=1.36e-78 true=1.36e-78 inr=3.70e-05 t=0.001s
+cusp      p=32 ok=true  certified                    err=2.60e-78 true=2.60e-78 inr=2.48e-05 t=0.001s
+cusp      p=40 ok=true  certified                    err=7.31e-79 true=7.31e-79 inr=1.27e-05 t=0.002s
+cusp      p=48 ok=true  certified                    err=2.09e-79 true=2.09e-79 inr=7.35e-06 t=0.001s
+cusp      p=64 ok=true  certified                    err=4.19e-80 true=4.19e-80 inr=3.10e-06 t=0.002s
+tip       p= 4 ok=true  certified                    err=1.48e-78 true=1.48e-78 inr=1.24e-04 t=0.000s
+tip       p= 8 ok=true  certified                    err=1.14e-77 true=1.14e-77 inr=1.72e-09 t=0.000s
+tip       p=12 ok=true  certified                    err=2.68e-78 true=2.68e-78 inr=2.63e-14 t=0.000s
+tip       p=16 ok=true  certified                    err=1.01e-77 true=1.01e-77 inr=4.01e-19 t=0.000s
+tip       p=20 ok=true  certified                    err=6.06e-78 true=6.06e-78 inr=6.12e-24 t=0.000s
+tip       p=24 ok=true  certified                    err=5.52e-78 true=5.52e-78 inr=9.34e-29 t=0.001s
+tip       p=28 ok=true  certified                    err=2.36e-78 true=2.36e-78 inr=1.43e-33 t=0.001s
+tip       p=32 ok=true  certified                    err=3.10e-78 true=3.10e-78 inr=2.18e-38 t=0.001s
+tip       p=40 ok=true  certified                    err=1.13e-77 true=1.13e-77 inr=5.06e-48 t=0.001s
+tip       p=48 ok=true  certified                    err=8.93e-79 true=8.93e-79 inr=1.18e-57 t=0.001s
+tip       p=64 ok=true  certified                    err=1.39e-78 true=1.37e-78 inr=6.43e-77 t=0.001s
+approx16  p= 4 ok=true  certified                    err=8.92e-78 true=8.92e-78 inr=1.06e-03 t=0.000s
+approx16  p= 8 ok=true  certified                    err=7.79e-78 true=7.79e-78 inr=8.80e-07 t=0.000s
+approx16  p=12 ok=true  certified                    err=5.02e-78 true=5.02e-78 inr=8.81e-10 t=0.001s
+approx16  p=16 ok=true  certified                    err=6.01e-78 true=6.01e-78 inr=8.61e-13 t=0.001s
+approx16  p=20 ok=true  certified                    err=7.50e-78 true=7.50e-78 inr=8.41e-16 t=0.001s
+approx16  p=24 ok=true  certified                    err=4.55e-78 true=4.55e-78 inr=8.21e-19 t=0.001s
+approx16  p=28 ok=true  certified                    err=4.74e-78 true=4.74e-78 inr=8.02e-22 t=0.001s
+approx16  p=32 ok=true  certified                    err=1.35e-78 true=1.35e-78 inr=7.83e-25 t=0.001s
+approx16  p=40 ok=true  certified                    err=4.07e-78 true=4.07e-78 inr=7.47e-31 t=0.002s
+approx16  p=48 ok=true  certified                    err=6.46e-77 true=6.46e-77 inr=7.12e-37 t=0.003s
+approx16  p=64 ok=true  certified                    err=6.03e-77 true=6.03e-77 inr=6.48e-49 t=0.006s
+approx14  p= 4 ok=true  certified                    err=8.51e-78 true=8.51e-78 inr=1.06e-03 t=0.000s
+approx14  p= 8 ok=true  certified                    err=5.00e-78 true=5.00e-78 inr=8.80e-08 t=0.000s
+approx14  p=12 ok=true  certified                    err=7.06e-78 true=7.06e-78 inr=1.07e-11 t=0.000s
+approx14  p=16 ok=true  certified                    err=6.55e-78 true=6.55e-78 inr=1.29e-15 t=0.001s
+approx14  p=20 ok=true  certified                    err=3.84e-78 true=3.84e-78 inr=1.57e-19 t=0.001s
+approx14  p=24 ok=true  certified                    err=6.30e-78 true=6.30e-78 inr=1.90e-23 t=0.001s
+approx14  p=28 ok=true  certified                    err=2.72e-78 true=2.72e-78 inr=2.30e-27 t=0.001s
+approx14  p=32 ok=true  certified                    err=2.39e-78 true=2.39e-78 inr=2.79e-31 t=0.002s
+approx14  p=40 ok=true  certified                    err=6.83e-78 true=6.83e-78 inr=4.09e-39 t=0.002s
+approx14  p=48 ok=true  certified                    err=7.06e-79 true=7.06e-79 inr=6.00e-47 t=0.003s
+approx14  p=64 ok=true  certified                    err=1.19e-77 true=1.19e-77 inr=1.29e-62 t=0.004s
+random    p= 4 ok=true  certified                    err=9.01e-78 true=9.01e-78 inr=1.06e-03 t=0.000s
+random    p= 4 ok=true  certified                    err=6.15e-78 true=6.15e-78 inr=1.47e-02 t=0.000s
+random    p= 4 ok=true  certified                    err=1.48e-78 true=1.48e-78 inr=1.24e-04 t=0.000s
+random    p= 8 ok=true  certified                    err=1.05e-77 true=1.05e-77 inr=8.80e-07 t=0.000s
+random    p= 8 ok=true  certified                    err=4.55e-78 true=4.55e-78 inr=3.93e-06 t=0.000s
+random    p= 8 ok=true  certified                    err=1.33e-77 true=1.33e-77 inr=1.08e-05 t=0.000s
+random    p=12 ok=true  certified                    err=4.40e-78 true=4.40e-78 inr=1.82e-11 t=0.001s
+random    p=12 ok=true  certified                    err=3.85e-78 true=3.85e-78 inr=2.87e-08 t=0.001s
+random    p=12 ok=true  certified                    err=6.10e-78 true=6.10e-78 inr=1.41e-08 t=0.000s
+random    p=16 ok=true  certified                    err=1.36e-77 true=1.36e-77 inr=2.25e-12 t=0.001s
+random    p=16 ok=true  certified                    err=4.04e-78 true=4.04e-78 inr=6.81e-12 t=0.001s
+random    p=16 ok=true  certified                    err=7.83e-78 true=7.83e-78 inr=1.67e-06 t=0.001s
+random    p=20 ok=true  certified                    err=1.57e-78 true=1.57e-78 inr=5.68e-11 t=0.001s
+random    p=20 ok=true  certified                    err=2.91e-78 true=2.91e-78 inr=7.14e-14 t=0.001s
+random    p=20 ok=true  certified                    err=6.04e-78 true=6.04e-78 inr=7.89e-12 t=0.001s
+random    p=24 ok=true  certified                    err=1.25e-77 true=1.25e-77 inr=3.25e-15 t=0.001s
+random    p=24 ok=true  certified                    err=3.41e-78 true=3.41e-78 inr=3.20e-16 t=0.001s
+random    p=24 ok=true  certified                    err=4.84e-78 true=4.84e-78 inr=7.20e-16 t=0.001s
+random    p=28 ok=true  certified                    err=3.66e-78 true=3.66e-78 inr=8.05e-17 t=0.001s
+random    p=28 ok=true  certified                    err=6.84e-78 true=6.84e-78 inr=5.06e-19 t=0.001s
+random    p=28 ok=true  certified                    err=1.86e-78 true=1.86e-78 inr=2.40e-17 t=0.001s
+random    p=32 ok=true  certified                    err=6.45e-78 true=6.45e-78 inr=2.04e-22 t=0.003s
+random    p=32 ok=true  certified                    err=2.73e-78 true=2.73e-78 inr=8.30e-21 t=0.001s
+random    p=32 ok=true  certified                    err=7.44e-78 true=7.44e-78 inr=1.02e-16 t=0.002s
+random    p=40 ok=true  certified                    err=7.14e-78 true=7.14e-78 inr=6.68e-30 t=0.003s
+random    p=40 ok=true  certified                    err=6.80e-78 true=6.80e-78 inr=2.17e-20 t=0.001s
+random    p=40 ok=true  certified                    err=1.19e-77 true=1.19e-77 inr=4.47e-23 t=0.004s
+random    p=48 ok=true  certified                    err=1.17e-77 true=1.17e-77 inr=2.09e-29 t=0.005s
+random    p=48 ok=true  certified                    err=6.60e-78 true=6.60e-78 inr=2.62e-32 t=0.002s
+random    p=48 ok=true  certified                    err=3.41e-78 true=3.41e-78 inr=2.47e-35 t=0.003s
+random    p=64 ok=true  certified                    err=5.93e-78 true=5.93e-78 inr=4.56e-39 t=0.006s
+random    p=64 ok=true  certified                    err=4.96e-78 true=4.96e-78 inr=2.51e-39 t=0.004s
+random    p=64 ok=true  certified                    err=1.03e-77 true=1.03e-77 inr=1.27e-38 t=0.005s
+doubling  p= 4 ok=true  certified                    err=6.15e-78 true=6.15e-78 inr=1.47e-02 t=0.000s
+doubling  p= 8 ok=true  certified                    err=1.46e-77 true=1.46e-77 inr=3.24e-03 t=0.000s
+doubling  p=16 ok=true  certified                    err=3.52e-78 true=3.52e-78 inr=6.97e-04 t=0.000s
+doubling  p=32 ok=true  certified                    err=1.86e-77 true=1.86e-77 inr=1.49e-04 t=0.001s
+doubling  p=64 ok=true  certified                    err=2.75e-77 true=2.75e-77 inr=3.20e-05 t=0.001s

@@ -1,0 +1,7 @@
+c=0 (period 1 center) as period 3        ok=false  degenerate: f^i(0) = 0 for some i < p
+c=-1 (period 2 center) as period 4       ok=false  degenerate: f^i(0) = 0 for some i < p
+c=i (Misiurewicz point) as period 3      ok=false  no trapping box found
+c=0.3+0.5i (outside M) as period 4       ok=false  no trapping box found
+c=1/4 (cusp) as period 1                 ok=false  no trapping box found
+airplane center as period 6              ok=false  cannot exclude period 3 (f^3(Z) meets Z)
+rabbit center + 0.05 as period 3         ok=false  no trapping box found
