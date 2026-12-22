@@ -1,0 +1,12 @@
+cusp p=8 depth12 iterations=952 err=1.6993703090227368e-15 time=0.37s
+cusp p=8 depth40 iterations=952 err=1.6993703090227368e-15 time=0.26s
+cusp p=10 depth12 iterations=1468 err=2.350214755897463e-15 time=0.02s
+cusp p=10 depth40 iterations=1468 err=2.350214755897463e-15 time=0.02s
+cusp p=12 depth12 iterations=20000 err=0.0027782831229642866 time=0.37s
+cusp p=12 depth40 iterations=2095 err=2.962383877544034e-15 time=0.04s
+cusp p=16 depth12 iterations=20000 err=0.34342892401057645 time=0.61s
+cusp p=16 depth40 iterations=3664 err=4.815148738346003e-15 time=0.11s
+cusp p=20 depth12 iterations=20000 err=0.3442913619468832 time=0.98s
+cusp p=20 depth40 iterations=5605 err=6.371531560492682e-15 time=0.26s
+cusp p=32 depth12 iterations=20000 err=0.6184769999761559 time=3.07s
+cusp p=32 depth40 iterations=13035 err=4.545661430959972e-14 time=1.75s
