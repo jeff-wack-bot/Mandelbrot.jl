@@ -2,6 +2,7 @@
 # every step is compared with one step of the unrefined, unpruned shoulder-first map applied
 # to the same spider with densified legs. v0.7.0 stores legs foot -> shoulder; they are
 # reversed for the comparison.
+#
 # Usage: julia --project=spiderlab spiderlab/experiments/lift_correctness_v07.jl [steps]
 include(joinpath(@__DIR__, "..", "SpiderBench.jl")); using .SpiderBench
 using Mandelbrot
@@ -20,8 +21,15 @@ function dense(P)
     for k in 1:length(P)-1; rec(P[k], P[k+1]); end
     return out
 end
-shoulderfirst(S7) = [reverse(leg) for leg in S7.legs]
-feet(S7) = [leg[1] for leg in S7.legs]
+# v0.7.0 lets foot 1 drift from 0 by rounding (2(u-1) with u = 1 - eps); the critical
+# foot is pinned to -2 regardless. Pin foot 1 to 0 as well, otherwise the reference
+# propagates the drift into the critical foot (-2 + 1e-8) and every step "fails".
+function shoulderfirst(S7)
+    L = [reverse(leg) for leg in S7.legs]
+    L[1][end] = 0
+    return L
+end
+feet(S7) = (F = [leg[1] for leg in S7.legs]; F[1] = 0; F)
 reference_step(S7) = U.spidermap(U.Spider{Float64,Float64}(S7.angle, S7.orbit, S7.kneading_sequence,
                                  [dense(P) for P in shoulderfirst(S7)], feet(S7)); refine=false, prune=false)
 function wronglegs(S7, R)

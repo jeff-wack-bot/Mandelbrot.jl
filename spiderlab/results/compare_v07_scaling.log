@@ -1,0 +1,154 @@
+cusp 4 v0.7.0:ok/238  current-f64:ok/2  current-bigfeet:ok/2
+cusp 6 v0.7.0:ok/536  current-f64:ok/2  current-bigfeet:ok/2
+cusp 8 v0.7.0:ok/952  current-f64:ok/2  current-bigfeet:ok/2
+cusp 10 v0.7.0:ok/1000  current-f64:ok/2  current-bigfeet:ok/2
+cusp 12 v0.7.0:wrong/1000  current-f64:ok/2  current-bigfeet:ok/2
+cusp 16 v0.7.0:wrong/1000  current-f64:ok/2  current-bigfeet:ok/2
+cusp 20 v0.7.0:wrong/1000  current-f64:ok/2  current-bigfeet:ok/2
+cusp 24 v0.7.0:wrong/1000  current-f64:ok/2  current-bigfeet:ok/2
+cusp 28 v0.7.0:wrong/1000  current-f64:ok/3  current-bigfeet:ok/2
+cusp 32 v0.7.0:wrong/1000  current-f64:ok/3  current-bigfeet:ok/2
+cusp 40 v0.7.0:wrong/1000  current-f64:ok/5  current-bigfeet:ok/2
+cusp 48 v0.7.0:wrong/1000  current-f64:ok/5  current-bigfeet:ok/2
+cusp 64 v0.7.0:exception/0  current-f64:wrong/2000  current-bigfeet:ok/4
+tip 4 v0.7.0:ok/24  current-f64:ok/2  current-bigfeet:ok/2
+tip 6 v0.7.0:ok/25  current-f64:ok/2  current-bigfeet:ok/2
+tip 8 v0.7.0:ok/24  current-f64:ok/2  current-bigfeet:ok/2
+tip 10 v0.7.0:ok/24  current-f64:ok/2  current-bigfeet:ok/2
+tip 12 v0.7.0:ok/24  current-f64:ok/2  current-bigfeet:ok/2
+tip 16 v0.7.0:unresolved/21  current-f64:unresolved/2  current-bigfeet:ok/2
+tip 20 v0.7.0:unresolved/21  current-f64:unresolved/2  current-bigfeet:ok/2
+tip 24 v0.7.0:unresolved/25  current-f64:unresolved/25  current-bigfeet:ok/2
+tip 28 v0.7.0:unresolved/23  current-f64:unresolved/22  current-bigfeet:ok/2
+tip 32 v0.7.0:unresolved/19  current-f64:unresolved/18  current-bigfeet:ok/65
+tip 40 v0.7.0:unresolved/11  current-f64:unresolved/10  current-bigfeet:ok/81
+tip 48 v0.7.0:unresolved/3  current-f64:unresolved/2  current-bigfeet:ok/97
+tip 64 v0.7.0:exception/0  current-f64:unresolved/2  current-bigfeet:ok/127
+approx16 4 v0.7.0:ok/91  current-f64:ok/2  current-bigfeet:ok/2
+approx16 6 v0.7.0:ok/102  current-f64:ok/2  current-bigfeet:ok/2
+approx16 8 v0.7.0:ok/105  current-f64:ok/2  current-bigfeet:ok/2
+approx16 10 v0.7.0:ok/103  current-f64:ok/4  current-bigfeet:ok/4
+approx16 12 v0.7.0:ok/101  current-f64:ok/9  current-bigfeet:ok/9
+approx16 16 v0.7.0:ok/100  current-f64:ok/22  current-bigfeet:ok/22
+approx16 20 v0.7.0:ok/100  current-f64:ok/32  current-bigfeet:ok/32
+approx16 24 v0.7.0:unresolved/100  current-f64:unresolved/58  current-bigfeet:ok/58
+approx16 28 v0.7.0:unresolved/100  current-f64:unresolved/72  current-bigfeet:ok/72
+approx16 32 v0.7.0:unresolved/100  current-f64:unresolved/82  current-bigfeet:ok/82
+approx16 40 v0.7.0:unresolved/100  current-f64:unresolved/99  current-bigfeet:ok/101
+approx16 48 v0.7.0:unresolved/100  current-f64:unresolved/99  current-bigfeet:ok/505
+approx16 64 v0.7.0:exception/0  current-f64:unresolved/99  current-bigfeet:ok/505
+approx14 4 v0.7.0:ok/92  current-f64:ok/2  current-bigfeet:ok/2
+approx14 6 v0.7.0:ok/65  current-f64:ok/4  current-bigfeet:ok/4
+approx14 8 v0.7.0:ok/62  current-f64:ok/4  current-bigfeet:ok/4
+approx14 10 v0.7.0:ok/63  current-f64:ok/4  current-bigfeet:ok/4
+approx14 12 v0.7.0:ok/63  current-f64:ok/8  current-bigfeet:ok/8
+approx14 16 v0.7.0:ok/63  current-f64:ok/25  current-bigfeet:ok/25
+approx14 20 v0.7.0:unresolved/63  current-f64:unresolved/33  current-bigfeet:ok/33
+approx14 24 v0.7.0:unresolved/63  current-f64:unresolved/41  current-bigfeet:ok/41
+approx14 28 v0.7.0:unresolved/63  current-f64:unresolved/61  current-bigfeet:ok/49
+approx14 32 v0.7.0:unresolved/63  current-f64:unresolved/62  current-bigfeet:ok/57
+approx14 40 v0.7.0:unresolved/63  current-f64:unresolved/62  current-bigfeet:ok/168
+approx14 48 v0.7.0:unresolved/63  current-f64:unresolved/62  current-bigfeet:ok/200
+approx14 64 v0.7.0:exception/0  current-f64:unresolved/62  current-bigfeet:ok/264
+random 4 v0.7.0:ok/91  current-f64:ok/2  current-bigfeet:ok/2
+random 4 v0.7.0:ok/92  current-f64:ok/2  current-bigfeet:ok/2
+random 4 v0.7.0:ok/24  current-f64:ok/2  current-bigfeet:ok/2
+random 4 v0.7.0:ok/91  current-f64:ok/2  current-bigfeet:ok/2
+random 4 v0.7.0:ok/240  current-f64:ok/2  current-bigfeet:ok/2
+random 6 v0.7.0:ok/89  current-f64:ok/2  current-bigfeet:ok/2
+random 6 v0.7.0:ok/65  current-f64:ok/2  current-bigfeet:ok/2
+random 6 v0.7.0:ok/159  current-f64:ok/2  current-bigfeet:ok/2
+random 6 v0.7.0:ok/123  current-f64:ok/2  current-bigfeet:ok/2
+random 6 v0.7.0:ok/102  current-f64:ok/2  current-bigfeet:ok/2
+random 8 v0.7.0:ok/93  current-f64:ok/2  current-bigfeet:ok/2
+random 8 v0.7.0:ok/67  current-f64:ok/3  current-bigfeet:ok/3
+random 8 v0.7.0:ok/974  current-f64:ok/2  current-bigfeet:ok/2
+random 8 v0.7.0:ok/105  current-f64:ok/2  current-bigfeet:ok/2
+random 8 v0.7.0:ok/106  current-f64:ok/2  current-bigfeet:ok/2
+random 10 v0.7.0:ok/85  current-f64:ok/4  current-bigfeet:ok/4
+random 10 v0.7.0:ok/140  current-f64:ok/3  current-bigfeet:ok/3
+random 10 v0.7.0:ok/180  current-f64:ok/2  current-bigfeet:ok/2
+random 10 v0.7.0:ok/92  current-f64:ok/2  current-bigfeet:ok/2
+random 10 v0.7.0:ok/81  current-f64:ok/2  current-bigfeet:ok/2
+random 12 v0.7.0:ok/55  current-f64:ok/2  current-bigfeet:ok/2
+random 12 v0.7.0:ok/143  current-f64:ok/3  current-bigfeet:ok/3
+random 12 v0.7.0:ok/77  current-f64:ok/3  current-bigfeet:ok/3
+random 12 v0.7.0:ok/110  current-f64:ok/2  current-bigfeet:ok/2
+random 12 v0.7.0:ok/95  current-f64:ok/4  current-bigfeet:ok/4
+random 16 v0.7.0:ok/87  current-f64:ok/6  current-bigfeet:ok/6
+random 16 v0.7.0:ok/90  current-f64:ok/11  current-bigfeet:ok/11
+random 16 v0.7.0:ok/113  current-f64:ok/9  current-bigfeet:ok/9
+random 16 v0.7.0:ok/92  current-f64:ok/2  current-bigfeet:ok/2
+random 16 v0.7.0:ok/63  current-f64:ok/9  current-bigfeet:ok/9
+random 20 v0.7.0:ok/103  current-f64:ok/11  current-bigfeet:ok/11
+random 20 v0.7.0:ok/86  current-f64:ok/13  current-bigfeet:ok/13
+random 20 v0.7.0:ok/116  current-f64:ok/15  current-bigfeet:ok/15
+random 20 v0.7.0:ok/195  current-f64:ok/7  current-bigfeet:ok/7
+random 20 v0.7.0:ok/176  current-f64:ok/2  current-bigfeet:ok/2
+random 24 v0.7.0:ok/152  current-f64:ok/15  current-bigfeet:ok/15
+random 24 v0.7.0:ok/85  current-f64:ok/10  current-bigfeet:ok/10
+random 24 v0.7.0:unresolved/88  current-f64:unresolved/8  current-bigfeet:ok/8
+random 24 v0.7.0:ok/96  current-f64:ok/14  current-bigfeet:ok/14
+random 24 v0.7.0:unresolved/97  current-f64:ok/8  current-bigfeet:ok/8
+random 28 v0.7.0:unresolved/88  current-f64:unresolved/20  current-bigfeet:ok/20
+random 28 v0.7.0:unresolved/46  current-f64:unresolved/10  current-bigfeet:ok/10
+random 28 v0.7.0:unresolved/60  current-f64:unresolved/2  current-bigfeet:ok/2
+random 28 v0.7.0:unresolved/66  current-f64:unresolved/7  current-bigfeet:ok/7
+random 28 v0.7.0:unresolved/85  current-f64:unresolved/15  current-bigfeet:ok/15
+random 32 v0.7.0:ok/645  current-f64:ok/46  current-bigfeet:ok/46
+random 32 v0.7.0:unresolved/183  current-f64:unresolved/16  current-bigfeet:ok/16
+random 32 v0.7.0:unresolved/84  current-f64:unresolved/15  current-bigfeet:ok/15
+random 32 v0.7.0:unresolved/92  current-f64:unresolved/12  current-bigfeet:ok/12
+random 32 v0.7.0:unresolved/51  current-f64:unresolved/2  current-bigfeet:ok/2
+random 40 v0.7.0:unresolved/65  current-f64:unresolved/18  current-bigfeet:ok/18
+random 40 v0.7.0:unresolved/76  current-f64:unresolved/16  current-bigfeet:ok/16
+random 40 v0.7.0:unresolved/135  current-f64:unresolved/22  current-bigfeet:ok/22
+random 40 v0.7.0:unresolved/78  current-f64:unresolved/14  current-bigfeet:ok/14
+random 40 v0.7.0:unresolved/94  current-f64:unresolved/24  current-bigfeet:ok/24
+random 48 v0.7.0:unresolved/242  current-f64:unresolved/33  current-bigfeet:ok/33
+random 48 v0.7.0:unresolved/130  current-f64:unresolved/30  current-bigfeet:ok/30
+random 48 v0.7.0:unresolved/94  current-f64:unresolved/18  current-bigfeet:ok/18
+random 48 v0.7.0:unresolved/76  current-f64:unresolved/18  current-bigfeet:ok/18
+random 48 v0.7.0:unresolved/60  current-f64:unresolved/15  current-bigfeet:ok/15
+random 64 v0.7.0:exception/0  current-f64:unresolved/131  current-bigfeet:ok/16
+random 64 v0.7.0:exception/0  current-f64:unresolved/152  current-bigfeet:ok/35
+random 64 v0.7.0:exception/0  current-f64:unresolved/181  current-bigfeet:ok/22
+random 64 v0.7.0:exception/0  current-f64:unresolved/164  current-bigfeet:ok/44
+random 64 v0.7.0:exception/0  current-f64:unresolved/73  current-bigfeet:ok/22
+doubling 4 v0.7.0:ok/92  current-f64:ok/2  current-bigfeet:ok/2
+doubling 8 v0.7.0:ok/174  current-f64:ok/2  current-bigfeet:ok/2
+doubling 16 v0.7.0:ok/313  current-f64:ok/2  current-bigfeet:ok/2
+doubling 32 v0.7.0:ok/574  current-f64:ok/46  current-bigfeet:ok/46
+doubling 64 v0.7.0:exception/0  current-f64:ok/100  current-bigfeet:ok/100
+┌ Warning: orbit angles of 1//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 140737488355327//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 140737488355327//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 9223372036854775807//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 9223372036854775807//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 46912496118443//281474976710655 are only 1.065814103640154e-14 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 46912496118443//281474976710655 are only 1.065814103640154e-14 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1024819115206086201//6148914691236517205 are only 1.6263032587282567e-19 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1024819115206086201//6148914691236517205 are only 1.6263032587282567e-19 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 70368744177664//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 70368744177664//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 4611686018427387904//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 4611686018427387904//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725

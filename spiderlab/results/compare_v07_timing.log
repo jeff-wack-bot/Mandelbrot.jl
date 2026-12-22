@@ -1,0 +1,45 @@
+cusp      p= 8 v0.7.0           ok           it= 952  0.0074 s     18.61 MB  pts=24
+cusp      p= 8 current-f64      ok           it=   2  0.0003 s      0.21 MB  pts=16
+cusp      p= 8 current-bigfeet  ok           it=   2  0.0006 s      0.74 MB  pts=16
+cusp      p=16 v0.7.0           wrong        it=1000  0.0305 s     71.57 MB  pts=48
+cusp      p=16 current-f64      ok           it=   2  0.0006 s      0.73 MB  pts=32
+cusp      p=16 current-bigfeet  ok           it=   2  0.0012 s      1.96 MB  pts=32
+cusp      p=32 v0.7.0           wrong        it=1000  0.1865 s    290.35 MB  pts=96
+cusp      p=32 current-f64      ok           it=   3  0.0018 s      2.91 MB  pts=64
+cusp      p=32 current-bigfeet  ok           it=   2  0.0033 s      5.83 MB  pts=64
+tip       p= 8 v0.7.0           ok           it=  24  0.0003 s      0.56 MB  pts=24
+tip       p= 8 current-f64      ok           it=   2  0.0002 s      0.21 MB  pts=16
+tip       p= 8 current-bigfeet  ok           it=   2  0.0005 s      0.62 MB  pts=16
+tip       p=16 v0.7.0           unresolved   it=  21  0.0008 s      1.85 MB  pts=48
+tip       p=16 current-f64      unresolved   it=   2  0.0005 s      0.68 MB  pts=32
+tip       p=16 current-bigfeet  ok           it=   2  0.0010 s      1.58 MB  pts=32
+tip       p=32 v0.7.0           unresolved   it=  19  0.0026 s      5.83 MB  pts=102
+tip       p=32 current-f64      unresolved   it=  18  0.0018 s      3.28 MB  pts=69
+tip       p=32 current-bigfeet  ok           it=  65  0.0594 s     86.55 MB  pts=67
+approx16  p= 8 v0.7.0           ok           it= 105  0.0009 s      2.11 MB  pts=24
+approx16  p= 8 current-f64      ok           it=   2  0.0003 s      0.22 MB  pts=16
+approx16  p= 8 current-bigfeet  ok           it=   2  0.0006 s      0.71 MB  pts=16
+approx16  p=16 v0.7.0           ok           it= 100  0.0056 s     11.48 MB  pts=56
+approx16  p=16 current-f64      ok           it=  22  0.0012 s      1.90 MB  pts=38
+approx16  p=16 current-bigfeet  ok           it=  22  0.0117 s     17.29 MB  pts=38
+approx16  p=32 v0.7.0           unresolved   it= 100  0.0398 s     71.79 MB  pts=172
+approx16  p=32 current-f64      unresolved   it=  82  0.0078 s      9.99 MB  pts=143
+approx16  p=32 current-bigfeet  ok           it=  82  0.0928 s    133.18 MB  pts=143
+approx14  p= 8 v0.7.0           ok           it=  62  0.0010 s      1.84 MB  pts=27
+approx14  p= 8 current-f64      ok           it=   4  0.0003 s      0.29 MB  pts=19
+approx14  p= 8 current-bigfeet  ok           it=   4  0.0010 s      1.50 MB  pts=19
+approx14  p=16 v0.7.0           ok           it=  63  0.0039 s      7.92 MB  pts=64
+approx14  p=16 current-f64      ok           it=  25  0.0013 s      1.95 MB  pts=49
+approx14  p=16 current-bigfeet  ok           it=  25  0.0102 s     18.69 MB  pts=49
+approx14  p=32 v0.7.0           unresolved   it=  63  0.0208 s     37.01 MB  pts=178
+approx14  p=32 current-f64      unresolved   it=  62  0.0059 s      7.65 MB  pts=144
+approx14  p=32 current-bigfeet  ok           it=  57  0.0641 s     92.51 MB  pts=144
+doubling  p= 8 v0.7.0           ok           it= 174  0.0015 s      3.46 MB  pts=24
+doubling  p= 8 current-f64      ok           it=   2  0.0002 s      0.23 MB  pts=16
+doubling  p= 8 current-bigfeet  ok           it=   2  0.0008 s      0.78 MB  pts=16
+doubling  p=16 v0.7.0           ok           it= 313  0.0102 s     22.39 MB  pts=48
+doubling  p=16 current-f64      ok           it=   2  0.0006 s      0.72 MB  pts=33
+doubling  p=16 current-bigfeet  ok           it=   2  0.0013 s      1.96 MB  pts=33
+doubling  p=32 v0.7.0           ok           it= 574  0.0748 s    136.39 MB  pts=96
+doubling  p=32 current-f64      ok           it=  46  0.0044 s      6.05 MB  pts=64
+doubling  p=32 current-bigfeet  ok           it=  46  0.0264 s     43.60 MB  pts=64
