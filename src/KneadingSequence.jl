@@ -80,10 +80,17 @@ function KneadingSequence(angle)
 end
 
 # I don't like how this 'bakes in' *2
+# The angle doubling map θ ↦ 2θ mod 1. A vector is treated as a finite set of angles: its
+# image is the sorted vector of the doubled angles.
+doubling(angle) = angle * 2 % 1
+doubling(angles::AbstractVector) = sort!(doubling.(angles))
+
 """
     orbit(θ::Rational)
+    orbit(A::Vector{<:Rational})
 
 Return the orbit of the angle `θ` under doubling ``θ ↦ 2θ`` mod 1, as a `Sequence`.
+A (sorted) vector of angles is treated as a set, and its orbit is a `Sequence` of sets.
 
 # Examples
 ```jldoctest
@@ -96,7 +103,7 @@ function orbit(angle::T) where {T}
 
     while !(angle in items)
         push!(items, angle)
-        angle = angle * 2 % 1
+        angle = doubling(angle)
     end
 
     preperiod = findall(x -> x == angle, items)[1] - 1
