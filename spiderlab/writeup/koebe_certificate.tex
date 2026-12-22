@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Disk}{D}
+
+\title{A Koebe certificate for centers of hyperbolic components\\ of the Mandelbrot set}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a number $\tilde c$ that is supposed to approximate the center of a hyperbolic
+component of period $p$ of the Mandelbrot set, we show how a short computation in interval
+arithmetic can prove three things: that $\tilde c$ lies in a hyperbolic component $W$ of
+period exactly $p$, that $W$ contains an explicit disk around $\tilde c$, and that the center
+of $W$ lies within an explicit distance of $\tilde c$. The proof uses only the contraction
+mapping theorem, the implicit function theorem, the theorem of Douady and Hubbard that the
+multiplier map of a hyperbolic component is a conformal isomorphism onto the unit disk, and
+the Koebe quarter and growth theorems. It does not use any theory of the basins of Newton's
+method: how $\tilde c$ was found does not matter. It also does not tell us \emph{which}
+component of period $p$ we are in; we explain what is missing for that at the end.
+\end{abstract}
+
+\section{Setting and the facts we use}
+
+For $c \in \C$ let $f_c(z) = z^2 + c$, and write $f_c^{n}$ for the $n$-th iterate. The only
+critical point of $f_c$ is $0$. A periodic orbit $z_0 \mapsto z_1 \mapsto \cdots \mapsto
+z_{p-1} \mapsto z_0$ of exact period $p$ has \emph{multiplier}
+\[
+  (f_c^{p})'(z_0) = \prod_{i=0}^{p-1} f_c'(z_i) = \prod_{i=0}^{p-1} 2 z_i
+\]
+by the chain rule. The product does not depend on which point of the orbit we start from.
+The orbit is \emph{attracting} if its multiplier has absolute value less than $1$.
+
+\begin{definition}[Milnor {\cite[\S6]{MilnorOrbits}}]
+A \emph{hyperbolic component of period $p$} is a connected component of the open set of
+parameters $c$ for which $f_c$ has an attracting orbit of exact period $p$.
+\end{definition}
+
+For $c$ in such a component $W$, the attracting orbit of period $p$ is unique
+\cite[\S6]{MilnorOrbits}. (The reason is Fatou's theorem: every attracting orbit attracts a
+critical point \cite[Thm.~6.6]{MilnorDOCV}, and $f_c$ has only one.) So the \emph{multiplier
+map}
+\[
+  \rho_W : W \to \D, \qquad \rho_W(c) = \text{multiplier of the attracting orbit of } f_c,
+\]
+is well defined. Here $\D$ is the open unit disk. We write $\rho$ for $\rho_W$.
+
+\begin{fact}[Douady--Hubbard; Milnor {\cite[Thm.~6.5]{MilnorOrbits}}]\label{fact:DH}
+$\rho : W \to \D$ is a conformal isomorphism, i.e.\ a holomorphic bijection (its inverse is
+then holomorphic too).
+\end{fact}
+
+The \emph{center} of $W$ is $c_0 = \rho^{-1}(0)$. Since the multiplier is $\prod 2z_i$, it
+vanishes exactly when $0$ is on the orbit, i.e.\ when $f_{c_0}^{p}(0) = 0$. So the centers of
+period-$p$ components are roots of the polynomial $c \mapsto f_c^{p}(0)$; these are what the
+spider algorithm and Newton's method compute.
+
+A holomorphic function on $\D$ is \emph{univalent} if it is injective. Let $\Disk(a,r)$ be
+the open disk of center $a$ and radius $r$.
+
+\begin{fact}[Koebe]\label{fact:koebe}
+Let $g : \D \to \C$ be univalent. Then
+\begin{enumerate}
+  \item (quarter theorem) $g(\D) \supset \Disk\bigl(g(0), |g'(0)|/4\bigr)$;
+  \item (growth theorem) $|g(\zeta) - g(0)| \le |g'(0)|\, \dfrac{|\zeta|}{(1-|\zeta|)^2}$ for
+  all $\zeta \in \D$.
+\end{enumerate}
+\end{fact}
+
+These are usually stated for the class $S$ of univalent $f$ with $f(0) = 0$ and $f'(0) = 1$:
+then $f(\D) \supset \Disk(0, 1/4)$ and $|f(\zeta)| \le |\zeta|/(1-|\zeta|)^2$. Complete proofs
+for $S$, starting from the area theorem, are in \cite[Thms.~6.5 and 6.9]{Cheraghi}; see also
+\cite{Duren}. Fact~\ref{fact:koebe} follows by applying them to $f = (g - g(0))/g'(0)$, which
+is in $S$. (Note $g'(0) \ne 0$ because $g$ is injective.)
+
+\section{Step 1: a trapping box}
+
+The first step proves that $\tilde c$ is in some hyperbolic component of period $p$, and
+locates the attracting orbit.
+
+\begin{lemma}\label{lem:contraction}
+Let $K \subset \C$ be compact and convex, let $g$ be holomorphic on a neighbourhood of $K$, and
+suppose that
+\[
+  g(K) \subset K \qquad\text{and}\qquad |g'(z)| \le k \text{ for all } z \in K,
+\]
+for some $k < 1$. Then $g$ has exactly one fixed point $z^*$ in $K$, and $|g'(z^*)| \le k$.
+\end{lemma}
+
+\begin{proof}
+For $z, u \in K$ the segment from $u$ to $z$ lies in $K$ (convexity), so
+\[
+  |g(z) - g(u)| = \Bigl| \int_0^1 g'\bigl(u + t(z-u)\bigr)(z-u)\, dt \Bigr| \le k\,|z-u|.
+\]
+Thus $g$ is a contraction of the complete metric space $K$ into itself, and the contraction
+mapping theorem gives a unique fixed point. The bound on $g'(z^*)$ holds because $z^* \in K$.
+\end{proof}
+
+In practice $K$ is a closed square $Q$, because that is the shape interval arithmetic works
+with. We apply the lemma to $g = f_{\tilde c}^{p}$.
+
+\begin{proposition}\label{prop:trap}
+Let $Q$ be a closed square with $f_{\tilde c}^{p}(Q) \subset Q$ and
+$|(f_{\tilde c}^{p})'| \le k < 1$ on $Q$, and let $z^*$ be the fixed point from
+Lemma~\ref{lem:contraction}. Let $Z$ be any set containing $z^*$, and suppose that
+$f_{\tilde c}^{d}(Z) \cap Z = \emptyset$ for every proper divisor $d$ of $p$. Then the orbit
+of $z^*$ under $f_{\tilde c}$ is an attracting orbit of exact period $p$, with multiplier
+$w = (f_{\tilde c}^{p})'(z^*)$. In particular $\tilde c$ lies in a hyperbolic component $W$
+of period $p$, and $\rho_W(\tilde c) = w$.
+\end{proposition}
+
+\begin{proof}
+Since $f^{p}(z^*) = z^*$, the exact period $q$ of $z^*$ divides $p$. If $q < p$, then $q$ is a
+proper divisor of $p$ and $z^* = f^{q}(z^*) \in f^{q}(Z) \cap Z$, which is empty. So $q = p$.
+The multiplier of the orbit is $(f^{p})'(z^*) = w$, and $|w| \le k < 1$.
+\end{proof}
+
+A convenient choice for $Z$ is a small square around $z^*$: since $z^* = f^{p}(z^*)$, the point
+$z^*$ lies in $f^{p}(Q)$, in $f^{p}(f^{p}(Q))$, and so on, and these sets shrink quickly
+towards $z^*$.
+
+\section{Step 2: the derivative of the multiplier}
+
+To apply Koebe's theorems at $\tilde c$ we need $\rho'(\tilde c)$. Write
+$F(z, c) = f_c^{p}(z)$, a polynomial in $z$ and $c$, and use subscripts for partial
+derivatives.
+
+\begin{lemma}\label{lem:rhoprime}
+In the situation of Proposition~\ref{prop:trap},
+\[
+  \rho'(\tilde c) = F_{zz}\, \frac{F_c}{1 - F_z} + F_{zc},
+\]
+where all partial derivatives are evaluated at $(z^*, \tilde c)$.
+\end{lemma}
+
+\begin{proof}
+Let $H(z, c) = F(z, c) - z$. Then $H(z^*, \tilde c) = 0$ and $H_z(z^*, \tilde c) = w - 1 \ne 0$.
+By the holomorphic implicit function theorem there is a holomorphic function $z(c)$, defined
+near $\tilde c$, with $z(\tilde c) = z^*$ and $F(z(c), c) = z(c)$. By continuity, for $c$
+close to $\tilde c$ we still have $|F_z(z(c), c)| < 1$ and $f_c^{d}(z(c)) \ne z(c)$ for the
+proper divisors $d$ of $p$. So $z(c)$ lies on an attracting orbit of exact period $p$. By
+uniqueness this is the attracting orbit, and
+\[
+  \rho(c) = F_z(z(c), c) \qquad \text{for } c \text{ near } \tilde c.
+\]
+Differentiating $F(z(c), c) = z(c)$ gives $F_z z' + F_c = z'$, so $z' = F_c/(1 - F_z)$.
+Differentiating $\rho(c) = F_z(z(c), c)$ gives $\rho' = F_{zz} z' + F_{zc}$.
+\end{proof}
+
+The partial derivatives are computed by a recursion. Let $F_n(z, c) = f_c^{n}(z)$, so that
+$F_0 = z$ and $F_{n+1} = F_n^2 + c$. Differentiating,
+\begin{align*}
+  \partial_z F_{n+1} &= 2 F_n\, \partial_z F_n, &
+  \partial_z^2 F_{n+1} &= 2 (\partial_z F_n)^2 + 2 F_n\, \partial_z^2 F_n, \\
+  \partial_c F_{n+1} &= 2 F_n\, \partial_c F_n + 1, &
+  \partial_c \partial_z F_{n+1} &= 2\, \partial_c F_n\, \partial_z F_n + 2 F_n\, \partial_c\partial_z F_n,
+\end{align*}
+starting from $\partial_z F_0 = 1$ and $\partial_z^2 F_0 = \partial_c F_0 = \partial_c\partial_z F_0 = 0$.
+Then $F = F_p$.
+
+We do not know $z^*$ exactly, only that it lies in a small square $Z$. Interval arithmetic
+evaluates the formulas above for \emph{all} $z \in Z$ at once and returns boxes guaranteed to
+contain every value; in particular they contain the values at $z^*$. From those boxes we read
+off numbers $\omega, \delta_-, \delta_+$ with
+\begin{equation}\label{eq:bounds}
+  |w| \le \omega < 1, \qquad 0 < \delta_- \le |\rho'(\tilde c)| \le \delta_+ .
+\end{equation}
+
+\section{Step 3: Koebe}
+
+\begin{theorem}\label{thm:main}
+Suppose $\tilde c$ lies in a hyperbolic component $W$ with center $c_0$, and that $w =
+\rho(\tilde c)$ and $\rho'(\tilde c)$ satisfy \eqref{eq:bounds}. Then
+\begin{enumerate}
+  \item[(a)] $W \supset \Disk(\tilde c, R)$ with $R = \dfrac{1 - \omega^2}{4\,\delta_+}$;
+  \item[(b)] $|c_0 - \tilde c| \le E$ with $E = \dfrac{\omega(1+\omega)}{(1-\omega)\,\delta_-}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\varphi = \rho^{-1} : \D \to W$. By Fact~\ref{fact:DH} it is univalent with image $W$.
+To move $\tilde c$ to the center of the disk, precompose with the disk automorphism
+\[
+  M(\zeta) = \frac{\zeta + w}{1 + \bar w \zeta}, \qquad M(0) = w, \quad M(-w) = 0, \quad
+  M'(0) = 1 - |w|^2 .
+\]
+Then $G = \varphi \circ M : \D \to W$ is univalent and onto $W$, with $G(0) = \varphi(w) =
+\tilde c$. Since $\varphi'(\rho(\tilde c)) = 1/\rho'(\tilde c)$, the chain rule gives
+\[
+  |G'(0)| = \frac{1 - |w|^2}{|\rho'(\tilde c)|} .
+\]
+(a) By the quarter theorem, $W = G(\D) \supset \Disk(\tilde c, |G'(0)|/4)$, and
+$|G'(0)|/4 \ge (1-\omega^2)/(4\delta_+) = R$.
+
+(b) The center is $c_0 = \varphi(0) = G(-w)$. By the growth theorem with $\zeta = -w$,
+\[
+  |c_0 - \tilde c| \le \frac{1 - |w|^2}{|\rho'(\tilde c)|} \cdot \frac{|w|}{(1-|w|)^2}
+  = \frac{|w|\,(1 + |w|)}{(1 - |w|)\,|\rho'(\tilde c)|} .
+\]
+The function $t \mapsto t(1+t)/(1-t)$ is increasing on $[0, 1)$, so the right-hand side is at
+most $E$.
+\end{proof}
+
+\begin{corollary}
+If moreover $E < R$, then $c_0$ is the only center of any hyperbolic component in the disk
+$\Disk(\tilde c, R)$.
+\end{corollary}
+
+\begin{proof}
+Different hyperbolic components are disjoint (two components of the same period are by
+definition; for different periods, the attracting orbit is unique). Every point of
+$\Disk(\tilde c, R)$ is in $W$, and $W$ has only one center.
+\end{proof}
+
+\begin{example}[period 2]
+If $f_c$ has the orbit $z_1 \leftrightarrow z_2$ of period 2, then $z_1, z_2$ are the roots of
+$\bigl(f_c^2(z) - z\bigr)/\bigl(f_c(z) - z\bigr) = z^2 + z + c + 1$, so $z_1 z_2 = c + 1$ and
+$\rho(c) = 4 z_1 z_2 = 4(c + 1)$. The component is the disk $W = \Disk(-1, 1/4)$ with center
+$c_0 = -1$. For $\tilde c = -1 + h$ we have $w = 4h$ and $\rho' = 4$. Theorem~\ref{thm:main}
+gives $R = (1 - 16|h|^2)/16$: Koebe loses a factor of about $4$ against the true inradius
+$1/4 - |h|$. It also gives $E = |h|(1+4|h|)/(1-4|h|)$, which is $|h|$ to first order, so it is
+sharp to first order. The computations in Section~\ref{sec:numerics} show the same behaviour:
+the bound $E$ agrees with the true distance $|c_0 - \tilde c|$ to several digits.
+\end{example}
+
+\section{How the computation is made rigorous}
+
+All inequalities used above are checked with ball arithmetic (Arb \cite{Arb}). An operation on
+boxes returns a box that contains every possible exact result for inputs in the given boxes.
+Rounding errors are included. The prototype \texttt{koebe\_certify} (file
+\texttt{spiderlab/KoebeCertificate.jl}) does the following, given $\tilde c$ and $p$.
+\begin{enumerate}
+  \item Choose a square $Q$ around $f_{\tilde c}^{p}(0)$. This choice is heuristic and plays
+  no role in the proof: half-side $1/(4|a|)$ with $a = \prod_{i=1}^{p-1} 2 f_{\tilde c}^{i}(0)$,
+  halved until step 2 succeeds.
+  \item Check $f_{\tilde c}^{p}(Q) \subset Q$ and $|(f_{\tilde c}^{p})'| < 1$ on $Q$
+  (Lemma~\ref{lem:contraction}).
+  \item Replace $Q$ by $Z = f^{p}(f^{p}(\cdots f^{p}(Q)))$, which still contains $z^*$, and
+  check $f^{d}(Z) \cap Z = \emptyset$ for the proper divisors $d$ of $p$
+  (Proposition~\ref{prop:trap}).
+  \item Enclose $w$ and $\rho'(\tilde c)$ over $Z$ (Lemma~\ref{lem:rhoprime}) and read off
+  $\omega, \delta_\pm$.
+  \item Return $R$ rounded down and $E$ rounded up (Theorem~\ref{thm:main}).
+\end{enumerate}
+If any check fails, nothing is claimed.
+
+\section{What is not proved: which component}
+
+Theorem~\ref{thm:main} proves that there is a center of exact period $p$ within $E$ of
+$\tilde c$, and that it is isolated. It does not prove that this is the center we asked the
+spider algorithm for, i.e.\ the center of the component whose root is the landing point of
+the parameter ray of angle $\theta$. Several components have the same period (for example
+those of $1/7$ and $3/7$, both of period 3), and the certificate cannot tell them apart.
+
+What would settle this is Thurston rigidity, in the form proved by Hubbard and Schleicher.
+For periodic $\theta$ the spider map has a unique fixed point \cite[Thm.~7.7]{HS}. At that
+fixed point the parameter has a superattracting orbit, and the external ray of angle
+$2^{j-1}\theta$ lands at the root of the $j$-th Fatou component of that orbit
+\cite[Prop.~4.2]{HS}. So it would suffice to check, for the certified center $c_0$, that the
+spider whose feet are the orbit of $0$ under $f_{c_0}$ is mapped to itself, up to homotopy
+relative to the feet, by one step of the spider map. Making that check rigorous needs two
+things the current code does not have. The orientation tests must be decided exactly or by
+interval arithmetic, and the homotopy classes of the legs must be compared by an invariant
+that is complete (reduced words in the free group, rather than winding numbers). We have not
+done this, and we have not checked the precise statement against \cite{HS} beyond the two
+results quoted.
+
+\begin{remark}[termination]
+The checks in Steps 1--3 are strict inequalities that hold at the center itself (there
+$w = 0$, and a small square around $0$ is mapped into itself, because $f_{c_0}^{p}(z)$ is close
+to a multiple of $z^2$ near 0). So one expects them to succeed once $\tilde c$ is close enough
+to $c_0$. The spider iterates converge to $c_0$ \cite[Thm.~5.1]{HS}. Hence certifying the
+spider's current guess every few iterations should eventually succeed, with or without
+Newton's method. We have not turned this into a proof (it needs an argument that the
+interval enclosures converge as the boxes shrink). Section~\ref{sec:numerics} shows it
+happening.
+\end{remark}
+
+\section{Numerical results}\label{sec:numerics}
+
+All runs compare against independent reference centers. These were computed by tracing the
+parameter ray and then Newton's method in 256-bit arithmetic, polished to 640 bits
+(\texttt{spiderlab/GroundTruth.jl}). Scripts and data are in \texttt{spiderlab/experiments/koebe\_sweep.jl}
+and \texttt{spiderlab/results/koebe\_*}.
+\begin{itemize}
+  \item All 983 periodic angles of period $\le 10$, with $\tilde c$ from the spider algorithm
+  with a Newton finish in double precision: all certified. In every case the true distance
+  $|c_0 - \tilde c|$ is at most $E$, and in fact equal to $E$ to the printed precision. Median
+  time 0.2\,ms per certificate.
+  \item Families of angles up to period 64 (near the cusp, near $c = -2$, approximating the
+  Misiurewicz points $i$ and $-0.228 + 1.115i$, the period-doubling cascade, and random
+  angles), with $\tilde c$ computed in 256-bit arithmetic: 82 of 82 certified, every bound
+  holds. $E$ is about $10^{-77}$ in all of them, set by the 256-bit precision of $\tilde c$. $R$ ranges down to $6\times10^{-77}$ (the component of period 64 next to $c=-2$), where $E < R$ still holds.
+  \item Without Newton's method: for every periodic angle of period $\le 8$, and for three
+  families at periods 9--12, the plain spider iterate $c_k$ was certified after a median of 12
+  (period 3) to 64 (period 12) iterations, at most 417.
+  \item Candidates that must not be certified were rejected: the centers of periods 1 and 2
+  offered as period 3 and 4, the Misiurewicz point $i$, a point outside $M$, the cusp $1/4$,
+  the airplane center offered as period 6 (rejected by the exact-period check), and a point at
+  distance $0.05$ from the rabbit center.
+\end{itemize}
+For all 487 periodic angles of period $\le 9$, with $\tilde c$ the reference center, $R$ was $1/8$ of the size estimate $1/|\beta\lambda^2|$
+commonly used in Mandelbrot software. We observed this numerically and have not derived it.
+
+\begin{thebibliography}{9}
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic}, IEEE Trans.\ Comput.\ 66 (2017), 1281--1292.
+\bibitem{Cheraghi} D.~Cheraghi, \emph{Geometric complex analysis}, lecture notes, Imperial
+  College London, 2016, Chapter 6: Growth and distortion estimates.
+  \url{https://www.ma.imperial.ac.uk/~dcheragh/Teaching/2016-F-GCA/2016-F-GCA-Ch6.pdf}
+\bibitem{Duren} P.~L.~Duren, \emph{Univalent Functions}, Springer, 1983.
+\bibitem{HS} J.~H.~Hubbard and D.~Schleicher, \emph{The spider algorithm}, in: Complex
+  Dynamical Systems, Proc.\ Sympos.\ Appl.\ Math.\ 49, AMS, 1994, 155--180.
+\bibitem{MilnorDOCV} J.~Milnor, \emph{Dynamics in one complex variable: introductory lectures},
+  Stony Brook preprint 1990/5, \texttt{arXiv:math/9201272}.
+\bibitem{MilnorOrbits} J.~Milnor, \emph{Periodic orbits, external rays and the Mandelbrot set:
+  an expository account}, Ast\'erisque 261 (2000), 277--333, \texttt{arXiv:math/9905169}.
+\end{thebibliography}
+
+\end{document}
