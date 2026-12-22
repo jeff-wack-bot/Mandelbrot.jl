@@ -1,0 +1,1 @@
+Dict{Tuple{Symbol, Bool}, Int64}((:undecided, 0) => 39, (:interior, 1) => 1226, (:exterior, 0) => 3886)  total time 211.9s

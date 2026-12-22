@@ -1,0 +1,31 @@
+cusp      p=10 interior certified=true  address certified  7.2s
+cusp      p=12 interior certified=true  address certified  2.2s
+cusp      p=16 interior certified=true  address certified  0.9s
+cusp      p=20 interior certified=true  address certified  3.1s
+cusp      p=24 interior certified=true  address certified  1.3s
+cusp      p=32 interior certified=true  address certified  4.6s
+cusp      p=40 interior certified=true  address certified  3.4s
+tip       p=10 interior certified=true  address certified  6.4s
+tip       p=12 interior certified=true  address certified  8.5s
+tip       p=16 interior certified=true  address certified  5.6s
+tip       p=20 interior certified=true  address certified  7.4s
+tip       p=24 interior certified=true  address certified  7.2s
+tip       p=32 interior certified=true  address certified  10.7s
+tip       p=40 interior certified=true  address certified  16.4s
+approx16  p=10 interior certified=true  address certified  0.1s
+approx16  p=12 interior certified=true  address certified  0.0s
+approx16  p=16 interior certified=true  address certified  0.5s
+approx16  p=20 interior certified=true  address certified  0.9s
+FAIL 2796203//16777215 AddressResult(:interior, period 24, 1 —1//3→ 3 —1//2→ 5 —1//2→ 7 —1//2→ 9 —1//2→ 11 —1//2→ 13 —1//2→ 15 —1//2→ 17 —1//2→ 19 —1//2→ 21 —1//2→ 23 —1//2→ 24 (NOT certified), θ = 932068//5592405, "no candidate angle certified; best guess shown")
+approx16  p=24 interior certified=false no candidate angle certified; best guess shown  96.5s
+FAIL 715827883//4294967295 AddressResult(:interior, period 32, 1 —1//3→ 3 —1//2→ 5 —1//2→ 7 —1//2→ 9 —1//2→ 11 —1//2→ 13 —1//2→ 15 —1//2→ 17 —1//2→ 19 —1//2→ 21 —1//2→ 23 —1//2→ 25 —1//2→ 27 —1//2→ 29 —1//2→ 31 —1//2→ 32 (NOT certified), θ = 715827884//4294967295, "no candidate angle certified; best guess shown")
+approx16  p=32 interior certified=false no candidate angle certified; best guess shown  168.6s
+FAIL 61083979321//366503875925 AddressResult(:interior, period 40, 1 —1//3→ 3 —1//2→ 5 —1//2→ 7 —1//2→ 9 —1//2→ 11 —1//2→ 13 —1//2→ 15 —1//2→ 17 —1//2→ 19 —1//2→ 21 —1//2→ 23 —1//2→ 25 —1//2→ 27 —1//2→ 29 —1//2→ 31 —1//2→ 33 —1//2→ 35 —1//2→ 37 —1//2→ 39 —1//2→ 40 (NOT certified), θ = 183251937964//1099511627775, "no candidate angle certified; best guess shown")
+approx16  p=40 interior certified=false no candidate angle certified; best guess shown  277.3s
+random    p=10 interior certified=true  address certified  0.0s
+random    p=12 interior certified=true  address certified  0.0s
+random    p=16 interior certified=true  address certified  0.5s
+random    p=20 interior certified=true  address certified  0.9s
+random    p=24 interior certified=true  address certified  1.2s
+random    p=32 interior certified=true  address certified  2.2s
+random    p=40 interior certified=true  address certified  4.2s

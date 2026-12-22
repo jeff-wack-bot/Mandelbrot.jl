@@ -8,8 +8,8 @@
 #   2. W contains the disk D(c̃, inradius);
 #   3. the center c₀ of W (the unique c ∈ W with f_c^p(0) = 0) satisfies |c₀ - c̃| ≤ err.
 #
-# Step 1 uses the contraction mapping theorem on a square box Q around the critical value
-# of f^p, steps 2 and 3 use the Koebe quarter theorem and the growth theorem applied to the
+# Step 1 uses the contraction mapping theorem on a disk around the critical value of f^p
+# (or around a given point of the cycle), steps 2 and 3 use the Koebe quarter theorem and the growth theorem applied to the
 # inverse of the multiplier map (Douady–Hubbard). The derivation is in
 # spiderlab/writeup/koebe_certificate.tex. Nothing here identifies *which* period-p
 # component W is; that needs a combinatorial check (see the writeup).
@@ -27,7 +27,7 @@ struct KoebeResult
     err::BigFloat             # |c₀ - c̃| ≤ err
     inradius::BigFloat        # D(c̃, inradius) ⊂ W
     w_upper::BigFloat         # |ρ(c̃)| ≤ w_upper, ρ = multiplier of the attracting cycle
-    box_radius::BigFloat      # half-side of the trapping box that worked
+    box_radius::BigFloat      # radius of the trapping disk that worked
 end
 
 failure(reason, p, c) = KoebeResult(false, reason, p, c, big(NaN), big(NaN), big(NaN), big(NaN))
@@ -76,13 +76,15 @@ proper_divisors(p::Int) = [d for d in 1:(p-1) if p % d == 0]
     koebe_certify(c̃, p; prec, shrink=20, tries=60)
 
 Try to certify that c̃ lies in a hyperbolic component W of exact period p, and bound the
-distance from c̃ to the center of W and from c̃ to the boundary of W. Returns a
+distance from c̃ to the center of W and from c̃ to the boundary of W. The trapping disk is
+centered at f^p(0) (good near the center of W) unless `center`, a point near the attracting
+cycle, is given; where the box is centered is a heuristic and does not affect the proof. Returns a
 [`KoebeResult`](@ref); when `ok` is false, `reason` says which step failed (nothing is
 claimed then).
 """
 function koebe_certify(c̃::Complex, p::Int; prec::Int=max(128, 3p + 64,
                        c̃ isa Complex{BigFloat} ? precision(real(c̃)) + 64 : 0),
-                       shrink::Int=20, tries::Int=60)
+                       shrink::Int=20, tries::Int=60, center=nothing)
     p >= 1 || throw(ArgumentError("period must be positive"))
     cb = setprecision(BigFloat, prec) do
         Complex{BigFloat}(c̃)
@@ -103,27 +105,50 @@ function koebe_certify(c̃::Complex, p::Int; prec::Int=max(128, 3p + 64,
     r = setprecision(BigFloat, prec) do
         1 / (4 * abs(a))
     end
+    if center !== nothing
+        # Away from the center of W the critical value is no longer near the attracting
+        # cycle: put the box around a point z of the cycle instead (e.g. from Newton's
+        # method), with half-side about (1 - |ρ|)/|(f^p)''(z)|, where (f^p)' ≤ (1+|ρ|)/2.
+        zt, r = setprecision(BigFloat, prec) do
+            z0 = Complex{BigFloat}(center)
+            z = z0; d = one(z0); dd = zero(z0)
+            for _ in 1:p
+                dd = 2 * d^2 + 2 * z * dd
+                d = 2 * z * d
+                z = z^2 + cb
+            end
+            z0, max(1 - abs(d), BigFloat(2)^(-prec ÷ 2)) / (2 * abs(dd) + 1)
+        end
+    end
 
-    # Step 1: a box Q with f^p(Q) ⊂ Q and |(f^p)'| ≤ k < 1 on Q.
+    # Step 1: a disk D = D(m, r) that f^p maps into itself, with |(f^p)'| ≤ K < 1 on D.
+    # By the mean value inequality, |f^p(z) - m| ≤ |f^p(m) - m| + K|z - m| on D, so
+    # e + K r ≤ r (e an upper bound of |f^p(m) - m|) gives f^p(D) ⊂ D; K is bounded over
+    # the box of half-side r around m, which contains D. (A box Q with f^p(Q) ⊂ Q tested in
+    # rectangular ball arithmetic fails once |ρ| > 1/√2: f^p rotates by arg ρ and the
+    # bounding rectangle of the image of a square is up to √2 times larger.)
+    mball = Acb(real(zt), imag(zt); prec=prec)
+    e = ubound(iterate_ball(mball, c, p) - mball)
     Q = nothing
     k = big(NaN)
     for _ in 1:tries
         Qt = box(zt, r, prec)
-        J = jets(Qt, c, p)
-        if Arblib.contains(Qt, J.F)
-            k = ubound(J.Fz)
-            if k < 1
-                Q = Qt
-                break
-            end
+        K = ubound(jets(Qt, c, p).Fz)
+        if K < 1 && e <= (1 - K) * r * (1 - big(2.0)^(-40))
+            Q = Qt; k = K
+            break
         end
         r /= 2
     end
-    Q === nothing && return failure("no trapping box found", p, cb)
+    Q === nothing && return failure("no trapping disk found", p, cb)
     box_r = r
 
-    # Shrink: the fixed point z* of f^p in Q satisfies z* = f^p(z*) ∈ f^p(Q).
-    Z = Q
+    # The fixed point z* of f^p in D is attracting and unique there, and by the contraction
+    # mapping principle |z* - m| ≤ e/(1 - K): Z is a box containing that disk.
+    zr = setprecision(BigFloat, prec) do
+        e / (1 - k) * (1 + big(2.0)^(-40)) + BigFloat(2)^(-prec + 8) * (1 + abs(zt))
+    end
+    Z = box(zt, min(zr, r), prec)
     for _ in 1:shrink
         Znew = iterate_ball(Z, c, p)
         Arblib.contains(Z, Znew) || break
