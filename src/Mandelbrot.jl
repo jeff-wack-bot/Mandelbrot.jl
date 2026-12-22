@@ -20,6 +20,9 @@ export Sequence, shift, prepend
 include("KneadingSequence.jl")
 export BinaryExpansion, KneadingSequence
 
+include("OrbitPortraits.jl")
+export OrbitPortrait, characteristicarc, isprimitive
+
 include("InternalAddress.jl")
 export InternalAddress
 

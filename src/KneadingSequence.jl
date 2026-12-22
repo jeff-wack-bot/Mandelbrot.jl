@@ -58,6 +58,10 @@ function double(x)
     return x * 2 % 1
 end
 
+# A vector of angles is treated as a finite set: its image under doubling is the sorted vector
+# of the doubled angles (used for orbit portraits).
+double(angles::AbstractVector) = sort!(double.(angles))
+
 
 """
     orbit(f, x)
