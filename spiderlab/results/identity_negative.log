@@ -1,0 +1,30 @@
+base spiders: 114, twisted spiders: 1002, certified (must be 0): 0
+center of 3//7 for 1//7 (steps=-1): false  legs 3 and 2 may meet
+center of 3//7 for 1//7 (steps=0): false  new foot 2 is not certainly z_2
+center of 3//7 for 1//7 (steps=5): false  legs 2 and 3 may meet
+center of 3//7 for 1//7 (steps=20): false  legs 2 and 3 may meet
+center of 6//7 for 1//7 (steps=-1): false  legs 2 and 1 may meet
+center of 6//7 for 1//7 (steps=0): false  new leg 1 is not homotopic to leg 1 of T
+center of 6//7 for 1//7 (steps=5): false  legs 2 and 1 may meet
+center of 6//7 for 1//7 (steps=20): false  legs 1 and 2 may meet
+center of 1//5 for 1//15 (steps=-1): false  legs 4 and 3 may meet
+center of 1//5 for 1//15 (steps=0): false  legs 4 and 3 may meet
+center of 1//5 for 1//15 (steps=5): false  legs 3 and 2 may meet
+center of 1//5 for 1//15 (steps=20): false  legs 2 and 3 may meet
+center of 7//15 for 1//15 (steps=-1): false  legs 4 and 2 may meet
+center of 7//15 for 1//15 (steps=0): false  legs 3 and 2 may meet
+center of 7//15 for 1//15 (steps=5): false  legs 4 and 3 may meet
+center of 7//15 for 1//15 (steps=20): false  legs 2 and 3 may meet
+center of 5//31 for 3//31 (steps=-1): false  legs 5 and 4 may meet
+center of 5//31 for 3//31 (steps=0): false  new foot 3 is not certainly z_3
+center of 5//31 for 3//31 (steps=5): false  legs 4 and 5 may meet
+center of 5//31 for 3//31 (steps=20): false  legs 3 and 5 may meet
+center of 15//31 for 1//31 (steps=-1): false  legs 5 and 3 may meet
+center of 15//31 for 1//31 (steps=0): false  legs 4 and 2 may meet
+center of 15//31 for 1//31 (steps=5): false  legs 5 and 3 may meet
+center of 15//31 for 1//31 (steps=20): false  legs 2 and 3 may meet
+pruned 35/93: false legs 5 and 6 may meet
+center of 1//7 for 2//7: true  certified
+center of 1//15 for 2//15: true  certified
+center of 1//5 for 4//15: true  certified
+center of 1//3 for 2//3: true  certified

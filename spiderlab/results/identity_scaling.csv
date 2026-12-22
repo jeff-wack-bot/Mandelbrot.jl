@@ -1,0 +1,83 @@
+angle,period,tag,koebe_ok,identity_ok,reason,first_reason,unpruned_steps,refinements,time
+1//15,4,cusp-bigfeet,true,true,"certified","certified",-1,0,0.091083052
+1//255,8,cusp-bigfeet,true,true,"certified","certified",-1,0,0.000749929
+1//4095,12,cusp-bigfeet,true,true,"certified","certified",-1,0,0.001609223
+1//65535,16,cusp-bigfeet,true,true,"certified","certified",-1,0,0.002865826
+1//1048575,20,cusp-bigfeet,true,true,"certified","certified",-1,0,0.024346142
+1//16777215,24,cusp-bigfeet,true,true,"certified","certified",-1,0,0.007293317
+1//268435455,28,cusp-bigfeet,true,true,"certified","certified",-1,0,0.008866992
+1//4294967295,32,cusp-bigfeet,true,true,"certified","certified",-1,0,0.011863494
+1//1099511627775,40,cusp-bigfeet,true,true,"certified","certified",-1,0,0.050097056
+1//281474976710655,48,cusp-bigfeet,true,true,"certified","certified",-1,0,0.076204713
+1//18446744073709551615,64,cusp-bigfeet,true,false,"leg 64 may not be simple","legs 1 and 2 may meet",30,0,0.000990087
+7//15,4,tip-bigfeet,true,true,"certified","certified",-1,0,0.000272488
+127//255,8,tip-bigfeet,true,true,"certified","certified",-1,0,0.000892636
+2047//4095,12,tip-bigfeet,true,true,"certified","certified",-1,0,0.001832829
+32767//65535,16,tip-bigfeet,true,true,"certified","certified",-1,0,0.002729433
+524287//1048575,20,tip-bigfeet,true,true,"certified","certified",-1,0,0.004466413
+8388607//16777215,24,tip-bigfeet,true,true,"certified","certified",-1,0,0.026466886
+134217727//268435455,28,tip-bigfeet,true,true,"certified","certified",-1,0,0.008203296
+2147483647//4294967295,32,tip-bigfeet,true,true,"certified","certified",-1,0,0.023583059
+549755813887//1099511627775,40,tip-bigfeet,true,true,"certified","legs 2 and 11 may meet",1,0,0.044752903
+140737488355327//281474976710655,48,tip-bigfeet,true,true,"certified","legs 2 and 19 may meet",1,0,0.082274187
+9223372036854775807//18446744073709551615,64,tip-bigfeet,true,false,"legs 2 and 3 may meet","legs 9 and 37 may meet",30,0,8.923369823
+1//5,4,approx16-bigfeet,true,true,"certified","certified",-1,0,0.000283539
+43//255,8,approx16-bigfeet,true,true,"certified","certified",-1,0,0.000733509
+683//4095,12,approx16-bigfeet,true,true,"certified","certified",-1,17,0.001936332
+3641//21845,16,approx16-bigfeet,true,true,"certified","legs 5 and 3 may meet",14,0,0.017456046
+174763//1048575,20,approx16-bigfeet,true,true,"certified","legs 9 and 7 may meet",24,0,0.046238814
+2796203//16777215,24,approx16-bigfeet,true,false,"legs 8 and 10 may meet","legs 13 and 11 may meet",30,0,0.001991165
+14913081//89478485,28,approx16-bigfeet,true,false,"legs 12 and 14 may meet","legs 17 and 15 may meet",30,0,0.002989307
+715827883//4294967295,32,approx16-bigfeet,true,false,"legs 16 and 18 may meet","legs 21 and 19 may meet",30,0,0.004706842
+61083979321//366503875925,40,approx16-bigfeet,true,false,"legs 5 and 3 may meet","legs 29 and 27 may meet",30,0,0.006194328
+46912496118443//281474976710655,48,approx16-bigfeet,true,false,"legs 13 and 11 may meet","legs 37 and 35 may meet",30,0,0.005024383
+1024819115206086201//6148914691236517205,64,approx16-bigfeet,true,false,"legs 3 and 5 may meet","legs 3 and 5 may meet",30,0,0.005720381
+4//15,4,approx14-bigfeet,true,true,"certified","certified",-1,0,0.000356275
+64//255,8,approx14-bigfeet,true,true,"certified","legs 3 and 4 may meet",7,0,0.003396137
+1024//4095,12,approx14-bigfeet,true,true,"certified","legs 4 and 5 may meet",12,0,0.010389933
+16384//65535,16,approx14-bigfeet,true,true,"certified","legs 3 and 9 may meet",16,0,0.015746156
+262144//1048575,20,approx14-bigfeet,true,true,"certified","legs 3 and 6 may meet",24,0,0.093202035
+4194304//16777215,24,approx14-bigfeet,true,false,"leg 6 may not be simple","legs 3 and 5 may meet",30,0,0.001773459
+67108864//268435455,28,approx14-bigfeet,true,false,"leg 10 may not be simple","legs 3 and 4 may meet",30,0,0.005560004
+1073741824//4294967295,32,approx14-bigfeet,true,false,"leg 14 may not be simple","legs 3 and 4 may meet",30,0,0.012129358
+274877906944//1099511627775,40,approx14-bigfeet,true,false,"leg 22 may not be simple","legs 3 and 5 may meet",30,0,0.020357851
+70368744177664//281474976710655,48,approx14-bigfeet,true,false,"leg 46 may fold back on itself","legs 3 and 6 may meet",30,0,0.013807379
+4611686018427387904//18446744073709551615,64,approx14-bigfeet,true,false,"legs 3 and 4 may meet","legs 3 and 4 may meet",30,0,0.001754764
+4//5,4,random-bigfeet,true,true,"certified","certified",-1,0,0.000282988
+3//5,4,random-bigfeet,true,true,"certified","certified",-1,0,0.00026798
+7//15,4,random-bigfeet,true,true,"certified","certified",-1,0,0.000298687
+212//255,8,random-bigfeet,true,true,"certified","certified",-1,0,0.000855315
+22//255,8,random-bigfeet,true,true,"certified","certified",-1,0,0.000812014
+66//85,8,random-bigfeet,true,true,"certified","certified",-1,0,0.000789553
+991//4095,12,random-bigfeet,true,true,"certified","certified",-1,0,0.001879666
+11//273,12,random-bigfeet,true,true,"certified","certified",-1,19,0.002693074
+88//195,12,random-bigfeet,true,true,"certified","certified",-1,0,0.001625533
+11272//65535,16,random-bigfeet,true,true,"certified","legs 6 and 13 may meet",5,0,0.010378363
+522//4369,16,random-bigfeet,true,true,"certified","certified",-1,0,0.038096455
+5566//21845,16,random-bigfeet,true,true,"certified","certified",-1,0,0.002134652
+49582//69905,20,random-bigfeet,true,true,"certified","certified",-1,17,0.00455071
+5633//33825,20,random-bigfeet,true,true,"certified","legs 5 and 7 may meet",9,0,0.018021351
+181003//1048575,20,random-bigfeet,true,true,"certified","certified",-1,0,0.004444341
+854398//2396745,24,random-bigfeet,true,true,"certified","certified",-1,0,0.005912391
+698527//16777215,24,random-bigfeet,true,true,"certified","certified",-1,0,0.005904407
+2924245//3355443,24,random-bigfeet,true,true,"certified","legs 23 and 3 may meet",4,0,0.085564814
+242745032//268435455,28,random-bigfeet,true,true,"certified","legs 15 and 13 may meet",19,0,0.056291331
+103881536//268435455,28,random-bigfeet,true,true,"certified","legs 23 and 25 may meet",7,0,0.118952966
+1835906//2080895,28,random-bigfeet,true,true,"certified","legs 21 and 3 may meet",4,0,0.014201015
+1119656821//4294967295,32,random-bigfeet,true,true,"certified","legs 28 and 30 may meet",6,0,0.031071017
+153014320//286331153,32,random-bigfeet,true,true,"certified","certified",-1,0,0.010067693
+1178841416//4294967295,32,random-bigfeet,true,true,"certified","legs 8 and 27 may meet",5,0,0.030855425
+845930308516//1099511627775,40,random-bigfeet,true,true,"certified","legs 4 and 36 may meet",6,0,0.039441785
+149894022081//366503875925,40,random-bigfeet,true,true,"certified","legs 8 and 28 may meet",12,0,0.169779131
+117731116//525830525,40,random-bigfeet,true,true,"certified","legs 30 and 12 may meet",6,0,0.050163107
+219427264638853//281474976710655,48,random-bigfeet,true,true,"certified","legs 14 and 44 may meet",9,0,0.079445037
+10155588825101//16557351571215,48,random-bigfeet,true,true,"certified","certified",-1,37,0.019074967
+45418051307338//56294995342131,48,random-bigfeet,true,true,"certified","certified",-1,18,0.024595587
+4781831987295984883//6148914691236517205,64,random-bigfeet,true,true,"certified","legs 27 and 30 may meet",18,0,0.437854025
+4570665673831231994//18446744073709551615,64,random-bigfeet,true,true,"certified","legs 63 and 22 may meet",10,0,0.288565083
+7185255211933803161//18446744073709551615,64,random-bigfeet,true,true,"certified","legs 53 and 62 may meet",6,0,0.243099429
+2//5,4,doubling-bigfeet,true,true,"certified","certified",-1,0,0.000229178
+7//17,8,doubling-bigfeet,true,true,"certified","certified",-1,0,0.000637219
+106//257,16,doubling-bigfeet,true,true,"certified","certified",-1,0,0.002185808
+27031//65537,32,doubling-bigfeet,true,true,"certified","certified",-1,0,0.011597427
+1771476586//4294967297,64,doubling-bigfeet,true,true,"certified","certified",-1,0,0.046588058

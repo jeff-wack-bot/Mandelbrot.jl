@@ -1,0 +1,983 @@
+angle,period,tag,koebe_ok,identity_ok,reason,first_reason,unpruned_steps,refinements,time
+1//3,2,bigfeet,true,true,"certified","certified",-1,0,0.095858104
+1//7,3,bigfeet,true,true,"certified","certified",-1,0,0.000213448
+2//7,3,bigfeet,true,true,"certified","certified",-1,0,0.000157003
+3//7,3,bigfeet,true,true,"certified","certified",-1,0,0.000144209
+1//15,4,bigfeet,true,true,"certified","certified",-1,0,0.000281886
+2//15,4,bigfeet,true,true,"certified","certified",-1,0,0.000243664
+1//5,4,bigfeet,true,true,"certified","certified",-1,0,0.000263532
+4//15,4,bigfeet,true,true,"certified","certified",-1,0,0.000236481
+2//5,4,bigfeet,true,true,"certified","certified",-1,0,0.000237193
+7//15,4,bigfeet,true,true,"certified","certified",-1,0,0.000263211
+1//31,5,bigfeet,true,true,"certified","certified",-1,0,0.00048747
+2//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000331398
+3//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000320408
+4//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000338381
+5//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000370581
+6//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000297896
+7//31,5,bigfeet,true,true,"certified","certified",-1,0,0.00028917
+8//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000365142
+9//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000373858
+10//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000335656
+11//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000361565
+12//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000303957
+13//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000319095
+14//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000322652
+15//31,5,bigfeet,true,true,"certified","certified",-1,0,0.000342088
+1//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000655494
+2//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000424713
+1//21,6,bigfeet,true,true,"certified","certified",-1,0,0.000413211
+4//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000426055
+5//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000427618
+2//21,6,bigfeet,true,true,"certified","certified",-1,0,0.000526272
+1//9,6,bigfeet,true,true,"certified","certified",-1,0,0.000401379
+8//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000512287
+10//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000445602
+11//63,6,bigfeet,true,true,"certified","certified",-1,0,0.00042859
+4//21,6,bigfeet,true,true,"certified","certified",-1,0,0.000564614
+13//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000447175
+2//9,6,bigfeet,true,true,"certified","certified",-1,0,0.000574803
+5//21,6,bigfeet,true,true,"certified","certified",-1,0,0.000457303
+16//63,6,bigfeet,true,true,"certified","certified",-1,15,0.00084106
+17//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000414594
+19//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000410617
+20//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000400287
+22//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000392914
+23//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000417129
+8//21,6,bigfeet,true,true,"certified","certified",-1,0,0.000401009
+25//63,6,bigfeet,true,true,"certified","legs 5 and 1 may meet",3,0,0.000929765
+26//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000417329
+4//9,6,bigfeet,true,true,"certified","certified",-1,0,0.000397853
+29//63,6,bigfeet,true,true,"certified","certified",-1,0,0.00041219
+10//21,6,bigfeet,true,true,"certified","certified",-1,0,0.000435583
+31//63,6,bigfeet,true,true,"certified","certified",-1,0,0.000438398
+1//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000611462
+2//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000516154
+3//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000457383
+4//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000514791
+5//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000488742
+6//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000468254
+7//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00047171
+8//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000621761
+9//127,7,bigfeet,true,true,"certified","legs 5 and 2 may meet",1,0,0.000750831
+10//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000535279
+11//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000512616
+12//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000549836
+13//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000524749
+14//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000566217
+15//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000502889
+16//127,7,bigfeet,true,true,"certified","legs 5 and 4 may meet",5,0,0.001761838
+17//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000587466
+18//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000585422
+19//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000530801
+20//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000553433
+21//127,7,bigfeet,true,true,"certified","legs 3 and 5 may meet",4,0,0.001557728
+22//127,7,bigfeet,true,true,"certified","certified",-1,0,0.035296305
+23//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000505634
+24//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000526492
+25//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000527825
+26//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000516364
+27//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000511394
+28//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000515311
+29//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000513068
+30//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000554104
+31//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00054135
+32//127,7,bigfeet,true,true,"certified","legs 4 and 5 may meet",6,0,0.001627407
+33//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00055221
+34//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000600371
+35//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000531302
+36//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000582076
+37//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000614417
+38//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00051442
+39//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000470168
+40//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000495144
+41//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000521263
+42//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000518568
+43//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000520672
+44//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000487189
+45//127,7,bigfeet,true,true,"certified","legs 6 and 1 may meet",3,0,0.001147342
+46//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000499682
+47//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000500464
+48//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00053039
+49//127,7,bigfeet,true,true,"certified","legs 6 and 1 may meet",3,0,0.00104498
+50//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00051478
+51//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000505674
+52//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000490416
+53//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000515322
+54//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000528546
+55//127,7,bigfeet,true,true,"certified","certified",-1,18,0.000920909
+56//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000485586
+57//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000514841
+58//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000501095
+59//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00053577
+60//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000501626
+61//127,7,bigfeet,true,true,"certified","certified",-1,0,0.033035025
+62//127,7,bigfeet,true,true,"certified","certified",-1,0,0.000787069
+63//127,7,bigfeet,true,true,"certified","certified",-1,0,0.00080386
+1//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000967606
+2//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000939373
+1//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000697543
+4//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000782842
+1//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000722168
+2//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000682584
+7//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000797909
+8//255,8,bigfeet,true,true,"certified","certified",-1,0,0.001228392
+3//85,8,bigfeet,true,true,"certified","certified",-1,0,0.001173991
+2//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000686702
+11//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000596784
+4//85,8,bigfeet,true,true,"certified","certified",-1,0,0.00068589
+13//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000607113
+14//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000637911
+1//17,8,bigfeet,true,true,"certified","certified",-1,0,0.000661965
+16//255,8,bigfeet,true,true,"certified","legs 6 and 5 may meet",3,0,0.001866453
+6//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000714203
+19//255,8,bigfeet,true,true,"certified","certified",-1,0,0.00062144
+4//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000633192
+7//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000651355
+22//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000591203
+23//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000650594
+8//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000666504
+5//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000587987
+26//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000651997
+9//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000808739
+28//255,8,bigfeet,true,true,"certified","certified",-1,0,0.00066456
+29//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000655173
+2//17,8,bigfeet,true,true,"certified","certified",-1,0,0.000657637
+31//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000650324
+32//255,8,bigfeet,true,true,"certified","legs 7 and 6 may meet",7,0,0.002834119
+11//85,8,bigfeet,true,true,"certified","legs 5 and 1 may meet",3,0,0.001440869
+7//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000670321
+12//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000700758
+37//255,8,bigfeet,true,true,"certified","legs 7 and 2 may meet",4,0,0.001608102
+38//255,8,bigfeet,true,true,"certified","certified",-1,0,0.00071842
+13//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000692593
+8//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000821994
+41//255,8,bigfeet,true,true,"certified","certified",-1,12,0.001002972
+14//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000768324
+43//255,8,bigfeet,true,true,"certified","certified",-1,0,0.00069685
+44//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000688004
+3//17,8,bigfeet,true,true,"certified","certified",-1,0,0.000856338
+46//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000761351
+47//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000817295
+16//85,8,bigfeet,true,true,"certified","legs 6 and 5 may meet",5,0,0.002230834
+49//255,8,bigfeet,true,true,"certified","legs 6 and 1 may meet",4,0,0.001486334
+10//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000654001
+52//255,8,bigfeet,true,true,"certified","legs 6 and 2 may meet",6,0,0.001803516
+53//255,8,bigfeet,true,true,"certified","legs 4 and 6 may meet",3,0,0.001523423
+18//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000634855
+11//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000671764
+56//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000702892
+19//85,8,bigfeet,true,true,"certified","certified",-1,0,0.00068039
+58//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000642348
+59//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000615669
+4//17,8,bigfeet,true,true,"certified","legs 6 and 2 may meet",3,0,0.001315305
+61//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000683727
+62//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000655304
+21//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000720975
+64//255,8,bigfeet,true,true,"certified","legs 3 and 4 may meet",7,0,0.002222007
+13//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000708573
+22//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000781819
+67//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000587586
+23//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000604819
+14//51,8,bigfeet,true,true,"certified","legs 7 and 2 may meet",3,0,0.001284778
+71//255,8,bigfeet,true,true,"certified","certified",-1,0,0.00064844
+24//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000694406
+73//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000669871
+74//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000679768
+5//17,8,bigfeet,true,true,"certified","certified",-1,0,0.00062159
+76//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000596273
+77//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000765228
+26//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000597294
+79//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000760069
+16//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000735463
+27//85,8,bigfeet,true,true,"certified","certified",-1,0,0.00066967
+82//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000718501
+83//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000669359
+28//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000667776
+86//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000640986
+29//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000654121
+88//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000612063
+89//255,8,bigfeet,true,true,"certified","certified",-1,19,0.001083081
+6//17,8,bigfeet,true,true,"certified","certified",-1,0,0.000665031
+91//255,8,bigfeet,true,true,"certified","legs 4 and 7 may meet",7,0,0.002514012
+92//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000687604
+31//85,8,bigfeet,true,true,"certified","legs 7 and 1 may meet",3,0,0.001429628
+94//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000625638
+19//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000646537
+32//85,8,bigfeet,true,true,"certified","legs 4 and 5 may meet",1,0,0.001014844
+97//255,8,bigfeet,true,true,"certified","legs 7 and 1 may meet",3,0,0.001331184
+98//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000623513
+33//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000607544
+20//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000609828
+101//255,8,bigfeet,true,true,"certified","legs 7 and 1 may meet",3,0,0.001431401
+103//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000658008
+104//255,8,bigfeet,true,true,"certified","certified",-1,0,0.02699398
+7//17,8,bigfeet,true,true,"certified","certified",-1,0,0.000757283
+106//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000716206
+107//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000726155
+36//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000638221
+109//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000718691
+22//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000690519
+37//85,8,bigfeet,true,true,"certified","certified",-1,18,0.00118395
+112//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000713672
+113//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000627581
+38//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000699315
+23//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000680991
+116//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000654351
+39//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000685991
+118//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000673467
+8//17,8,bigfeet,true,true,"certified","certified",-1,0,0.000709023
+121//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000698774
+122//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000660913
+41//85,8,bigfeet,true,true,"certified","certified",-1,0,0.00071785
+124//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000673447
+25//51,8,bigfeet,true,true,"certified","certified",-1,0,0.000674048
+42//85,8,bigfeet,true,true,"certified","certified",-1,0,0.000777982
+127//255,8,bigfeet,true,true,"certified","certified",-1,0,0.000865135
+1//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00090541
+2//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000835379
+3//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00072896
+4//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00080316
+5//511,9,bigfeet,true,true,"certified","certified",-1,0,0.043959012
+6//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001014193
+1//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000862229
+8//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001073002
+9//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000874052
+10//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000801045
+11//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000806385
+12//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000863521
+13//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000787761
+2//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000797148
+15//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000778453
+16//511,9,bigfeet,true,true,"certified","legs 7 and 6 may meet",3,0,0.002552603
+17//511,9,bigfeet,true,true,"certified","legs 7 and 3 may meet",5,0,0.00249706
+18//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000809911
+19//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000724943
+20//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000756422
+3//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000769526
+22//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000721878
+23//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000725534
+24//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000840419
+25//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000828066
+26//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000854044
+27//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000804882
+4//73,9,bigfeet,true,true,"certified","legs 7 and 4 may meet",3,0,0.001753783
+29//511,9,bigfeet,true,true,"certified","certified",-1,0,0.036558109
+30//511,9,bigfeet,true,true,"certified","legs 8 and 4 may meet",3,0,0.001725761
+31//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000763334
+32//511,9,bigfeet,true,true,"certified","legs 7 and 6 may meet",8,0,0.003640735
+33//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00091605
+34//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000843805
+5//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000758445
+36//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00099134
+37//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000980179
+38//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000872228
+39//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000874432
+40//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001057363
+41//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000920588
+6//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000853182
+43//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000920989
+44//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000763305
+45//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000785336
+46//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000769005
+47//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000770879
+48//511,9,bigfeet,true,true,"certified","legs 7 and 6 may meet",6,0,0.002527137
+7//73,9,bigfeet,true,true,"certified","legs 6 and 1 may meet",5,0,0.002182974
+50//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000732367
+51//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00083573
+52//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000704424
+53//511,9,bigfeet,true,true,"certified","certified",-1,0,0.045535815
+54//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000896563
+55//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000918023
+8//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000911872
+57//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000839326
+58//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000833535
+59//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000821233
+60//511,9,bigfeet,true,true,"certified","legs 7 and 3 may meet",4,0,0.001968564
+61//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000834698
+62//511,9,bigfeet,true,true,"certified","legs 8 and 3 may meet",2,0,0.001415131
+9//73,9,bigfeet,true,true,"certified","certified",-1,0,0.00083628
+64//511,9,bigfeet,true,true,"certified","legs 7 and 6 may meet",8,0,0.004154976
+65//511,9,bigfeet,true,true,"certified","certified",-1,5,0.001027037
+66//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00092194
+67//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000788581
+68//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000872899
+69//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000806185
+10//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000778442
+71//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000728019
+72//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00098568
+74//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000955022
+75//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000854595
+76//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000850457
+11//73,9,bigfeet,true,true,"certified","legs 8 and 2 may meet",3,0,0.002044936
+78//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000942028
+79//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000772792
+80//511,9,bigfeet,true,true,"certified","legs 7 and 6 may meet",5,0,0.002549928
+81//511,9,bigfeet,true,true,"certified","legs 8 and 2 may meet",9,0,0.003505853
+82//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000860135
+83//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000824028
+12//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000876596
+85//511,9,bigfeet,true,true,"certified","legs 6 and 4 may meet",9,0,0.003521543
+86//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000795184
+87//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000812316
+88//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000908686
+89//511,9,bigfeet,true,true,"certified","legs 7 and 1 may meet",4,0,0.002461584
+90//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000863922
+13//73,9,bigfeet,true,true,"certified","certified",-1,0,0.001032908
+92//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000817696
+93//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000778253
+94//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00076613
+95//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00077669
+96//511,9,bigfeet,true,true,"certified","legs 7 and 8 may meet",7,0,0.00274865
+97//511,9,bigfeet,true,true,"certified","legs 7 and 1 may meet",4,0,0.002003809
+14//73,9,bigfeet,true,true,"certified","certified",-1,0,0.038007525
+99//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001144166
+100//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000913605
+101//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000957777
+102//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000895842
+103//511,9,bigfeet,true,true,"certified","legs 8 and 3 may meet",4,0,0.002064282
+104//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000863842
+15//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000820111
+106//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000806656
+107//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000802358
+108//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000790365
+109//511,9,bigfeet,true,true,"certified","certified",-1,17,0.00127526
+110//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000784374
+111//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000768735
+16//73,9,bigfeet,true,true,"certified","legs 7 and 8 may meet",3,0,0.001874649
+113//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000761381
+114//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000777481
+115//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000763164
+116//511,9,bigfeet,true,true,"certified","legs 7 and 2 may meet",5,0,0.002231655
+117//511,9,bigfeet,true,true,"certified","legs 5 and 7 may meet",3,0,0.001834434
+118//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000737727
+17//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000748617
+120//511,9,bigfeet,true,true,"certified","legs 2 and 6 may meet",3,0,0.001498426
+121//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000728039
+122//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000732787
+123//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000756602
+124//511,9,bigfeet,true,true,"certified","legs 7 and 2 may meet",4,0,0.046171551
+125//511,9,bigfeet,true,true,"certified","certified",-1,0,0.002205698
+18//73,9,bigfeet,true,true,"certified","certified",-1,0,0.001203816
+127//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000983897
+128//511,9,bigfeet,true,true,"certified","legs 3 and 5 may meet",8,0,0.003466239
+129//511,9,bigfeet,true,true,"certified","legs 3 and 4 may meet",4,0,0.001920183
+130//511,9,bigfeet,true,true,"certified","legs 3 and 4 may meet",3,0,0.001842258
+131//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000798921
+132//511,9,bigfeet,true,true,"certified","certified",-1,14,0.00123769
+19//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000764076
+134//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000785737
+135//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00074985
+136//511,9,bigfeet,true,true,"certified","legs 8 and 3 may meet",8,0,0.003304848
+137//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000863953
+138//511,9,bigfeet,true,true,"certified","legs 8 and 2 may meet",5,0,0.002412804
+139//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000738098
+20//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000813188
+141//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000729742
+142//511,9,bigfeet,true,true,"certified","legs 2 and 8 may meet",4,0,0.001745568
+143//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001036304
+144//511,9,bigfeet,true,true,"certified","certified",-1,10,0.00119988
+145//511,9,bigfeet,true,true,"certified","certified",-1,0,0.0008305
+21//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000813108
+148//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000848103
+149//511,9,bigfeet,true,true,"certified","legs 8 and 6 may meet",8,0,0.003173774
+150//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000800544
+151//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000770588
+152//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000733339
+153//511,9,bigfeet,true,true,"certified","certified",-1,13,0.001148353
+22//73,9,bigfeet,true,true,"certified","legs 6 and 2 may meet",1,0,0.001037316
+155//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000783212
+156//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000742515
+157//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000749389
+158//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000790576
+159//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000791718
+160//511,9,bigfeet,true,true,"certified","legs 5 and 7 may meet",6,0,0.002447228
+23//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000863992
+162//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000872648
+163//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000844386
+164//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000895852
+165//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000819399
+166//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000789013
+167//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000731295
+24//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000775347
+169//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000836642
+170//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000809601
+171//511,9,bigfeet,true,true,"certified","certified",-1,13,0.037966748
+172//511,9,bigfeet,true,true,"certified","certified",-1,14,0.001288796
+173//511,9,bigfeet,true,true,"certified","certified",-1,18,0.001449465
+174//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000782751
+25//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000792699
+176//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000788522
+177//511,9,bigfeet,true,true,"certified","legs 8 and 1 may meet",5,0,0.002484968
+178//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000807036
+179//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000879091
+180//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000832203
+181//511,9,bigfeet,true,true,"certified","legs 8 and 1 may meet",3,0,0.002049245
+26//73,9,bigfeet,true,true,"certified","legs 2 and 5 may meet",3,0,0.00161801
+183//511,9,bigfeet,true,true,"certified","certified",-1,12,0.001306408
+184//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000783302
+185//511,9,bigfeet,true,true,"certified","legs 8 and 1 may meet",3,0,0.001725029
+186//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000773553
+187//511,9,bigfeet,true,true,"certified","legs 5 and 8 may meet",3,0,0.001713868
+188//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000922541
+27//73,9,bigfeet,true,true,"certified","legs 8 and 1 may meet",3,0,0.001732663
+190//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000781889
+191//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000761381
+192//511,9,bigfeet,true,true,"certified","legs 4 and 6 may meet",1,6,0.001257627
+193//511,9,bigfeet,true,true,"certified","legs 4 and 5 may meet",3,0,0.001643097
+194//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001030393
+195//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00087901
+28//73,9,bigfeet,true,true,"certified","certified",-1,8,0.001077911
+197//511,9,bigfeet,true,true,"certified","legs 8 and 1 may meet",3,0,0.001831168
+198//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000810232
+199//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000810513
+200//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000813629
+201//511,9,bigfeet,true,true,"certified","legs 8 and 1 may meet",3,0,0.001702688
+202//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000777842
+29//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000752524
+204//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000725273
+205//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000779024
+206//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000796346
+207//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000754859
+208//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000751984
+209//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000745221
+30//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000760259
+211//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000820812
+212//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000778663
+213//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00101294
+214//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000821824
+215//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00079327
+216//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000735843
+31//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000823407
+218//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000891293
+220//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000833586
+221//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000940816
+222//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000904428
+223//511,9,bigfeet,true,true,"certified","certified",-1,18,0.001396726
+32//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000778172
+225//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000724983
+226//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00071236
+227//511,9,bigfeet,true,true,"certified","legs 2 and 8 may meet",9,0,0.00359544
+228//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000951415
+229//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000853142
+230//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000833907
+33//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000877137
+232//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000785206
+233//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000803981
+234//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000804972
+235//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000924135
+236//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000810012
+237//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000831322
+34//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000832264
+239//511,9,bigfeet,true,true,"certified","certified",-1,20,0.001516731
+240//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000771189
+241//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000710075
+242//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000778513
+243//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000799352
+244//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000711618
+35//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000863201
+246//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000904819
+247//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000938292
+248//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000923174
+249//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000871626
+250//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000834998
+251//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000896303
+36//73,9,bigfeet,true,true,"certified","certified",-1,0,0.000893658
+253//511,9,bigfeet,true,true,"certified","certified",-1,0,0.000982303
+254//511,9,bigfeet,true,true,"certified","certified",-1,0,0.001118307
+255//511,9,bigfeet,true,true,"certified","certified",-1,0,0.00126455
+1//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00108237
+2//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000967516
+1//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000891364
+4//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000984387
+5//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000858562
+2//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001017259
+7//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001078442
+8//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001256775
+3//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000992172
+10//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001008923
+1//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000922381
+4//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000981412
+13//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000882907
+14//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000938832
+5//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000938011
+16//1023,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",3,0,0.002891096
+17//1023,10,bigfeet,true,true,"certified","legs 7 and 3 may meet",1,8,0.00160202
+6//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000947207
+19//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00094287
+20//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001037716
+7//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001036344
+2//93,10,bigfeet,true,true,"certified","certified",-1,0,0.00096962
+23//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00102301
+8//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001134908
+25//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001194198
+26//1023,10,bigfeet,true,true,"certified","legs 8 and 4 may meet",3,0,0.002351198
+9//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001078633
+28//1023,10,bigfeet,true,true,"certified","legs 8 and 5 may meet",3,0,0.002091383
+29//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000896423
+10//341,10,bigfeet,true,true,"certified","legs 9 and 5 may meet",3,0,0.001981188
+1//33,10,bigfeet,true,true,"certified","certified",-1,0,0.000954151
+32//1023,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",3,0,0.003111738
+34//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00099093
+35//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000880764
+12//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001046403
+37//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.051659283
+38//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000945295
+13//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000895291
+40//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001031775
+41//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000988745
+14//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001081218
+43//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001016127
+4//93,10,bigfeet,true,true,"certified","certified",-1,0,0.001004474
+15//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000993945
+46//1023,10,bigfeet,true,true,"certified","legs 5 and 8 may meet",3,0,0.002196269
+47//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001122024
+16//341,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",3,0,0.002803212
+49//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000930096
+50//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000906833
+17//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000964791
+52//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001025354
+53//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001009555
+18//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000915308
+5//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000899779
+56//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001062693
+19//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00094283
+58//1023,10,bigfeet,true,true,"certified","legs 9 and 4 may meet",5,0,0.002627194
+59//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000850878
+20//341,10,bigfeet,true,true,"certified","legs 8 and 4 may meet",4,0,0.002233468
+61//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00083086
+2//33,10,bigfeet,true,true,"certified","legs 9 and 4 may meet",3,0,0.001995263
+21//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00100747
+64//1023,10,bigfeet,true,true,"certified","legs 9 and 8 may meet",9,0,0.005472062
+65//1023,10,bigfeet,true,true,"certified","legs 6 and 1 may meet",7,0,0.068371514
+67//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000927441
+68//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001015736
+23//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001051603
+70//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000901913
+71//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000886795
+24//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001042455
+73//1023,10,bigfeet,true,true,"certified","legs 8 and 5 may meet",10,0,0.004358625
+74//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000919747
+25//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000875584
+76//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000893267
+7//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000912904
+26//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000866557
+79//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000866167
+80//1023,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",6,0,0.003024264
+27//341,10,bigfeet,true,true,"certified","certified",-1,19,0.001354879
+82//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000887957
+83//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000956335
+28//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000857821
+85//1023,10,bigfeet,true,true,"certified","legs 6 and 8 may meet",7,0,0.003160779
+86//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001022768
+29//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001045511
+8//93,10,bigfeet,true,true,"certified","certified",-1,0,0.001107947
+89//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00190159
+30//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000927782
+91//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001254481
+92//1023,10,bigfeet,true,true,"certified","certified",-1,18,0.00163438
+1//11,10,bigfeet,true,true,"certified","certified",-1,0,0.000856739
+94//1023,10,bigfeet,true,true,"certified","legs 4 and 8 may meet",4,0,0.07917649
+95//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000877918
+32//341,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",8,0,0.003891984
+97//1023,10,bigfeet,true,true,"certified","legs 7 and 1 may meet",5,0,0.002540291
+98//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00093274
+100//1023,10,bigfeet,true,true,"certified","certified",-1,19,0.001611638
+101//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001052504
+34//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001024542
+103//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00099116
+104//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001015616
+35//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000976502
+106//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001003062
+107//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001022117
+36//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001051613
+109//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001803926
+10//93,10,bigfeet,true,true,"certified","certified",-1,19,0.001618
+37//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000961124
+112//1023,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",6,0,0.00345046
+113//1023,10,bigfeet,true,true,"certified","legs 7 and 1 may meet",1,0,0.0013343
+38//341,10,bigfeet,true,true,"certified","certified",-1,9,0.001153864
+115//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000897274
+116//1023,10,bigfeet,true,true,"certified","certified",-1,17,0.001419649
+39//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000901282
+118//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000861518
+119//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000863301
+40//341,10,bigfeet,true,true,"certified","legs 7 and 3 may meet",4,0,0.002200156
+11//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000834157
+122//1023,10,bigfeet,true,true,"certified","legs 8 and 2 may meet",4,0,0.001949398
+41//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000822946
+4//33,10,bigfeet,true,true,"certified","legs 8 and 3 may meet",5,0,0.055756982
+125//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001221179
+42//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001303763
+127//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001042055
+128//1023,10,bigfeet,true,true,"certified","legs 9 and 8 may meet",9,0,0.005069501
+43//341,10,bigfeet,true,true,"certified","legs 5 and 4 may meet",5,0,0.002872872
+130//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001053687
+131//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000923925
+133//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000974078
+134//1023,10,bigfeet,true,true,"certified","legs 3 and 9 may meet",4,0,0.002463317
+45//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000946076
+136//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001147682
+137//1023,10,bigfeet,true,true,"certified","legs 1 and 8 may meet",8,0,0.004081779
+46//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00109326
+139//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000927721
+140//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001008412
+47//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00099151
+142//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00087888
+13//93,10,bigfeet,true,true,"certified","certified",-1,0,0.00084115
+48//341,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",5,0,0.002667749
+145//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000999054
+146//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000973126
+49//341,10,bigfeet,true,true,"certified","certified",-1,11,0.001235987
+148//1023,10,bigfeet,true,true,"certified","certified",-1,13,0.001396767
+149//1023,10,bigfeet,true,true,"certified","legs 9 and 2 may meet",4,0,0.002364453
+50//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000854164
+151//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000821023
+152//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.065684409
+51//341,10,bigfeet,true,true,"certified","legs 9 and 2 may meet",6,0,0.003524097
+14//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000992723
+5//33,10,bigfeet,true,true,"certified","certified",-1,0,0.000942248
+52//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000912172
+157//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000917012
+158//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000886294
+53//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000883899
+160//1023,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",7,0,0.003294328
+161//1023,10,bigfeet,true,true,"certified","legs 9 and 2 may meet",4,1,0.002511487
+54//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000994357
+163//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000893949
+164//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000928643
+166//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000891304
+167//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000865876
+56//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001063525
+169//1023,10,bigfeet,true,true,"certified","legs 3 and 5 may meet",6,0,0.003694165
+170//1023,10,bigfeet,true,true,"certified","legs 6 and 4 may meet",6,0,0.003352928
+57//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001006989
+172//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001182146
+173//1023,10,bigfeet,true,true,"certified","legs 3 and 8 may meet",4,0,0.002531855
+58//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000994196
+175//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000951205
+16//93,10,bigfeet,true,true,"certified","legs 8 and 7 may meet",5,0,0.002581137
+59//341,10,bigfeet,true,true,"certified","legs 8 and 1 may meet",4,0,0.002194847
+178//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000914076
+179//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000892897
+60//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000878199
+181//1023,10,bigfeet,true,true,"certified","certified",-1,12,0.001526088
+182//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000892927
+61//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001114069
+184//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000957036
+185//1023,10,bigfeet,true,true,"certified","legs 8 and 1 may meet",4,0,0.002334437
+2//11,10,bigfeet,true,true,"certified","certified",-1,0,0.000922621
+17//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000929966
+188//1023,10,bigfeet,true,true,"certified","legs 3 and 7 may meet",5,0,0.002493433
+63//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000936518
+190//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001131162
+191//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001074997
+64//341,10,bigfeet,true,true,"certified","legs 8 and 9 may meet",8,0,0.003917291
+193//1023,10,bigfeet,true,true,"certified","legs 8 and 1 may meet",4,0,0.002403746
+194//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001060128
+65//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001228393
+196//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001202865
+197//1023,10,bigfeet,true,true,"certified","legs 7 and 2 may meet",8,0,0.003332119
+199//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001002421
+200//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001027036
+67//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001006419
+202//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00101259
+203//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000928773
+68//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000950063
+205//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001050361
+206//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000885923
+69//341,10,bigfeet,true,true,"certified","legs 9 and 3 may meet",4,0,0.002073289
+208//1023,10,bigfeet,true,true,"certified","legs 7 and 8 may meet",5,0,0.002528579
+19//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000961785
+70//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000880383
+211//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00082489
+212//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00083579
+71//341,10,bigfeet,true,true,"certified","legs 4 and 6 may meet",8,0,0.063340883
+214//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000970782
+215//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00095328
+72//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000951266
+7//33,10,bigfeet,true,true,"certified","certified",-1,0,0.000955002
+218//1023,10,bigfeet,true,true,"certified","legs 5 and 2 may meet",1,0,0.001284808
+73//341,10,bigfeet,true,true,"certified","certified",-1,17,0.001549632
+20//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000925167
+221//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000925156
+74//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000977384
+223//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000927752
+224//1023,10,bigfeet,true,true,"certified","legs 6 and 7 may meet",6,0,0.002762536
+75//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000896022
+226//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000869953
+227//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000834698
+76//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000893928
+229//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000883118
+230//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000852942
+232//1023,10,bigfeet,true,true,"certified","legs 4 and 9 may meet",8,0,0.003413922
+233//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000891835
+78//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000966203
+235//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001000097
+236//1023,10,bigfeet,true,true,"certified","legs 8 and 2 may meet",3,0,0.001941303
+79//341,10,bigfeet,true,true,"certified","legs 7 and 4 may meet",1,3,0.001342906
+238//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.0008682
+239//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000933783
+80//341,10,bigfeet,true,true,"certified","legs 8 and 9 may meet",3,0,0.002086854
+241//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000913184
+22//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000900761
+81//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00087335
+244//1023,10,bigfeet,true,true,"certified","legs 7 and 1 may meet",5,0,0.00268939
+245//1023,10,bigfeet,true,true,"certified","legs 6 and 8 may meet",3,0,0.002137749
+82//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000954382
+247//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000992893
+8//33,10,bigfeet,true,true,"certified","legs 3 and 8 may meet",4,0,0.002245912
+83//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000925687
+250//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.0009809
+251//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000950203
+84//341,10,bigfeet,true,true,"certified","legs 8 and 2 may meet",4,0,0.002209914
+23//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000968928
+254//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00098566
+85//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001092058
+256//1023,10,bigfeet,true,true,"certified","legs 3 and 4 may meet",11,0,0.004747701
+257//1023,10,bigfeet,true,true,"certified","legs 3 and 6 may meet",6,0,0.002990552
+86//341,10,bigfeet,true,true,"certified","legs 3 and 5 may meet",6,0,0.00306518
+259//1023,10,bigfeet,true,true,"certified","legs 3 and 4 may meet",3,0,0.001863398
+260//1023,10,bigfeet,true,true,"certified","legs 3 and 4 may meet",4,0,0.002389669
+87//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000886295
+262//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00096462
+263//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000935165
+265//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000975801
+266//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000971493
+89//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000855236
+268//1023,10,bigfeet,true,true,"certified","legs 8 and 2 may meet",5,0,0.002559967
+269//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001086127
+90//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001048938
+271//1023,10,bigfeet,true,true,"certified","legs 2 and 6 may meet",3,0,0.001951222
+272//1023,10,bigfeet,true,true,"certified","legs 9 and 3 may meet",7,0,0.003499491
+91//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001032577
+274//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001006268
+25//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000904929
+92//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000992262
+277//1023,10,bigfeet,true,true,"certified","legs 7 and 5 may meet",4,0,0.002386815
+278//1023,10,bigfeet,true,true,"certified","legs 9 and 2 may meet",3,0,0.001922658
+3//11,10,bigfeet,true,true,"certified","certified",-1,0,0.000881325
+280//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00091077
+281//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000959591
+94//341,10,bigfeet,true,true,"certified","legs 9 and 2 may meet",6,0,0.002910763
+283//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000886084
+284//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001017128
+95//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000922662
+26//93,10,bigfeet,true,true,"certified","legs 2 and 9 may meet",4,0,0.002119806
+287//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000975771
+96//341,10,bigfeet,true,true,"certified","legs 7 and 8 may meet",6,0,0.003228004
+289//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00091129
+290//1023,10,bigfeet,true,true,"certified","legs 8 and 1 may meet",6,0,0.003586724
+97//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00095393
+292//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001150257
+293//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000913936
+98//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001047836
+295//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000946948
+296//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000993865
+298//1023,10,bigfeet,true,true,"certified","legs 7 and 2 may meet",3,0,0.002184637
+299//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001036625
+100//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000904288
+301//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000947459
+302//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000907895
+101//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000903035
+304//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000951836
+305//1023,10,bigfeet,true,true,"certified","certified",-1,18,0.001427053
+102//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001002632
+307//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000903516
+28//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000880994
+103//341,10,bigfeet,true,true,"certified","certified",-1,18,0.001528623
+10//33,10,bigfeet,true,true,"certified","certified",-1,0,0.000963258
+311//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000888368
+104//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000892305
+313//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000898838
+314//1023,10,bigfeet,true,true,"certified","certified",-1,17,0.001309153
+105//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00085721
+316//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000867088
+317//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000849075
+106//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000885092
+29//93,10,bigfeet,true,true,"certified","certified",-1,0,0.00085772
+320//1023,10,bigfeet,true,true,"certified","legs 5 and 8 may meet",10,0,0.004476675
+107//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000981091
+322//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000987022
+323//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000961424
+108//341,10,bigfeet,true,true,"certified","certified",-1,3,0.001314393
+325//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001131532
+326//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001424458
+109//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001197645
+328//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001233222
+329//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001057253
+331//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001082771
+332//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001120531
+111//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001126402
+334//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00099655
+335//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00096447
+112//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000964621
+337//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000917202
+338//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000935415
+113//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001101075
+340//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000938963
+114//341,10,bigfeet,true,true,"certified","legs 3 and 1 may meet",3,0,0.062531814
+343//1023,10,bigfeet,true,true,"certified","certified",-1,14,0.001367101
+344//1023,10,bigfeet,true,true,"certified","certified",-1,14,0.001307771
+115//341,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",5,2,0.003368908
+346//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000922993
+347//1023,10,bigfeet,true,true,"certified","certified",-1,11,0.001419769
+116//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000892917
+349//1023,10,bigfeet,true,true,"certified","certified",-1,19,0.001435469
+350//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000907583
+117//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001065188
+32//93,10,bigfeet,true,true,"certified","certified",-1,15,0.001792946
+353//1023,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",4,0,0.003219709
+118//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00095922
+355//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000967856
+356//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000956565
+119//341,10,bigfeet,true,true,"certified","legs 7 and 9 may meet",5,0,0.003374678
+358//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001123747
+359//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001165455
+120//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001170425
+361//1023,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",4,0,0.002653262
+362//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001105744
+364//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001045381
+365//1023,10,bigfeet,true,true,"certified","legs 2 and 5 may meet",6,0,0.003601451
+122//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000998844
+367//1023,10,bigfeet,true,true,"certified","certified",-1,13,0.00141443
+368//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000979779
+123//341,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.0020257
+370//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000954051
+371//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000989978
+4//11,10,bigfeet,true,true,"certified","certified",-1,0,0.000910379
+373//1023,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.002064312
+34//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000904478
+125//341,10,bigfeet,true,true,"certified","legs 5 and 9 may meet",8,0,0.003471228
+376//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.002948553
+377//1023,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.002867812
+126//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001417966
+379//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001340802
+380//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001127454
+127//341,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.002378129
+382//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001175915
+383//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001216371
+128//341,10,bigfeet,true,true,"certified","legs 4 and 7 may meet",8,0,0.003703041
+35//93,10,bigfeet,true,true,"certified","legs 4 and 6 may meet",5,0,0.002815234
+386//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000970962
+129//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000923263
+388//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001011358
+389//1023,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.00203626
+130//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000906411
+391//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000901222
+392//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000998654
+131//341,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.002028486
+394//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000898788
+395//1023,10,bigfeet,true,true,"certified","certified",-1,23,0.001784901
+397//1023,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.002118614
+398//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000860616
+133//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000904237
+400//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001075387
+401//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001036274
+134//341,10,bigfeet,true,true,"certified","legs 6 and 3 may meet",6,0,0.0029468
+13//33,10,bigfeet,true,true,"certified","certified",-1,0,0.001220137
+404//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00118404
+135//341,10,bigfeet,true,true,"certified","legs 9 and 1 may meet",3,0,0.002976655
+406//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001165966
+37//93,10,bigfeet,true,true,"certified","certified",-1,0,0.001174522
+136//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001179962
+409//1023,10,bigfeet,true,true,"certified","legs 9 and 5 may meet",6,0,0.00401325
+410//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001334761
+137//341,10,bigfeet,true,true,"certified","certified",-1,18,0.002123243
+412//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001257828
+413//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001227311
+138//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001289968
+415//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001238511
+416//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000957618
+139//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000913405
+38//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000908295
+419//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000955373
+140//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000926119
+421//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001025544
+422//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001026565
+141//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000970812
+424//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000928663
+425//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001074665
+142//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001056201
+427//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000987673
+428//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000907644
+430//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000940295
+431//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000965142
+144//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000931378
+433//1023,10,bigfeet,true,true,"certified","certified",-1,19,0.001522912
+14//33,10,bigfeet,true,true,"certified","certified",-1,0,0.00099168
+145//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000961554
+436//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000908275
+437//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001088121
+146//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00097534
+439//1023,10,bigfeet,true,true,"certified","legs 2 and 9 may meet",8,0,0.003896202
+40//93,10,bigfeet,true,true,"certified","certified",-1,16,0.00153746
+147//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001064297
+442//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001183929
+443//1023,10,bigfeet,true,true,"certified","legs 2 and 6 may meet",6,0,0.003450489
+148//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000943741
+445//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000969209
+446//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001020755
+149//341,10,bigfeet,true,true,"certified","certified",-1,18,0.002006956
+448//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.065169967
+449//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000976362
+150//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000943892
+41//93,10,bigfeet,true,true,"certified","legs 8 and 1 may meet",6,0,0.003052097
+452//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00090003
+151//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000890783
+454//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000892105
+455//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000911411
+152//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000880964
+457//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000911611
+458//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000933312
+153//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000951505
+460//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000957156
+461//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000997893
+463//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000982975
+464//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000885222
+5//11,10,bigfeet,true,true,"certified","certified",-1,0,0.000943521
+466//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000948259
+467//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000953099
+156//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000929775
+469//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.00100212
+470//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000945816
+157//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000978467
+472//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000874251
+43//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000984908
+158//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000922492
+475//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001042165
+476//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001011638
+159//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001036654
+478//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001027889
+479//1023,10,bigfeet,true,true,"certified","certified",-1,20,0.001813476
+160//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001142994
+481//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001032787
+482//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001102507
+161//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001261845
+44//93,10,bigfeet,true,true,"certified","certified",-1,0,0.000980099
+485//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001185973
+162//341,10,bigfeet,true,true,"certified","certified",-1,0,0.00119478
+487//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001450216
+488//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001155416
+163//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001144586
+490//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001246636
+491//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001161637
+164//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001102177
+493//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001446179
+494//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001380426
+16//33,10,bigfeet,true,true,"certified","certified",-1,0,0.001505018
+497//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001079896
+166//341,10,bigfeet,true,true,"certified","certified",-1,0,0.000911792
+499//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001084594
+500//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.000982604
+167//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001113308
+502//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001024943
+503//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001839373
+168//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001583725
+505//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.076161541
+46//93,10,bigfeet,true,true,"certified","certified",-1,0,0.001059407
+169//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001105242
+508//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001079064
+509//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001067242
+170//341,10,bigfeet,true,true,"certified","certified",-1,0,0.001156188
+511//1023,10,bigfeet,true,true,"certified","certified",-1,0,0.001213065

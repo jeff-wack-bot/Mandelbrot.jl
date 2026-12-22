@@ -1,0 +1,98 @@
+┌ Warning: orbit angles of 1//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 140737488355327//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 9223372036854775807//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 46912496118443//281474976710655 are only 1.065814103640154e-14 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 1024819115206086201//6148914691236517205 are only 1.6263032587282567e-19 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 70368744177664//281474976710655 are only 3.5527136788005136e-15 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+┌ Warning: orbit angles of 4611686018427387904//18446744073709551615 are only 5.421010862427522e-20 apart; legs in Float64 cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results.
+└ @ Mandelbrot /srv/bot/botwork/Mandelbrot.jl/src/spidermap.jl:725
+cusp      p= 4 koebe=true  id=true  steps= -1 certified                                t=0.091s
+cusp      p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+cusp      p=12 koebe=true  id=true  steps= -1 certified                                t=0.002s
+cusp      p=16 koebe=true  id=true  steps= -1 certified                                t=0.003s
+cusp      p=20 koebe=true  id=true  steps= -1 certified                                t=0.024s
+cusp      p=24 koebe=true  id=true  steps= -1 certified                                t=0.007s
+cusp      p=28 koebe=true  id=true  steps= -1 certified                                t=0.009s
+cusp      p=32 koebe=true  id=true  steps= -1 certified                                t=0.012s
+cusp      p=40 koebe=true  id=true  steps= -1 certified                                t=0.050s
+cusp      p=48 koebe=true  id=true  steps= -1 certified                                t=0.076s
+cusp      p=64 koebe=true  id=false steps= 30 leg 64 may not be simple                 t=0.001s
+tip       p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+tip       p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+tip       p=12 koebe=true  id=true  steps= -1 certified                                t=0.002s
+tip       p=16 koebe=true  id=true  steps= -1 certified                                t=0.003s
+tip       p=20 koebe=true  id=true  steps= -1 certified                                t=0.004s
+tip       p=24 koebe=true  id=true  steps= -1 certified                                t=0.026s
+tip       p=28 koebe=true  id=true  steps= -1 certified                                t=0.008s
+tip       p=32 koebe=true  id=true  steps= -1 certified                                t=0.024s
+tip       p=40 koebe=true  id=true  steps=  1 certified                                t=0.045s
+tip       p=48 koebe=true  id=true  steps=  1 certified                                t=0.082s
+tip       p=64 koebe=true  id=false steps= 30 legs 2 and 3 may meet                    t=8.923s
+approx16  p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+approx16  p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+approx16  p=12 koebe=true  id=true  steps= -1 certified                                t=0.002s
+approx16  p=16 koebe=true  id=true  steps= 14 certified                                t=0.017s
+approx16  p=20 koebe=true  id=true  steps= 24 certified                                t=0.046s
+approx16  p=24 koebe=true  id=false steps= 30 legs 8 and 10 may meet                   t=0.002s
+approx16  p=28 koebe=true  id=false steps= 30 legs 12 and 14 may meet                  t=0.003s
+approx16  p=32 koebe=true  id=false steps= 30 legs 16 and 18 may meet                  t=0.005s
+approx16  p=40 koebe=true  id=false steps= 30 legs 5 and 3 may meet                    t=0.006s
+approx16  p=48 koebe=true  id=false steps= 30 legs 13 and 11 may meet                  t=0.005s
+approx16  p=64 koebe=true  id=false steps= 30 legs 3 and 5 may meet                    t=0.006s
+approx14  p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+approx14  p= 8 koebe=true  id=true  steps=  7 certified                                t=0.003s
+approx14  p=12 koebe=true  id=true  steps= 12 certified                                t=0.010s
+approx14  p=16 koebe=true  id=true  steps= 16 certified                                t=0.016s
+approx14  p=20 koebe=true  id=true  steps= 24 certified                                t=0.093s
+approx14  p=24 koebe=true  id=false steps= 30 leg 6 may not be simple                  t=0.002s
+approx14  p=28 koebe=true  id=false steps= 30 leg 10 may not be simple                 t=0.006s
+approx14  p=32 koebe=true  id=false steps= 30 leg 14 may not be simple                 t=0.012s
+approx14  p=40 koebe=true  id=false steps= 30 leg 22 may not be simple                 t=0.020s
+approx14  p=48 koebe=true  id=false steps= 30 leg 46 may fold back on itself           t=0.014s
+approx14  p=64 koebe=true  id=false steps= 30 legs 3 and 4 may meet                    t=0.002s
+random    p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+random    p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+random    p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+random    p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+random    p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+random    p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+random    p=12 koebe=true  id=true  steps= -1 certified                                t=0.002s
+random    p=12 koebe=true  id=true  steps= -1 certified                                t=0.003s
+random    p=12 koebe=true  id=true  steps= -1 certified                                t=0.002s
+random    p=16 koebe=true  id=true  steps=  5 certified                                t=0.010s
+random    p=16 koebe=true  id=true  steps= -1 certified                                t=0.038s
+random    p=16 koebe=true  id=true  steps= -1 certified                                t=0.002s
+random    p=20 koebe=true  id=true  steps= -1 certified                                t=0.005s
+random    p=20 koebe=true  id=true  steps=  9 certified                                t=0.018s
+random    p=20 koebe=true  id=true  steps= -1 certified                                t=0.004s
+random    p=24 koebe=true  id=true  steps= -1 certified                                t=0.006s
+random    p=24 koebe=true  id=true  steps= -1 certified                                t=0.006s
+random    p=24 koebe=true  id=true  steps=  4 certified                                t=0.086s
+random    p=28 koebe=true  id=true  steps= 19 certified                                t=0.056s
+random    p=28 koebe=true  id=true  steps=  7 certified                                t=0.119s
+random    p=28 koebe=true  id=true  steps=  4 certified                                t=0.014s
+random    p=32 koebe=true  id=true  steps=  6 certified                                t=0.031s
+random    p=32 koebe=true  id=true  steps= -1 certified                                t=0.010s
+random    p=32 koebe=true  id=true  steps=  5 certified                                t=0.031s
+random    p=40 koebe=true  id=true  steps=  6 certified                                t=0.039s
+random    p=40 koebe=true  id=true  steps= 12 certified                                t=0.170s
+random    p=40 koebe=true  id=true  steps=  6 certified                                t=0.050s
+random    p=48 koebe=true  id=true  steps=  9 certified                                t=0.079s
+random    p=48 koebe=true  id=true  steps= -1 certified                                t=0.019s
+random    p=48 koebe=true  id=true  steps= -1 certified                                t=0.025s
+random    p=64 koebe=true  id=true  steps= 18 certified                                t=0.438s
+random    p=64 koebe=true  id=true  steps= 10 certified                                t=0.289s
+random    p=64 koebe=true  id=true  steps=  6 certified                                t=0.243s
+doubling  p= 4 koebe=true  id=true  steps= -1 certified                                t=0.000s
+doubling  p= 8 koebe=true  id=true  steps= -1 certified                                t=0.001s
+doubling  p=16 koebe=true  id=true  steps= -1 certified                                t=0.002s
+doubling  p=32 koebe=true  id=true  steps= -1 certified                                t=0.012s
+doubling  p=64 koebe=true  id=true  steps= -1 certified                                t=0.047s

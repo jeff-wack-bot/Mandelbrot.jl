@@ -33,8 +33,12 @@ of $W$ lies within an explicit distance of $\tilde c$. The proof uses only the c
 mapping theorem, the implicit function theorem, the theorem of Douady and Hubbard that the
 multiplier map of a hyperbolic component is a conformal isomorphism onto the unit disk, and
 the Koebe quarter and growth theorems. It does not use any theory of the basins of Newton's
-method: how $\tilde c$ was found does not matter. It also does not tell us \emph{which}
-component of period $p$ we are in; we explain what is missing for that at the end.
+method: how $\tilde c$ was found does not matter. A second certificate tells \emph{which}
+component of period $p$ we are in. It checks, again in interval arithmetic, that a spider
+whose feet are the critical orbit of the certified center is mapped to itself by one step
+of the Hubbard--Schleicher spider map for the angle $\theta$. Their uniqueness theorem then
+identifies the center as the one the spider algorithm assigns to $\theta$. Homotopy classes
+of the legs are compared exactly, as words in a free group.
 \end{abstract}
 
 \section{Setting and the facts we use}
@@ -261,26 +265,362 @@ Rounding errors are included. The prototype \texttt{koebe\_certify} (file
 \end{enumerate}
 If any check fails, nothing is claimed.
 
-\section{What is not proved: which component}
+\section{Step 4: which component}\label{sec:which}
 
-Theorem~\ref{thm:main} proves that there is a center of exact period $p$ within $E$ of
-$\tilde c$, and that it is isolated. It does not prove that this is the center we asked the
-spider algorithm for, i.e.\ the center of the component whose root is the landing point of
-the parameter ray of angle $\theta$. Several components have the same period (for example
-those of $1/7$ and $3/7$, both of period 3), and the certificate cannot tell them apart.
+Theorem~\ref{thm:main} proves that there is a center $c_0$ of exact period $p$ within $E$ of
+$\tilde c$. It does not say \emph{which} center. Several components have the same period
+(those of $1/7$ and $3/7$ both have period 3), and we want the one that belongs to the angle
+$\theta$ that we gave to the spider algorithm. This section proves that from one step of the
+spider map, applied to a spider whose feet are the exact orbit of $c_0$. The ingredients are
+the uniqueness theorem of Hubbard and Schleicher, a lemma from the topology of surfaces, and
+a way of computing homotopy classes of curves exactly.
 
-What would settle this is Thurston rigidity, in the form proved by Hubbard and Schleicher.
-For periodic $\theta$ the spider map has a unique fixed point \cite[Thm.~7.7]{HS}. At that
-fixed point the parameter has a superattracting orbit, and the external ray of angle
-$2^{j-1}\theta$ lands at the root of the $j$-th Fatou component of that orbit
-\cite[Prop.~4.2]{HS}. So it would suffice to check, for the certified center $c_0$, that the
-spider whose feet are the orbit of $0$ under $f_{c_0}$ is mapped to itself, up to homotopy
-relative to the feet, by one step of the spider map. Making that check rigorous needs two
-things the current code does not have. The orientation tests must be decided exactly or by
-interval arithmetic, and the homotopy classes of the legs must be compared by an invariant
-that is complete (reduced words in the free group, rather than winding numbers). We have not
-done this, and we have not checked the precise statement against \cite{HS} beyond the two
-results quoted.
+Throughout, $\theta = a/(2^p-1)$ is periodic of exact period $p \ge 2$ under doubling, with
+orbit $\theta_j = 2^{j-1}\theta \bmod 1$, $j = 1, \dots, p$. (For $p = 1$ the only angle is
+$\theta = 0$ and the only center is $c = 0$.)
+
+\subsection{Spiders}
+
+We follow \cite{HS} and use their coordinates. For $c \ne 0$ put $z = 2(w/c - 1)$. This
+conjugates $f_c(w) = w^2 + c$ to
+\[
+  P(z) = \lambda \Bigl(1 + \frac z2\Bigr)^2, \qquad \lambda = 2c ,
+\]
+whose critical point is $z = -2$ (that is, $w = 0$) and critical value is $z = 0$ (that is,
+$w = c$). The critical orbit $c, f_c(c), f_c^2(c), \dots$ becomes
+\[
+  z_1 = 0, \quad z_2 = \lambda, \quad z_k = 2\bigl(f_c^{k-1}(c)/c - 1\bigr).
+\]
+If $c_0$ is a center of exact period $p$, then $z_p = -2$ (because $f_{c_0}^{p-1}(c_0) = f_{c_0}^p(0) = 0$),
+and $z_1, \dots, z_p$ are distinct. In this section $z_j$ always means these points, the
+\emph{feet}.
+
+The definitions below are quoted from \cite[\S3]{HS}, specialized to periodic $\theta$.
+The \emph{standard spider} is the union of the $p$ rays $\{r e^{2\pi i\theta_j} : r \ge 1\}$
+and $\infty$; call $x_j = e^{2\pi i \theta_j}$ the end of the $j$-th ray.
+A \emph{$\theta$-spider} is a continuous injective map $\varphi$ from the standard spider to
+$\hat\C = \C \cup \{\infty\}$ with $\varphi(\infty) = \infty$, $\varphi(x_1) = 0$, which
+respects the circular order at $\infty$. Its \emph{legs} $\gamma_j$ are the images of the
+rays. They are disjoint simple arcs from $\infty$ to the feet $z_j = \varphi(x_j)$. Two
+$\theta$-spiders are \emph{equivalent} if they can be joined by a continuous family of
+$\theta$-spiders along which every ratio $z_j/z_2$ stays constant. The set of equivalence
+classes is the \emph{spider space} $\mathcal S_\theta$.
+
+The \emph{kneading sequence} $K(\theta) = K_1 K_2 \cdots K_{p-1} {*}$ is defined as follows.
+The diameter through the angles $\theta/2$ and $(\theta+1)/2$ cuts the circle into two
+open arcs; $A$ is the one containing $\theta$ and $B$ the other. Then $K_j = A$ or $B$ according
+to the arc containing $\theta_{j+1}$ \cite[\S2]{HS}.
+
+\begin{definition}[spider map {\cite[\S3]{HS}}]
+Let $\varphi$ be a $\theta$-spider with feet $z_j$ and legs $\gamma_j$, and let
+$P(z) = z_2(1 + z/2)^2$. The preimage $P^{-1}(\gamma_1)$ consists of two arcs from $\infty$
+to $-2$. Together they cut the plane into two \emph{sectors}; call $A$ the one containing $0$
+and $B$ the other. For $j = 1, \dots, p-1$ let $\tilde z_j$ be the point of $P^{-1}(z_{j+1})$
+in the sector $K_j$, and let $\tilde\gamma_j$ be the component of $P^{-1}(\gamma_{j+1})$ that
+ends at $\tilde z_j$. Let $\tilde z_p = -2$, and let $\tilde\gamma_p$ be the arc of $P^{-1}(\gamma_1)$
+for which the new legs have the circular order of the $\theta_j$ at $\infty$ (see
+Lemma~\ref{lem:order} and Remark~\ref{rem:cited}). The spider $\sigma_\theta(\varphi)$ is the
+one with feet $\tilde z_j$ and legs $\tilde\gamma_j$.
+\end{definition}
+
+\begin{fact}[Hubbard--Schleicher {\cite[Thm.~7.7]{HS}}]\label{fact:HS}
+For periodic $\theta$ the spider map $\sigma_\theta : \mathcal S_\theta \to \mathcal S_\theta$
+has exactly one fixed point $\varphi_\theta$.
+\end{fact}
+
+The ratio $z_2/z_p$ is the same for all spiders in a class, and every spider in the image of
+$\sigma_\theta$ has $z_p = -2$. So $\lambda = -2z_2/z_p$, computed from any spider in the class of
+$\varphi_\theta$, is well defined, and we put $c(\theta) = \lambda/2$.
+This is the number the spider algorithm computes: it iterates $\sigma_\theta$, and the
+iterates converge to $\varphi_\theta$ \cite[Thms.~5.1 and 7.7]{HS}. At the fixed point $f_{c(\theta)}$
+has a superattracting orbit of period $p$, and the dynamic ray of angle $\theta_j$ lands at
+the root of the $j$-th Fatou component of that orbit \cite[Prop.~4.2]{HS}. That
+$c(\theta)$ is the center of the component whose root is the landing point of the
+\emph{parameter} ray of angle $\theta$ is the reason the spider algorithm is used at all.
+We take this from \cite{HS} and do not prove it here (Remark~\ref{rem:cited}).
+
+\subsection{The identity criterion}
+
+Let $S = \hat\C \setminus \{z_1, \dots, z_p, \infty\}$. An \emph{arc} from $\infty$ to $z_j$
+is a path whose interior lies in $S$. Two such arcs are \emph{homotopic} if they are
+homotopic through such arcs with the endpoints fixed (the punctures stay fixed). We use
+one result from the theory of surfaces.
+
+\begin{fact}[Wilton {\cite[Lemma~8.3]{Wilton}}]\label{fact:wilton}
+Let $\{\alpha_1, \dots, \alpha_m\}$ and $\{\beta_1, \dots, \beta_m\}$ be collections of
+essential simple arcs on a surface $S$. Suppose that within each collection the arcs are pairwise in
+minimal position (no bigons) and pairwise non-isotopic, and that among any three of them
+two are disjoint (no triangles). If $\alpha_i$ is isotopic to $\beta_i$ for each $i$, then
+after an ambient isotopy of $S$, $\alpha_i = \beta_i$ for each $i$ (up to reparametrization).
+For arcs, homotopic and isotopic are equivalent \cite[\S6.3]{Wilton}.
+\end{fact}
+
+An arc is \emph{essential} unless it is homotopic into a puncture; an arc between two
+different punctures is essential. Disjoint arcs have no bigons and no triangles, and arcs
+with different endpoints are not isotopic. So Fact~\ref{fact:wilton} applies to the legs of
+any two $\theta$-spiders with the same feet:
+
+\begin{lemma}\label{lem:legwise}
+Let $\varphi, \psi$ be $\theta$-spiders with the same feet. If for every $j$ the $j$-th leg
+of $\varphi$ is homotopic in $S$ to the $j$-th leg of $\psi$, then $\varphi$ and $\psi$
+are equivalent.
+\end{lemma}
+
+\begin{proof}
+By Fact~\ref{fact:wilton} there is an isotopy $h_t$ of $S$, $0 \le t \le 1$, with
+$h_0 = \mathrm{id}$ and $h_1$ carrying the legs of $\varphi$ onto those of $\psi$. Each
+$h_t$ extends to a homeomorphism of $\hat\C$ fixing $z_1, \dots, z_p, \infty$, and it
+preserves orientation, so $h_t \circ \varphi$ is a $\theta$-spider (it preserves the circular
+order at $\infty$). Along the family $h_t \circ \varphi$ the feet do not move, so the ratios
+$z_j/z_2$ are constant. Its end $h_1 \circ \varphi$ has the legs of $\psi$, and differs from
+$\psi$ only by reparametrizing each leg, which is again a family of the allowed kind.
+\end{proof}
+
+\begin{theorem}[identity criterion]\label{thm:identity}
+Let $c_0$ be a center of exact period $p \ge 2$, and let $T$ be a $\theta$-spider whose feet
+are $z_1, \dots, z_p$ (the critical orbit of $c_0$ in the coordinates above). Suppose:
+\begin{enumerate}
+  \item[(a)] for $j = 1, \dots, p-1$, $z_j$ lies in the sector $K_j$ of
+  $P^{-1}(\gamma_1)$ (so that $\tilde z_j = z_j$);
+  \item[(b)] for $j = 1, \dots, p$, the new leg $\tilde\gamma_j$ is homotopic in $S$ to the
+  leg $\gamma_j$ of $T$.
+\end{enumerate}
+Then $T$ is equivalent to the fixed point $\varphi_\theta$, and $c_0 = c(\theta)$.
+\end{theorem}
+
+\begin{proof}
+Note that $P = p_\lambda$ with $\lambda = z_2 = 2c_0$ maps $z_j$ to $z_{j+1}$, so $z_j$ is
+one of the two points of $P^{-1}(z_{j+1})$, and (a) says it is the one the spider map picks.
+Also $\tilde z_p = -2 = z_p$. So $\sigma_\theta(T)$ and $T$ have the same feet, and by (b)
+and Lemma~\ref{lem:legwise} they are equivalent. So the class of $T$ is a fixed point of
+$\sigma_\theta$, and by Fact~\ref{fact:HS} it is $\varphi_\theta$. Equivalent spiders have the
+same ratio $z_2/z_p$, and $T$ has $z_p = -2$, so $c(\theta) = -z_2/z_p = z_2/2 = c_0$.
+\end{proof}
+
+How $T$ was found plays no role in the theorem. In practice we take the legs of the last
+spider of the spider iteration and move each foot to the exact orbit point of $c_0$ (they
+differ by about the error of the iteration). If that spider is not in the class of
+$\varphi_\theta$, condition (b) fails and nothing is claimed; we then try a later iterate.
+The remaining subsections explain how (a), (b) and ``$T$ is a $\theta$-spider'' are checked with
+interval arithmetic for the polygonal spiders used in the program.
+
+\subsection{Checking that \texorpdfstring{$T$}{T} is a \texorpdfstring{$\theta$}{theta}-spider}
+
+In the program, each leg is a polygon from a \emph{shoulder} $s_j$ with $|s_j| \approx R$
+($R = 10^6$) to the foot, followed by the ray $\{t s_j : t \ge 1\}$. We check, with
+$c_0$ replaced by the disk $|c - \tilde c| \le E$ (so that every statement holds for the
+true $c_0$):
+\begin{itemize}
+  \item the closed segments of different legs are disjoint. For the rays, it is enough to
+  test the segment $[s_j, 8 s_j]$ when all other vertices have modulus $< 2R$: beyond $|z| = 2R$
+  the legs are rays from $0$ in different directions;
+  \item the segments of one leg meet only at the shared vertices of consecutive segments,
+  and consecutive segments do not fold back on each other;
+  \item the arguments of the shoulders are in the cyclic order of the $\theta_j$.
+\end{itemize}
+Two segments $[a,b]$ and $[c,d]$ are certainly disjoint if $c$ and $d$ lie strictly on the
+same side of the line $ab$, or $a$ and $b$ strictly on the same side of the line $cd$. The sides
+are given by the signs of $\operatorname{Im}\bigl(\overline{(b-a)}(c-a)\bigr)$ and so on, which interval
+arithmetic decides unless they are too close to $0$. If any sign is undecided, the check fails.
+
+\subsection{Checking (a): the sector of a preimage}
+
+\begin{lemma}\label{lem:sector}
+Let $j + 1 \ne 1$, and suppose the segment $[z_2, z_{j+1}]$ does not contain $0$ and crosses $\gamma_1$
+transversally at finitely many points, none of them a vertex of $\gamma_1$. Let $r$ be the
+principal square root of $z_{j+1}/\lambda$ (for $j+1 = 2$, $r = 1$). Then $2(r - 1)$ is the
+point of $P^{-1}(z_{j+1})$ that lies in sector $A$ if the number of crossings is even, and the other point if it is odd.
+\end{lemma}
+
+\begin{proof}
+Write $P(z) = \lambda u^2$ with $u = 1 + z/2$. The segment $v(t) = 1 + t(z_{j+1}/\lambda - 1)$,
+$0 \le t \le 1$, from $1$ to $z_{j+1}/\lambda$ does not pass through $0$, and it does not cross
+the negative real axis either (a segment from $1$ that meets the negative real axis
+lies on the real line and passes through $0$). So $u(t) = \sqrt{v(t)}$ (principal branch)
+is continuous, $u(0) = 1$ and $u(1) = r$. The path $z(t) = 2(u(t) - 1)$ starts at $z = 0$,
+which is in sector $A$, ends at $2(r-1)$, and $P(z(t)) = \lambda v(t)$ runs along the segment
+$[z_2, z_{j+1}]$. Since $P$ is a local homeomorphism away from $-2$, each crossing of the
+segment with $\gamma_1$ corresponds to exactly one crossing of $z(t)$ with $P^{-1}(\gamma_1)$,
+and each such crossing changes the sector.
+\end{proof}
+
+The program computes the parity of the crossings of $[z_2, z_{j+1}]$ with the polygon $\gamma_1$
+(each crossing decided by the segment test above), takes $u = \pm r$ according to $K_j$,
+and checks that the disk of possible values of $2(u - 1)$ meets that of $z_j$ while the disk
+of $2(-u-1)$ does not. Since $z_j$ is one of the two, this proves $\tilde z_j = z_j$.
+
+\subsection{Computing the new legs}
+
+The new legs are lifts of polygons, which are arcs of hyperbolas. We replace each arc by its
+chord when this does not change the homotopy class, and otherwise subdivide. Write
+$u = 1 + z/2$, so that $P(z)/\lambda = u^2$ and the marked points become $u_k = 1 + z_k/2$.
+
+\begin{lemma}[continuation]\label{lem:cont}
+Let $[v_a, v_b]$ be a segment not containing $0$, and $u_a^2 = v_a$. The lift
+$u(t)$ of $v(t) = v_a + t(v_b - v_a)$ starting at $u_a$ ends at the square root
+$u_b$ of $v_b$ with $\operatorname{Re}(\bar u_a u_b) > 0$.
+\end{lemma}
+
+\begin{proof}
+Along a segment that misses $0$, $\arg v(t)$ changes by less than $\pi$ in total, so
+$\arg u(t)$ changes by less than $\pi/2$. Hence the angle between $u_a$ and $u_b$ is less
+than $\pi/2$, which is $\operatorname{Re}(\bar u_a u_b) > 0$. The other root $-u_b$ has negative real part of $\bar u_a(-u_b)$.
+\end{proof}
+
+\begin{lemma}[chord]\label{lem:chord}
+In the situation of Lemma~\ref{lem:cont}, assume also that $0$ is not on the line through $v_a, v_b$. Let
+$L$ be the closed region bounded by the lifted arc $u([0,1])$ and the chord $[u_a, u_b]$. Then
+\[
+  L = \{u \in \Delta(0, u_a, u_b) : u^2 \text{ lies on the closed side of the line } v_a v_b \text{ not containing } 0\},
+\]
+where $\Delta$ is the closed triangle, and $L$ is convex. If $L$ contains no marked point
+$u_k$ other than $u_a, u_b$, then the arc is homotopic to the chord with endpoints fixed,
+in the plane minus the marked points.
+\end{lemma}
+
+\begin{proof}
+The sector between the rays through $u_a$ and $u_b$ has opening $< \pi/2$, and $u \mapsto u^2$
+maps it bijectively onto the sector between the rays through $v_a$ and $v_b$. The arc is the
+preimage of the segment, so it divides the triangle $\Delta(0, u_a, u_b)$ into the part
+whose squares lie on the side of $0$ and the part on the other side. After a rotation
+$u \mapsto e^{-i\phi/2}u$ that makes the line $v_a v_b$ vertical at real part $d > 0$, the
+far side is $\{x^2 - y^2 \ge d\}$ intersected with the sector, the inside of one branch of a
+hyperbola, which is convex. So $L$ is the intersection of a triangle and a convex set,
+hence convex. Parametrize the arc and the chord by $t \in [0,1]$ with the same endpoints;
+the straight-line homotopy between them stays in $L$. It cannot pass through a marked point
+other than $u_a, u_b$, and it passes through $u_a$ or $u_b$ only at $t = 0, 1$, because they are
+extreme points of $L$.
+\end{proof}
+
+The membership test for $L$ consists of four sign tests, decided by interval arithmetic.
+For an almost straight arc (when $u_a$, $u_b$ and $0$ are nearly collinear the triangle test is
+undecided) we use a second test: the tangent direction of $u = \sqrt v$ is
+$(v_b - v_a)/(2u)$, so along the arc it turns by $\phi = |\arg(u_b/u_a)| < \pi/2$; the arc is
+convex, so it lies in the triangle on the chord whose base angles are at most $\phi$, which lies
+within distance $\tfrac{\ell}{2}\tan\phi$ of the chord ($\ell = |u_b - u_a|$). A marked point farther than this from the chord is not in $L$.
+If neither test excludes every marked point, the segment $[v_a,v_b]$ is bisected (up to 40
+times; then the check fails). The radial ray of a leg lifts to a radial ray from $0$ in the $u$-plane exactly.
+
+For $j < p$ the lift is started at the new foot $u = 1 + z_j/2$ and continued to the shoulder
+by Lemma~\ref{lem:cont}. For $j = p$ (the lift of $\gamma_1$, which ends at the critical
+value $0$) it is started at the shoulder with one of the two roots and continued to the
+last vertex before $0$; the last segment $[v, 0]$ lies on a ray from $0$, so its lift is
+the straight segment from $\sqrt v$ to $u = 0$, i.e.\ to $z = -2$. The root at the shoulder is
+chosen by the following rule.
+
+\begin{lemma}[circular order at $\infty$]\label{lem:order}
+The $2p$ directions $\pm\sqrt{s_k/\lambda}$ of the lifted rays of $T$ appear in the same cyclic
+order as the $2p$ angles $\theta_j$, $\theta_j + \frac12$ ($j = 1, \dots, p$), under a
+correspondence in which the two lifts of the ray of $\gamma_{j+1}$ go to $\theta_j$ and
+$\theta_j + \frac12$. The correspondence is unique up to exchanging $\theta_j$ with
+$\theta_j + \frac12$ for all $j$ at once.
+\end{lemma}
+
+\begin{proof}
+For large $|z|$, $\arg P(z) = \arg\lambda + 2\arg z + o(1)$, so on directions at $\infty$ the
+map $P$ acts as the double cover $D(t) = 2t + \arg\lambda/2\pi$ of the circle $\mathbb R/\mathbb Z$.
+The rays of $T$ have directions $d_k$ in the cyclic order of the $\theta_k$, so there is an
+orientation-preserving homeomorphism $h$ of the circle with $h(\theta_k) = d_k$. It lifts
+to an orientation-preserving homeomorphism $\tilde h$ with $D \circ \tilde h = h \circ (t \mapsto 2t)$. This
+$\tilde h$ maps the preimages $\theta_j, \theta_j + \frac12$ of $\theta_{j+1} = 2\theta_j$ onto the two
+lifted directions of the ray of $\gamma_{j+1}$, and preserves cyclic order. The lift
+$\tilde h$ is unique up to a half-turn, which exchanges $\theta_j$ and $\theta_j + \frac12$ for all $j$.
+\end{proof}
+
+The spider $\sigma_\theta(T)$ is again a $\theta$-spider \cite[\S3]{HS}. In the correspondence of the
+lemma, its leg $j$ then sits at $\theta_j$, not at $\theta_j + \frac12$. For $j < p$ the new leg is determined by
+its foot, which fixes the half-turn. The program checks, with interval arithmetic, that
+the directions of these legs and of the other lifts fit one correspondence. It then takes
+for $\tilde\gamma_p$ the lift of $\gamma_1$ at $\theta_p$. If neither or both lifts of
+$\gamma_1$ fit, it rejects.
+
+\subsection{Checking (b): homotopy classes as words}
+
+Let $\gamma_1, \dots, \gamma_p$ be the legs of $T$. Orient each from $\infty$ to its foot. A
+loop in $\C \setminus \{z_1,\dots,z_p\}$ that crosses the legs transversally (and avoids their
+vertices) gives a word in the letters $x_k^{\pm1}$: record $x_k^{+1}$ when crossing $\gamma_k$ from
+its right to its left, and $x_k^{-1}$ the other way.
+
+\begin{lemma}\label{lem:free}
+The fundamental group of $X = \C \setminus \{z_1, \dots, z_p\}$ is free on $p$ generators, and
+the reduced crossing word is an isomorphism from $\pi_1(X, b)$ to the free group
+$F(x_1,\dots,x_p)$. In particular two loops are homotopic if and only if their reduced words agree.
+\end{lemma}
+
+\begin{proof}[Sketch]
+The legs together with $\infty$ form a tree in the sphere with one vertex at $\infty$, so
+their complement $D = \C \setminus \bigcup \gamma_k$ is simply connected (an open disk). Thicken each
+leg to a thin strip $N_k$. Then $X = D \cup \bigcup_k (N_k \setminus \gamma_k)$, and van Kampen's
+theorem, applied by adding one strip at a time, gives a free generator for each leg: the
+class of a loop that crosses $\gamma_k$ once and no other leg. The word of a loop
+lists the strips it passes through, which is its image in the free group.
+\end{proof}
+
+\begin{lemma}\label{lem:coset}
+Let $\alpha$ be the leg $\gamma_j$ of $T$, and $\beta$ another arc from $\infty$ to $z_j$.
+Take a base point $b$ on the circle $|z| = 4R$ just counterclockwise of $\gamma_j$. Form
+the loop $\ell$ that goes from $b$ along the circle to $\beta$, along $\beta$ to a point $q$
+close to $z_j$, within a small disk around $z_j$ to the counterclockwise side of $\gamma_j$,
+and back to $b$ alongside $\gamma_j$. Let $\partial$ be the word of the full counterclockwise circle
+$|z| = 4R$ starting at $b$: the product of the $x_k^{-1}$ in counterclockwise order, ending with $x_j^{-1}$.
+Then $\beta$ is homotopic to $\alpha$ in $S$ if and only if the word of $\ell$ lies in
+$\langle \partial \rangle\, \langle x_j \rangle$, i.e.\ equals $\partial^b x_j^a$ for some integers $a, b$.
+\end{lemma}
+
+\begin{proof}
+Homotopy classes of arcs from the puncture $\infty$ to the puncture $z_j$ correspond to
+homotopy classes of paths from a small circle around $\infty$ (here $|z| = 4R$) to a small
+circle around $z_j$, where the endpoints may slide along these circles. With the path along $\alpha$ as reference,
+the class of $\beta$ is the class of $\ell$ modulo these slides. Sliding the start once around $\infty$ multiplies the word on
+the left by $\partial^{\pm1}$, and sliding the end once around $z_j$ multiplies it on the right by
+$x_j^{\pm 1}$ (the path alongside $\gamma_j$ crosses nothing). So $\beta \simeq \alpha$ if and only if
+$\ell \in \langle \partial\rangle \langle x_j \rangle$ in $\pi_1$, and by Lemma~\ref{lem:free} this is a statement about words.
+\end{proof}
+
+Membership is decided by trying the finitely many possible $b$: $\partial$ has
+only negative exponents, its last letter is $x_j^{-1}$ and its first letter is not $x_j^{\pm1}$. So $\partial^b x_j^a$ has
+reduced length at least $p|b| - 1$, and $|b| \le |\ell|/p + 1$, where $|\ell|$ is the
+reduced length of the word of $\ell$. For each $b$ in this range, reduce $\partial^{-b}\ell$ and see whether only
+letters $x_j^{\pm 1}$ remain.
+
+The program computes the word of $\ell$ for $\beta = \tilde\gamma_j$ (the chord polygon of
+the previous subsection, which is homotopic to the true lift by Lemma~\ref{lem:chord}).
+\begin{itemize}
+  \item The arc of $|z| = 4R$ from $b$ to the point where the lifted ray of $\tilde\gamma_j$ meets the circle
+  crosses only rays of $T$, at the arguments of their shoulders. The crossings follow from
+  comparing arguments.
+  \item The lifted ray $\{2(t u_0 - 1) : t \ge 1\}$, from $4R$ in to the lifted shoulder, the chords, and a
+  last piece of the last chord ending at a point $q$ closer to $z_j$ than half the distance
+  from $z_j$ to every segment of $T$ except the last segment of $\gamma_j$. Each segment is tested against every segment of
+  $T$ (and the rays up to $8|s_k|$). A proper crossing gives a letter whose sign is the sign of a cross
+  product, and crossings on one segment are sorted by their position along it. Any undecided sign, touching or
+  ambiguous order makes the check fail.
+  \item The small disk around $z_j$ and the path back alongside $\gamma_j$ contribute only
+  letters $x_j^{\pm1}$ and nothing, respectively, which do not affect the test.
+\end{itemize}
+
+\begin{remark}[cited and unchecked]\label{rem:cited}
+The conclusion $c_0 = c(\theta)$ rests on Fact~\ref{fact:HS}, a special case of Thurston's
+theorem, which we use as stated. Two further points are taken from \cite{HS}
+without our own proof. First, the identification of $c(\theta)$ with the center of the
+component at the landing point of the parameter ray of angle $\theta$. Second, the
+choice of $\tilde\gamma_p$: \cite{HS} define it through the kneading symbols ${*}_1,{*}_2$
+and assert (as an exercise) that the new legs keep the circular order at $\infty$. We
+use the circular order as the definition. It is the convention of the program
+(\texttt{spidermap}), whose results agree with independent reference centers
+(Section~\ref{sec:numerics}).
+\end{remark}
+
+\begin{remark}[pruned spiders]
+Before the polygons are lifted, the program \texttt{spidermap} removes a vertex of a leg when the
+triangle it forms with its neighbours contains no foot. This keeps the homotopy class of
+that leg, but it can move the leg across another leg, so the result need not be a
+$\theta$-spider. This is not a rounding problem: it also happens with legs in BigFloat. For $\theta = 35/93$ the iteration
+converges with the right feet, but legs 5 and 6 cross, and the check ``$T$ is a
+$\theta$-spider'' rejects the spider. Without pruning (\texttt{prune=false}) the legs stay disjoint, and the fifth
+iterate from the standard spider passes. For the certificate we therefore fall back to
+unpruned iterates when the spider from \texttt{spider\_solve} is rejected.
+\end{remark}
 
 \begin{remark}[termination]
 The checks in Steps 1--3 are strict inequalities that hold at the center itself (there
@@ -319,6 +659,36 @@ and \texttt{spiderlab/results/koebe\_*}.
 For all 487 periodic angles of period $\le 9$, with $\tilde c$ the reference center, $R$ was $1/8$ of the size estimate $1/|\beta\lambda^2|$
 commonly used in Mandelbrot software. We observed this numerically and have not derived it.
 
+\paragraph{Which component (Section~\ref{sec:which}).} Script
+\texttt{spiderlab/experiments/identity\_sweep.jl}, prototype \texttt{spiderlab/SpiderCertificate.jl},
+data \texttt{spiderlab/results/identity\_*}. The spider $T$ is the last spider of
+\texttt{spider\_solve} (feet in 256-bit, legs in double precision) with its feet moved to the
+orbit of the certified center. If $T$ is rejected, the unpruned iterates
+$\sigma^k$(standard spider), $k = 0, 1, \dots$, are tried instead.
+\begin{itemize}
+  \item All 982 periodic angles of period $2 \le p \le 10$: all certified. For 822 the
+  spider from \texttt{spider\_solve} was accepted. For the other 160 it was rejected
+  because two of its legs cross (pruning, see the remark above), and an unpruned iterate with
+  $k \le 11$ was accepted. Median time 0.9\,ms per certificate, at most 96\,ms.
+  \item Families up to period 64: 68 of 82 certified. All random angles (33, up to period 64) and the
+  period-doubling cascade (up to 64) were certified, and so were the families near the cusp and near $-2$
+  up to period 48. The families approximating the Misiurewicz points were certified up to period 20. In the 14
+  failures the legs of $T$ could not be shown to be disjoint: the feet cluster more tightly than
+  double-precision legs can separate. These are rejections, not wrong answers.
+  \item Without Newton's method: for every periodic angle of period $\le 7$, and three families at
+  periods 8--12, the unpruned iterate $\sigma^k$(standard spider) with feet moved to the
+  certified center was accepted from a median of $k = 1$ (at most 11). With pruning the median is also 1, but
+  for 4 of the 130 angles ($16/127$, $32/127$, $85/511$, $341/2047$) no pruned iterate up to $k = 200$ was accepted.
+  \item Spiders that are not the fixed point must be rejected. We took the 114 accepted spiders for angles of period 3--7 and
+  applied a Dehn twist (and its inverse) about a circle around two feet, centered on
+  the orbit of the center. That gives 1002 spiders that are $\theta$-spiders with the right feet,
+  but in a different class. None was certified: 650 failed condition (b) and 352
+  condition (a). The same construction with a zero twist was certified in all 42 cases. The
+  certified center of another component of the same period (e.g.\ $3/7$, $6/7$ for
+  $\theta = 1/7$), combined with $\theta$-spiders, was rejected in all 24 cases. For angles that
+  land at the same root (such as $1/7$ and $2/7$), the center of one was certified for the other.
+\end{itemize}
+
 \begin{thebibliography}{9}
 \bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
   arithmetic}, IEEE Trans.\ Comput.\ 66 (2017), 1281--1292.
@@ -328,6 +698,8 @@ commonly used in Mandelbrot software. We observed this numerically and have not 
 \bibitem{Duren} P.~L.~Duren, \emph{Univalent Functions}, Springer, 1983.
 \bibitem{HS} J.~H.~Hubbard and D.~Schleicher, \emph{The spider algorithm}, in: Complex
   Dynamical Systems, Proc.\ Sympos.\ Appl.\ Math.\ 49, AMS, 1994, 155--180.
+\bibitem{Wilton} H.~Wilton, \emph{Mapping class groups}, lecture notes, University of
+  Cambridge, 2021, \S6.3 and Lemma~8.3.
 \bibitem{MilnorDOCV} J.~Milnor, \emph{Dynamics in one complex variable: introductory lectures},
   Stony Brook preprint 1990/5, \texttt{arXiv:math/9201272}.
 \bibitem{MilnorOrbits} J.~Milnor, \emph{Periodic orbits, external rays and the Mandelbrot set:
