@@ -16,6 +16,14 @@ BinaryExpansion
 KneadingSequence
 ```
 
+### Orbit portraits
+
+```@docs
+OrbitPortrait
+characteristicarc
+isprimitive
+```
+
 ### Internal addresses
 
 ```@docs
@@ -48,6 +56,7 @@ parameter
 flowchart TD
     Seq["Sequences.jl"]
     KS["KneadingSequence.jl"]
+    OP["OrbitPortraits.jl"]
     IA["InternalAddress.jl"]
     G["Graphs.jl"]
     HT["HubbardTrees.jl"]
@@ -58,6 +67,7 @@ flowchart TD
     ET["embedtrees.jl"]
 
     Seq --> KS
+    KS --> OP
     KS --> IA
     Seq --> G
     G --> HT
