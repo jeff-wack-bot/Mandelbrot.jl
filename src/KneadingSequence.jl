@@ -224,18 +224,18 @@ function Base.isless(a::Sequence{Digit{N}}, b::Sequence{Digit{N}}) where {N}
 end
 
 
+# θ = (P + R/(2^k - 1)) / 2^l with P the preperiodic digits and R the repetend, in exact
+# BigInt arithmetic (the Int version overflowed for preperiod + period ≥ 63). The result is a
+# Rational{Int} when it fits, for backward compatibility, and a Rational{BigInt} otherwise.
 function Base.Rational(bits::BinaryExpansion)
-    theta = 0 // 1
+    l = bits.preperiod
     k = bits.period
-    r = 1 // (1 // 1 - (2 // 1)^-k)
-    for (ii, digit) in enumerate(bits.items)
-        if digit == Digit{2}(1)
-            if ii <= bits.preperiod
-                theta += (2 // 1)^(-ii)
-            else
-                theta += r * (2 // 1)^(-ii)
-            end
-        end
+    P = foldl((a, d) -> 2a + Int(d), bits.items[1:l]; init = big(0))
+    R = foldl((a, d) -> 2a + Int(d), bits.items[(l + 1):end]; init = big(0))
+    theta = (P * (big(2)^k - 1) + R) // ((big(2)^k - 1) * big(2)^l)
+    theta == 1 && (theta = big(0) // 1)
+    if typemin(Int) <= numerator(theta) <= typemax(Int) && denominator(theta) <= typemax(Int)
+        return Rational{Int}(theta)
     end
     return theta
 end

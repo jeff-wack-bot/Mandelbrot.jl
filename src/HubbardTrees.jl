@@ -48,7 +48,7 @@ end
 #Question: """
 function addsequence(Htree, Kseq, (A, Bset), newpoint)
     if newpoint in collect(keys(Htree))
-        print("warning: point already in tree")
+        # happens when β or -β is already a vertex (e.g. a critical orbit that lands on β)
         return Htree
     end
     B = pop!(Bset)

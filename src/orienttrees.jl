@@ -121,33 +121,79 @@ function characteristicorbits(H)
 end
 
 function OrientedHubbardTree(AIA::AngledInternalAddress)
-    #Construct the unoriented Hubbard tree from the internal address ignoring the angles
-    H = HubbardTree(InternalAddress(AIA.addr))
+    K = KneadingSequence(InternalAddress(AIA.addr))
+    return OrientedHubbardTree(K, n -> angleatperiod(AIA, n))
+end
+
+"""
+    OrientedHubbardTree(A::InfiniteAngledInternalAddress)
+
+The oriented Hubbard tree of a Misiurewicz parameter: the kneading sequence of `A` must be
+preperiodic (it is when `A` comes from a preperiodic angle). The tree is finite; only the
+angles of `A` at the periods of its characteristic points are used.
+"""
+function OrientedHubbardTree(A::InfiniteAngledInternalAddress)
+    K = A.kneading
+    K isa Sequence || throw(ArgumentError("the kneading sequence of this address is not known to be preperiodic"))
+    return OrientedHubbardTree(K, n -> angleatperiod(A, n))
+end
+
+# the angle of the address at the entry equal to n (characteristic points of period n of the
+# Hubbard tree correspond to the entries n of the internal address)
+function angleatperiod(AIA::AngledInternalAddress, n::Int)
+    k = findfirst(==(n), AIA.addr)
+    (k === nothing || k == length(AIA.addr)) && error("no angle at period $n in $AIA")
+    return AIA.angles[k]
+end
+function angleatperiod(A::InfiniteAngledInternalAddress, n::Int)
+    k = 1
+    while A.addr[k] < n
+        k += 1
+    end
+    A.addr[k] == n || error("$n is not an entry of the internal address")
+    return A.angles[k]
+end
+
+"""
+    OrientedHubbardTree(K::KneadingSequence, angleat)
+
+The Hubbard tree of the (periodic or preperiodic) kneading sequence `K`, with the cyclic order
+at each characteristic point of period n given by the rotation number `angleat(n)` (the angle of
+the angled internal address at its entry n, TreesBook Lemma 11.14).
+
+(The constructor from an `AngledInternalAddress` used to pair the angles with denominator ≠ 2
+with the characteristic points in order along [0, c₁]. Pairing by period gives the same trees
+for all periodic angles of period ≤ 11 and also works for preperiodic kneading sequences, whose
+addresses are infinite.)
+"""
+function OrientedHubbardTree(K::Sequence, angleat)
+    #Construct the unoriented Hubbard tree from the kneading sequence
+    H = HubbardTree(K)
 
     #Find the boundary between the '0' region and the '1' region as the path between the beta fixed point and its preimage
     (H, boundary) = addboundary(H)
-
-    #Filter the angles for those describing the characteristic points
-    charangles = filter(x -> denominator(x) != 2, AIA.angles)
 
     #create empty oriented tree.
     orientedH = Dict{KneadingSequence, Vector{KneadingSequence}}()
 
     charorbits = characteristicorbits(H)
-    for (node, ang) in zip(charorbits, charangles)
+    for node in charorbits
+        ang = angleat(node[1].period)
         merge!(orientedH, orientpreimages(H.adj, node[2], orientcharacteristic(H, node[1], ang)))
     end
 
-    #Deal with the critical orbit
+    # Deal with the critical orbit and the orbit of -β. In a periodic tree these are endpoints or
+    # have two arms, so any order is right. A preperiodic critical orbit can land on a
+    # characteristic point (or a preimage of one) that is already oriented: keep that orientation.
     zero = H.criticalpoint
     for node in orbit(zero).items
-        push!(orientedH, Pair(node, collect(H.adj[node])))
+        get!(orientedH, node, collect(H.adj[node]))
     end
 
     mbeta = Sequence{KneadingSymbol{3}}(KneadingSymbol{3}[KneadingSymbol{3}("A"), KneadingSymbol{3}("B")], 1)
     #deal with beta orbit
     for node in orbit(mbeta).items
-        push!(orientedH, Pair(node, collect(H.adj[node])))
+        get!(orientedH, node, collect(H.adj[node]))
     end
 
     if orientedH[zero][1].items[1] == KneadingSymbol{3}("B")
@@ -377,8 +423,13 @@ function criticalanglesof(OH::OrientedHubbardTree)
     neighb = initialneighb
     angles = [Digit{2}[] for x in 1:2]
     visited = []
-    while !(node in visited)
-        push!(visited, node)
+    # For a periodic critical orbit we stop at the first repeated vertex (the original rule).
+    # For a preperiodic one the orbit closes up at a periodic vertex that may be a branch
+    # point, where the direction we look from matters: the state is (vertex, direction).
+    periodic = zero.preperiod <= 1
+    state() = periodic ? node : (node, neighb)
+    while !(state() in visited)
+        push!(visited, state())
         if OZ[node] === nothing #We are on the boundary and need to use neighbor info
             for ii in 1:2
                 if OZ[neighb] === nothing
@@ -410,7 +461,11 @@ function criticalanglesof(OH::OrientedHubbardTree)
         node = shift(node)
         neighb = neighbortowards(H, node, shift(neighb))
     end
-    thetadigits = [BinaryExpansion(digits, node.preperiod) for digits in angles]
+    # the digits repeat from the first visit of the repeated vertex on (this used to take
+    # node.preperiod, which is 0 for the periodic vertex where a preperiodic orbit closes up,
+    # so Misiurewicz angles came out as periodic angles)
+    pre = findfirst(==(state()), visited) - 1
+    thetadigits = [BinaryExpansion(digits, pre) for digits in angles]
     return thetadigits
 end
 
@@ -422,7 +477,7 @@ function angleclusters(H::OrientedHubbardTree)
 end
 
 
-function criticalanglesof(aia::AngledInternalAddress)
+function criticalanglesof(aia::Union{AngledInternalAddress,InfiniteAngledInternalAddress})
     OH = OrientedHubbardTree(aia)
     return criticalanglesof(OH)
 end

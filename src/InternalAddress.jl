@@ -30,8 +30,12 @@ function InternalAddress(n::Rational)
 end
 
 function InternalAddress(K::KneadingSequence)
+    # a preperiodic kneading sequence has an infinite internal address
+    K.preperiod == 0 || return InfiniteInternalAddress(K)
     return InternalAddress(rhosequence(K, 1))
 end
+
+InternalAddress(K::LazySequence{<:KneadingSymbol}) = InfiniteInternalAddress(K)
 
 #Works only for finite internal addresses
 function KneadingSequence(intadd::InternalAddress)
@@ -146,8 +150,26 @@ struct AngledInternalAddress
     angles::Vector{Rational}
 end
 
-#Lemma 11.14 TreesBook page 146
-function AngledInternalAddress(theta)
+# Lemma 11.14 TreesBook page 146. Periodic θ: the finite address of the component whose root
+# the ray θ lands at; preperiodic θ: the infinite address of the Misiurewicz parameter.
+function AngledInternalAddress(theta::Rational)
+    K = KneadingSequence(theta)
+    K.preperiod == 0 || return InfiniteAngledInternalAddress(theta, K)
+    # entries s_{k+1} = ρ(s_k), denominators from K, numerators from θ (exact, with powermod)
+    addr = Int[1]
+    while (s = rhoof(K, addr[end])) !== nothing
+        push!(addr, s)
+    end
+    angles = Rational[]
+    for k in 1:(length(addr) - 1)
+        q = denominator_at(K, addr[k], addr[k + 1])
+        push!(angles, numerator_at(theta, addr[k], q) // q)
+    end
+    return AngledInternalAddress(addr, angles)
+end
+
+# The original implementation (kept for cross-checking in the tests).
+function AngledInternalAddress_reference(theta)
     intadd = InternalAddress(KneadingSequence(theta))
     denoms = denominators(intadd)
     angles = Rational[]

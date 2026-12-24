@@ -26,6 +26,10 @@ export OrbitPortrait, characteristicarc, isprimitive
 include("InternalAddress.jl")
 export InternalAddress
 
+include("InfiniteAddress.jl")
+export LazySequence, AbstractSequence, NotDetermined, prefix, isdetermined, knownlength,
+    LazyBinaryExpansion, InfiniteInternalAddress, InfiniteAngledInternalAddress, isconsistent
+
 include("Graphs.jl")
 include("HubbardTrees.jl")
 export HubbardTree
