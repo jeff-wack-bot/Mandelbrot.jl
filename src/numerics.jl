@@ -66,12 +66,12 @@ end
 
 function advance!(R::ParameterRay{T}, levels::Integer) where {T}
     # Ray points at level m lie about 2^{-m} from M (in scale), so a BigFloat ray needs about
-    # m bits at level m: raise the precision as the ray goes deeper instead of failing
+    # m bits at level m: raise the precision when the level reaches it, instead of failing
     if T === BigFloat
         while levels > 0
-            room = R.prec - 64 - R.level
+            room = R.prec - R.level   # (a type (24, 40) ray failed at level 256 with 194 bits)
             if room <= 0
-                R.prec = max(2R.prec, R.level + 128)
+                R.prec = R.level + levels + 64   # enough for the whole request, no more
                 R.c = setprecision(() -> Complex{BigFloat}(R.c), BigFloat, R.prec)
                 continue
             end

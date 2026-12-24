@@ -129,7 +129,6 @@ function _locate_center(θ, p; digits, check, maxdepthfactor)
     advance!(R, max(16, 2p))
     c = nothing
     while R.level <= maxdepthfactor * p + 64
-        prec = max(prec, R.prec)
         cn, ok = nucleus(R.c, p; prec = prec)
         if ok && exactperiod_ok(cn, p)
             s = setprecision(() -> size_estimate(cn, p), BigFloat, prec)
