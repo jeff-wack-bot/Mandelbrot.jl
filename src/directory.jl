@@ -129,6 +129,7 @@ function _locate_center(θ, p; digits, check, maxdepthfactor)
     advance!(R, max(16, 2p))
     c = nothing
     while R.level <= maxdepthfactor * p + 64
+        prec = max(prec, R.prec)
         cn, ok = nucleus(R.c, p; prec = prec)
         if ok && exactperiod_ok(cn, p)
             s = setprecision(() -> size_estimate(cn, p), BigFloat, prec)
@@ -189,13 +190,14 @@ end
 
 function _locate_misiurewicz(θ, l, k; digits, check, maxdepthfactor)
     q = l + 1
-    prec = max(bitsfor(digits), 2(q + k) + 64)
+    prec = max(bitsfor(digits), 4(q + k) + 64)   # ~1 bit per level of the ray, depth 4(q + k)
     R = ParameterRay(θ; prec = prec)
     advance!(R, max(24, 4(q + k)))
     prev = nothing
     c = nothing
     tol = BigFloat(2)^(-prec ÷ 2)
     while R.level <= maxdepthfactor * (q + k) + 64
+        prec = max(prec, R.prec)   # the ray raises its precision as it goes deeper
         cn, ok = misiurewicz(R.c, q, k; prec = prec)
         if ok && prev !== nothing && abs(cn - prev) <= tol * (1 + abs(cn))
             c = cn

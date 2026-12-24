@@ -65,6 +65,26 @@ function ParameterRay(θ, ::Type{T} = BigFloat; prec::Int = 256, sharpness::Int 
 end
 
 function advance!(R::ParameterRay{T}, levels::Integer) where {T}
+    # Ray points at level m lie about 2^{-m} from M (in scale), so a BigFloat ray needs about
+    # m bits at level m: raise the precision as the ray goes deeper instead of failing
+    if T === BigFloat
+        while levels > 0
+            room = R.prec - 64 - R.level
+            if room <= 0
+                R.prec = max(2R.prec, R.level + 128)
+                R.c = setprecision(() -> Complex{BigFloat}(R.c), BigFloat, R.prec)
+                continue
+            end
+            n = min(levels, room)
+            _advance!(R, n)
+            levels -= n
+        end
+        return R
+    end
+    return _advance!(R, levels)
+end
+
+function _advance!(R::ParameterRay{T}, levels::Integer) where {T}
     withprec(T, R.prec) do
         c = R.c
         tol = eps(T) * 2^20
