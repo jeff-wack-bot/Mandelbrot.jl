@@ -24,6 +24,7 @@ makedocs(;
         "Guide" => [
             "Introduction" => "introduction.md",
             "Kneading Sequences" => "kneadingsequence.md",
+            "Orbit Portraits" => "orbitportraits.md",
             "Spider Algorithm" => "spider.md",
             "Internal Addresses" => "angledaddress.md",
             "Hubbard Trees" => "hubbardtrees.md",

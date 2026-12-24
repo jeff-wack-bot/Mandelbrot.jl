@@ -37,6 +37,39 @@ using Test
         @test roundtrip(197 // 341)
     end
 
+    @testset "Orbit Portraits" begin
+        # the examples in Milnor, Periodic orbits, external rays and the Mandelbrot set, §2
+        P = OrbitPortrait(3 // 7)
+        @test P == OrbitPortrait([[3 // 7, 4 // 7], [6 // 7, 1 // 7], [5 // 7, 2 // 7]])
+        @test (P.period, P.valence, P.rayperiod) == (3, 2, 3) && isprimitive(P)
+        P = OrbitPortrait(4 // 9)
+        @test P == OrbitPortrait([[4 // 9, 5 // 9], [8 // 9, 1 // 9], [7 // 9, 2 // 9]])
+        @test (P.period, P.valence, P.rayperiod) == (3, 2, 6) && !isprimitive(P)
+        P = OrbitPortrait(12 // 31)
+        @test P == OrbitPortrait([[11 // 31, 12 // 31], [22 // 31, 24 // 31], [13 // 31, 17 // 31], [26 // 31, 3 // 31], [21 // 31, 6 // 31]])
+        @test characteristicarc(P) == (11 // 31, 12 // 31)
+        @test OrbitPortrait(1 // 7) == OrbitPortrait([[1 // 7, 2 // 7, 4 // 7]])
+        @test characteristicarc(OrbitPortrait(0 // 1)) == (0 // 1, 1 // 1)
+        # both endpoints of the characteristic arc give the same portrait
+        @test OrbitPortrait(1 // 5) == OrbitPortrait(4 // 15)
+        @test OrbitPortrait(11 // 31)[1] == [11 // 31, 12 // 31]
+        # the characteristic arcs are the pairs of Lavaurs' algorithm (periods 2 to 6)
+        crosses((a, b), (c, d)) = (a < c < b) != (a < d < b)
+        chords = Tuple{Rational{Int}, Rational{Int}}[]
+        for k in 2:6
+            unpaired = [j // (2^k - 1) for j in 1:(2^k - 2) if orbit(j // (2^k - 1)).period == k]
+            while !isempty(unpaired)
+                a = popfirst!(unpaired)
+                b = popat!(unpaired, findfirst(b -> !any(ch -> crosses((a, b), ch), chords), unpaired))
+                push!(chords, (a, b))
+            end
+        end
+        @test all(ch -> characteristicarc(OrbitPortrait(ch[1])) == ch == characteristicarc(OrbitPortrait(ch[2])), chords)
+        @test_throws ArgumentError OrbitPortrait(1 // 6)
+        @test_throws ArgumentError OrbitPortrait([[3 // 7, 4 // 7], [1 // 7, 6 // 7]])
+        @test_throws ArgumentError OrbitPortrait([[1 // 7, 2 // 7]])
+    end
+
     @testset "Spiders" begin
         function lands(theta, z)
             return isapprox(parameter(theta, 1000), z; atol = 1.0e-12)
