@@ -64,24 +64,33 @@ function ParameterRay(θ, ::Type{T} = BigFloat; prec::Int = 256, sharpness::Int 
     end
 end
 
-function advance!(R::ParameterRay{T}, levels::Integer) where {T}
-    # Ray points at level m lie about 2^{-m} from M (in scale), so a BigFloat ray needs about
-    # m bits at level m: raise the precision when the level reaches it, instead of failing
-    if T === BigFloat
-        while levels > 0
-            room = R.prec - R.level   # (a type (24, 40) ray failed at level 256 with 194 bits)
-            if room <= 0
-                R.prec = R.level + levels + 64   # enough for the whole request, no more
-                R.c = setprecision(() -> Complex{BigFloat}(R.c), BigFloat, R.prec)
-                continue
+struct RayPrecisionLoss <: Exception
+    level::Int
+end
+
+function advance!(R::ParameterRay{T}, levels::Integer; maxprec::Int = 1 << 16) where {T}
+    # Ray points at level m are about 2^{-m} apart in scale, so deep rays need more bits. How
+    # many depends on the angle (a ray of preperiod 24, period 40 failed at level 256 with
+    # 194 bits, while centers of period 256 trace to level 768 with 576), so the precision is
+    # raised when Newton's method actually fails. By then the ray point has already drifted
+    # (resuming from the last level fails again at the same level), so the ray is traced again
+    # from the start at twice the precision; the total cost is at most a few times that of
+    # the final pass.
+    target = R.level + levels
+    while R.level < target
+        try
+            _advance!(R, target - R.level)
+        catch e
+            (e isa RayPrecisionLoss && T === BigFloat && 2R.prec <= maxprec) ||
+                (e isa RayPrecisionLoss ? error("parameter ray: Newton's method failed at level $(e.level)") : rethrow())
+            R.prec *= 2
+            R.level = 0
+            R.c = withprec(T, R.prec) do
+                Complex{T}(R.er * cispi(2 * anglefloat(T, R.angle, 0)))
             end
-            n = min(levels, room)
-            _advance!(R, n)
-            levels -= n
         end
-        return R
     end
-    return _advance!(R, levels)
+    return R
 end
 
 function _advance!(R::ParameterRay{T}, levels::Integer) where {T}
@@ -102,14 +111,14 @@ function _advance!(R::ParameterRay{T}, levels::Integer) where {T}
                         z = z^2 + c
                     end
                     δ = (z - t) / dz
-                    isfinite(δ) || error("parameter ray: Newton's method failed at level $m")
+                    isfinite(δ) || throw(RayPrecisionLoss(m))
                     c -= δ
                     abs(δ) < tol * max(1, abs(c)) && break
                 end
             end
             R.level = m
+            R.c = c        # kept per level, so that a retry resumes from the last good level
         end
-        R.c = c
     end
     return R
 end
