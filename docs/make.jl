@@ -29,6 +29,7 @@ makedocs(;
             "Internal Addresses" => "angledaddress.md",
             "Hubbard Trees" => "hubbardtrees.md",
             "Dynamic Rays" => "juliasets.md",
+            "The Directory" => "directory.md",
         ],
         "Gallery" => "treeplots.md",
         "Reference" => [

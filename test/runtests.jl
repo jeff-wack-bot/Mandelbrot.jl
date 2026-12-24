@@ -93,4 +93,6 @@ using Test
         include("testspider.jl")
     end
 
+    include("testdirectory.jl")
+
 end
