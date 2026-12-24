@@ -28,6 +28,13 @@ using Test
         @test roundtrip(2 // 9)
         @test roundtrip(7 // 19)
         @test roundtrip(6 // 7)
+        # primitive components in a 1/3-limb whose period is not a multiple of 3n
+        # (orientcharacteristic used to find two equal arms here)
+        @test roundtrip(103 // 255)
+        @test roundtrip(151 // 255)
+        @test roundtrip(430 // 1023)
+        @test roundtrip(463 // 1023)
+        @test roundtrip(197 // 341)
     end
 
     @testset "Spiders" begin
