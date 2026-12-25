@@ -75,57 +75,37 @@ A|AB|
 const KneadingSequence = Sequence{<:KneadingSymbol}
 
 function KneadingSequence(angle)
-    orb = orbit(angle)
+    orb = orbit(double, angle)
     return thetaitinerary(angle, orb)
 end
 
-# I don't like how this 'bakes in' *2
-"""
-    orbit(θ::Rational)
-
-Return the orbit of the angle `θ` under doubling ``θ ↦ 2θ`` mod 1, as a `Sequence`.
-
-# Examples
-```jldoctest
-julia> orbit(1//6)
-1//6|1//3 2//3|
-```
-"""
-function orbit(angle::T) where {T}
-    items = T[]
-
-    while !(angle in items)
-        push!(items, angle)
-        angle = angle * 2 % 1
-    end
-
-    preperiod = findall(x -> x == angle, items)[1] - 1
-
-    return Sequence{T}(items, preperiod)
-
+function double(x)
+    return x * 2 % 1
 end
 
-"""
-    orbit(s::Sequence)
 
-Return the orbit of `s` under [`shift`](@ref), as a `Sequence` of sequences.
 """
-function orbit(seq::Sequence)
-    items = Sequence[]
+    orbit(f, x)
 
-    while isempty(findall(x -> x == seq, items))
-        push!(items, seq)
-        seq = shift(seq)
+Return the forward orbit ``x, f(x), f(f(x)), …`` of `x` under `f`, as an eventually periodic
+[`Sequence`](@ref). Iteration stops at the first repeated point.
+"""
+function orbit(f, x::T) where {T}
+    items = T[]
+
+    while !(x in items)
+        push!(items, x)
+        x = f(x)
     end
 
-    preperiod = findall(x -> x == seq, items)[1] - 1
+    preperiod = findfirst(y -> y == x, items) - 1
 
-    return Sequence{Sequence}(items, preperiod)
+    return Sequence{T}(items, preperiod)
 end
 
 
 function thetaitinerary(theta, angle)
-    return thetaitinerary(theta, orbit(angle))
+    return thetaitinerary(theta, orbit(double, angle))
 end
 
 function thetaitinerary(theta, orb::Sequence)
@@ -190,7 +170,7 @@ julia> Rational(BinaryExpansion(1//6))
 const BinaryExpansion = Sequence{Digit{2}}
 
 function BinaryExpansion(theta)
-    orb = orbit(theta % 1)
+    orb = orbit(double, theta % 1)
     itinerary = Digit{2}[]
     zero = Digit{2}(0)
     one = Digit{2}(1)

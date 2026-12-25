@@ -140,13 +140,13 @@ function OrientedHubbardTree(AIA::AngledInternalAddress)
 
     #Deal with the critical orbit
     zero = H.criticalpoint
-    for node in orbit(zero).items
+    for node in orbit(shift, zero).items
         push!(orientedH, Pair(node, collect(H.adj[node])))
     end
 
     mbeta = Sequence{KneadingSymbol{3}}(KneadingSymbol{3}[KneadingSymbol{3}("A"), KneadingSymbol{3}("B")], 1)
     #deal with beta orbit
-    for node in orbit(mbeta).items
+    for node in orbit(shift, mbeta).items
         push!(orientedH, Pair(node, collect(H.adj[node])))
     end
 

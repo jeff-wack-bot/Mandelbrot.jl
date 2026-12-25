@@ -25,7 +25,7 @@ function HubbardTree(K::KneadingSequence)
     K = Sequence{KneadingSymbol{3}}(K)
     starK = prepend(K, KneadingSymbol{3}("*"))
     #We begin with the critical orbit
-    markedpoints = copy(orbit(starK).items)
+    markedpoints = copy(orbit(shift, starK).items)
 
     H = Dict([Pair(starK, Set([K])), Pair(K, Set([starK]))])
     #println(H)
