@@ -198,19 +198,23 @@ end
 
 
 function Base.Rational(bits::BinaryExpansion)
-    theta = 0 // 1
+    theta = BigInt(0)
     k = bits.period
-    r = 1 // (1 // 1 - (2 // 1)^-k)
+    r = BigInt(1) // (BigInt(1) - (BigInt(1) // BigInt(2))^k)
     for (ii, digit) in enumerate(bits.items)
         if digit == Digit{2}(1)
             if ii <= bits.preperiod
-                theta += (2 // 1)^(-ii)
+                theta += (BigInt(1) // BigInt(2))^(ii)
             else
-                theta += r * (2 // 1)^(-ii)
+                theta += r * (BigInt(1) // BigInt(2))^(ii)
             end
         end
     end
-    return theta
+    if numerator(theta) <= typemax(Int) && denominator(theta) <= typemax(Int)
+        return Rational{Int}(theta)
+    else
+        return theta
+    end
 end
 
 function thetaitinerary(theta::BinaryExpansion, orb::Sequence)
