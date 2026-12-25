@@ -107,7 +107,7 @@ function isformalportrait(sets)
     allequal(orbit(double, t).period for A in sets for t in A) || return false
     for j in 1:p
         A, B = sets[j], sets[mod1(j + 1, p)]
-        images = doubling.(A)
+        images = double.(A)
         sort(images) == B || return false
         # the images, in the cyclic order of A, are in cyclic order in B
         idx = [searchsortedfirst(B, t) for t in images]
