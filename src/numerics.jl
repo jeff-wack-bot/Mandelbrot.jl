@@ -23,7 +23,7 @@ withprec(f, ::Type, prec) = f()
 `(l, k)`: the preperiod and period of θ under doubling (exact).
 """
 function angletype(θ::Rational)
-    o = orbit(mod(θ, 1))
+    o = orbit(double, mod(θ, 1))
     return (o.preperiod, o.period)
 end
 

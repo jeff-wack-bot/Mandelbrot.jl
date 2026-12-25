@@ -275,5 +275,5 @@ numembeddings(addr::Vector{Int}) = numembeddings(InternalAddress(addr))
 numembeddings(theta::Rational) = numembeddings(InternalAddress(theta))
 
 function period(theta)
-    return orbit(theta).period
+    return orbit(double, theta).period
 end

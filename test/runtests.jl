@@ -57,7 +57,7 @@ using Test
         crosses((a, b), (c, d)) = (a < c < b) != (a < d < b)
         chords = Tuple{Rational{Int}, Rational{Int}}[]
         for k in 2:6
-            unpaired = [j // (2^k - 1) for j in 1:(2^k - 2) if orbit(j // (2^k - 1)).period == k]
+            unpaired = [j // (2^k - 1) for j in 1:(2^k - 2) if orbit(double, j // (2^k - 1)).period == k]
             while !isempty(unpaired)
                 a = popfirst!(unpaired)
                 b = popat!(unpaired, findfirst(b -> !any(ch -> crosses((a, b), ch), chords), unpaired))

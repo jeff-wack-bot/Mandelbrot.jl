@@ -61,7 +61,7 @@ unit circle, translated so that the foot of leg 1 sits at the critical value 0.
 """
 function standardspider(theta::Rational; feet::Type{<:AbstractFloat}=Float64,
                         legs::Type{<:AbstractFloat}=Float64)
-    orb = orbit(theta)
+    orb = orbit(double, theta)
     K = thetaitinerary(theta, orb)
     T, L = feet, legs
     base = cispi(2 * T(orb.items[1]))
@@ -719,7 +719,7 @@ Remaining keyword arguments are passed to `spidermap` (see `SpiderOptions`).
 """
 function spider_solve(theta::Rational; feet::Type{<:AbstractFloat}=Float64,
                       legs::Type{<:AbstractFloat}=Float64, kwargs...)
-    θs = orbit(theta).items
+    θs = orbit(double, theta).items
     gap = minimum((abs(mod(a - b + 1//2, 1) - 1//2) for a in θs for b in θs if a != b); init=1//2)
     if gap < 1e3 * eps(legs)
         @warn "orbit angles of $theta are only $(Float64(gap)) apart; legs in $legs cannot separate their shoulders. Use legs=BigFloat (slow) for reliable results."

@@ -46,7 +46,7 @@ struct OrbitPortrait{T <: Rational}
     function OrbitPortrait{T}(sets::Vector{Vector{T}}) where {T <: Rational}
         sets = [sort(A) for A in sets]
         isempty(sets) && throw(ArgumentError("an orbit portrait needs at least one set"))
-        P = orbit(first(sets))
+        P = orbit(double, first(sets))
         P.preperiod == 0 && P.period == length(sets) && Set(P.items) == Set(sets) ||
             throw(ArgumentError("the sets are not a cycle under doubling"))
         isformalportrait(P.items) || throw(ArgumentError("the sets are not a formal orbit portrait (Milnor, Lemma 2.3)"))
@@ -67,7 +67,7 @@ function Base.getproperty(P::OrbitPortrait, sym::Symbol)
     elseif sym === :valence
         return length(first(getfield(P, :sets).items))
     elseif sym === :rayperiod
-        return orbit(first(first(getfield(P, :sets).items))).period
+        return orbit(double, first(first(getfield(P, :sets).items))).period
     else
         return getfield(P, sym)
     end
@@ -103,8 +103,8 @@ function isformalportrait(sets)
     p = length(sets)
     allequal(length.(sets)) || return false
     all(A -> allunique(A) && all(t -> 0 <= t < 1, A), sets) || return false
-    all(t -> orbit(t).preperiod == 0, first(sets)) || return false
-    allequal(orbit(t).period for A in sets for t in A) || return false
+    all(t -> orbit(double, t).preperiod == 0, first(sets)) || return false
+    allequal(orbit(double, t).period for A in sets for t in A) || return false
     for j in 1:p
         A, B = sets[j], sets[mod1(j + 1, p)]
         images = doubling.(A)
@@ -179,7 +179,7 @@ function itinerarycompanions(theta::T) where {T <: Rational}
     B = Rational{BigInt}
     θ = B(theta)
     d = big(2)^n - 1
-    pts = sort(B.(orbit(theta).items))
+    pts = sort(B.(orbit(double, theta).items))
     mids = [k < length(pts) ? (pts[k] + pts[k + 1]) / 2 : ((pts[k] + pts[1] + 1) / 2) % 1 for k in eachindex(pts)]
     found = T[]
     for last in (KneadingSymbol{4}("A"), KneadingSymbol{4}("B")), m in mids
@@ -192,8 +192,8 @@ function itinerarycompanions(theta::T) where {T <: Rational}
         t = mod(c * big(2)^n / d, 1)
         (t == θ || !iszero(mod(d, denominator(t)))) && continue
         cand = T(t)
-        (cand in found || orbit(cand).period != n) && continue
-        thetaitinerary(theta, orbit(cand))[1:(n - 1)] == K[1:(n - 1)] && push!(found, cand)
+        (cand in found || orbit(double, cand).period != n) && continue
+        thetaitinerary(theta, orbit(double, cand))[1:(n - 1)] == K[1:(n - 1)] && push!(found, cand)
     end
     return found
 end
@@ -201,7 +201,7 @@ end
 function OrbitPortrait(theta::T) where {T <: Rational}
     0 <= theta < 1 || throw(ArgumentError("the angle must be in [0, 1)"))
     iszero(theta) && return OrbitPortrait([[theta]])
-    orb = orbit(theta)
+    orb = orbit(double, theta)
     orb.preperiod == 0 || throw(ArgumentError("$theta is not periodic under doubling"))
     n = orb.period
 
@@ -212,7 +212,7 @@ function OrbitPortrait(theta::T) where {T <: Rational}
 
     found = OrbitPortrait{T}[]
     for A in candidates
-        sets = orbit(A).items
+        sets = orbit(double, A).items
         isformalportrait(sets) || continue
         P = OrbitPortrait{T}(sets)
         theta in characteristicarc(P) && !(P in found) && push!(found, P)

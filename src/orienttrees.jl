@@ -186,13 +186,13 @@ function OrientedHubbardTree(K::Sequence, angleat)
     # have two arms, so any order is right. A preperiodic critical orbit can land on a
     # characteristic point (or a preimage of one) that is already oriented: keep that orientation.
     zero = H.criticalpoint
-    for node in orbit(zero).items
+    for node in orbit(shift, zero).items
         get!(orientedH, node, collect(H.adj[node]))
     end
 
     mbeta = Sequence{KneadingSymbol{3}}(KneadingSymbol{3}[KneadingSymbol{3}("A"), KneadingSymbol{3}("B")], 1)
     #deal with beta orbit
-    for node in orbit(mbeta).items
+    for node in orbit(shift, mbeta).items
         get!(orientedH, node, collect(H.adj[node]))
     end
 

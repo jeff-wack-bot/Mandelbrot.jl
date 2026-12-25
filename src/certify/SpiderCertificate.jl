@@ -232,7 +232,7 @@ function certify_identity(θ::Rational, S::Spider, c̃::Complex, E::Real;
                           prec::Int=max(128, c̃ isa Complex{BigFloat} ? precision(real(c̃)) + 64 : 0),
                           maxdepth::Int=40, debug::Bool=false, lift_out=nothing)
     S.orbit.preperiod == 0 || return fail("θ is not periodic")
-    S.orbit.items == Mandelbrot.orbit(θ).items || return fail("the spider is not a $θ-spider")
+    S.orbit.items == Mandelbrot.orbit(Mandelbrot.double, θ).items || return fail("the spider is not a $θ-spider")
     n = length(S.legs)
     n >= 2 || return fail("period 1")
     θs = S.orbit.items

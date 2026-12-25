@@ -75,64 +75,38 @@ A|AB|
 const KneadingSequence = Sequence{<:KneadingSymbol}
 
 function KneadingSequence(angle)
-    orb = orbit(angle)
+    orb = orbit(double, angle)
     return thetaitinerary(angle, orb)
 end
 
-# I don't like how this 'bakes in' *2
 # The angle doubling map θ ↦ 2θ mod 1. A vector is treated as a finite set of angles: its
 # image is the sorted vector of the doubled angles.
-doubling(angle) = angle * 2 % 1
-doubling(angles::AbstractVector) = sort!(doubling.(angles))
+double(x) = x * 2 % 1
+double(angles::AbstractVector) = sort!(double.(angles))
+
 
 """
-    orbit(θ::Rational)
-    orbit(A::Vector{<:Rational})
+    orbit(f, x)
 
-Return the orbit of the angle `θ` under doubling ``θ ↦ 2θ`` mod 1, as a `Sequence`.
-A (sorted) vector of angles is treated as a set, and its orbit is a `Sequence` of sets.
-
-# Examples
-```jldoctest
-julia> orbit(1//6)
-1//6|1//3 2//3|
-```
+Return the forward orbit ``x, f(x), f(f(x)), …`` of `x` under `f`, as an eventually periodic
+[`Sequence`](@ref). Iteration stops at the first repeated point.
 """
-function orbit(angle::T) where {T}
+function orbit(f, x::T) where {T}
     items = T[]
 
-    while !(angle in items)
-        push!(items, angle)
-        angle = doubling(angle)
+    while !(x in items)
+        push!(items, x)
+        x = f(x)
     end
 
-    preperiod = findall(x -> x == angle, items)[1] - 1
+    preperiod = findfirst(y -> y == x, items) - 1
 
     return Sequence{T}(items, preperiod)
-
-end
-
-"""
-    orbit(s::Sequence)
-
-Return the orbit of `s` under [`shift`](@ref), as a `Sequence` of sequences.
-"""
-function orbit(seq::Sequence)
-    items = Sequence[]
-
-    while isempty(findall(x -> x == seq, items))
-        push!(items, seq)
-        seq = shift(seq)
-    end
-
-    preperiod = findall(x -> x == seq, items)[1] - 1
-
-    return Sequence{Sequence}(items, preperiod)
 end
 
 
 function thetaitinerary(theta, angle)
-    return thetaitinerary(theta, orbit(angle))
+    return thetaitinerary(theta, orbit(double, angle))
 end
 
 function thetaitinerary(theta, orb::Sequence)
@@ -197,7 +171,7 @@ julia> Rational(BinaryExpansion(1//6))
 const BinaryExpansion = Sequence{Digit{2}}
 
 function BinaryExpansion(theta)
-    orb = orbit(theta % 1)
+    orb = orbit(double, theta % 1)
     itinerary = Digit{2}[]
     zero = Digit{2}(0)
     one = Digit{2}(1)

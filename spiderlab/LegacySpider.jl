@@ -4,7 +4,7 @@
 module LegacySpider
 
 using Mandelbrot
-using Mandelbrot: Sequence, KneadingSymbol, orbit, thetaitinerary, goestoidx
+using Mandelbrot: Sequence, KneadingSymbol, orbit, double, thetaitinerary, goestoidx
 const partition = Mandelbrot.IterTools.partition
 
 # Sequence indexing as it behaved at 619df42 (ignores the preperiod offset in the
@@ -30,7 +30,7 @@ function Base.show(io::IO, S::Spider)
 end
 
 function standardspider(theta)
-    orb = orbit(theta)
+    orb = orbit(double, theta)
     K = thetaitinerary(theta,orb) #the kneading sequence is calculated like so to avoid recalculating the orbit of theta
     legs = standardlegs(orb)
     return Spider(theta,orb,K,legs)

@@ -20,7 +20,7 @@ To do this we first divide the circle into two halves labeled by '0' and '1'.
 We compute the orbit of our angle by iteratively doubling.
 
 ```@example seq
-orbit(3//10)
+orbit(x -> x*2 % 1, 3//10)
 ```
 
 ```math
