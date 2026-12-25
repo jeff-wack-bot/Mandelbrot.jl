@@ -70,8 +70,11 @@ Follow the internal ray of the component W ∋ c from c (with cycle point z and 
 to the center of W, certifying a chain of Koebe disks. Returns
 `(ok, reason, koebe_at_center, chain_length)`; when `ok`, the center of the component that
 contains c lies within `koebe_at_center.err` of `koebe_at_center.c`.
+
+If `record` is a vector, every Koebe certificate of the chain (a `KoebeResult`, from the one at
+c to the one at the center) is pushed onto it, e.g. to draw the chain of disks.
 """
-function chain_to_center(c, z, ρ, p; prec::Int)
+function chain_to_center(c, z, ρ, p; prec::Int, record::Union{Nothing,AbstractVector}=nothing)
     setprecision(BigFloat, prec) do
         ck = Complex{BigFloat}(c); zk = Complex{BigFloat}(z)
         ρ0 = Complex{BigFloat}(ρ)
@@ -79,6 +82,7 @@ function chain_to_center(c, z, ρ, p; prec::Int)
         ρ0 = jets(zk, ck, p).Fz     # recompute in full precision: near ∂W, 1 - |ρ| can be ~ eps
         k = koebe_certify(ck, p; prec=prec, center=zk)
         k.ok || return (false, "Koebe certificate at c failed: $(k.reason)", k, 0)
+        record === nothing || push!(record, k)
         # first step in t: the Koebe radius is ≈ (1 - |ρ|²)/(4|ρ'|) and a step h in t moves ρ by
         # h|ρ₀|, i.e. c by about h|ρ₀|/|ρ'|; so start with h ≈ (1 - |ρ|²)/(8|ρ₀|) (then double)
         t = big(1.0); n = 1
@@ -93,6 +97,7 @@ function chain_to_center(c, z, ρ, p; prec::Int)
                 inside || return (false, "nucleus not inside the last Koebe disk", k, n)
                 k0 = koebe_certify(c0, p; prec=prec)
                 k0.ok || return (false, "Koebe certificate at the nucleus failed: $(k0.reason)", k0, n)
+                record === nothing || push!(record, k0)
                 return (true, "certified chain", k0, n + 1)
             end
             success = false
@@ -103,6 +108,7 @@ function chain_to_center(c, z, ρ, p; prec::Int)
                     kn = koebe_certify(cn, p; prec=prec, center=zn)
                     if kn.ok
                         ck, zk, k, t = cn, zn, kn, tn
+                        record === nothing || push!(record, k)
                         n += 1
                         success = true
                         h *= 2
