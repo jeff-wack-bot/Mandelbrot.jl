@@ -78,3 +78,15 @@ $\theta = \frac{2}{9}$
 
 ### Has branch points which map to a non-characteristic periodic point before a characteristic point
 $\theta = \frac{7}{19}$
+
+### Has a characteristic point whose arms are not all reached by the critical orbit
+$\theta = \frac{103}{255}$ (angled internal address ``1 \xrightarrow{1/2} 2 \xrightarrow{1/2} 4 \xrightarrow{1/3} 7 \xrightarrow{1/2} 8``).
+The branch point of period 4 has three arms,
+but the critical orbit has period 8, so the points ``c_{1+4k}`` reach only two of them. The
+arms are put in cyclic order by following them under the first return map instead.
+
+```@example treeplots
+fig, ax = embeddedtreeplot(103//255)
+fig
+```
+
