@@ -28,6 +28,14 @@ using Test
         @test roundtrip(2 // 9)
         @test roundtrip(7 // 19)
         @test roundtrip(6 // 7)
+
+        # Characteristic points whose arms are not all reached by the critical orbit points
+        # c_{1+kn}; orientcharacteristic used to pick the same arm twice for these.
+        @test roundtrip(103 // 255)
+        @test roundtrip(104 // 255)
+        @test roundtrip(430 // 1023)
+        @test roundtrip(431 // 1023)
+        @test roundtrip(463 // 1023)
     end
 
     @testset "Spiders" begin

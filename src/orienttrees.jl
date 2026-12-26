@@ -189,28 +189,45 @@ function orientnode(H, source, target)
 
 end
 
-#SKETCHY SKETCHY
+# The arm at f^n(base) that contains the image of the arm at `base` towards its neighbor `nb`.
+# The critical point is a vertex, so no edge contains it in its interior and f is injective on
+# each edge: f maps the edge [base, nb] onto the path from f(base) to f(nb), and the image arm
+# is the first step of that path.
+function imagearm(H, base, nb, n)
+    for _ in 1:n
+        nb = neighbortowards(H, shift(base), shift(nb))
+        base = shift(base)
+    end
+    return nb
+end
+
+# Orient the q arms at a characteristic point of period n. The first return map f^n permutes
+# the arms cyclically with combinatorial rotation number num/q, the angle from the angled
+# internal address (TreesBook Lemma 11.14). Starting from the arm containing the critical
+# value c_1 at position 0, the arm f^(kn)(arm of c_1) is at position k*num mod q.
+#
+# The arms are followed under f^n directly. Critical orbit points cannot be used to name them:
+# f^n rotates the arms only near the characteristic point, and an arm can contain the critical
+# point further out, so c_{1+kn} need not lie in arm f^(kn)(arm of c_1). (An earlier version
+# took the arms towards c_{1-n}, c_1, ..., c_{1+(q-2)n}; for 103//255, with period 8, n = 4 and
+# q = 3, c_{1-4} = c_{1+4}, so two arms coincided and orientnode failed later.)
 function orientcharacteristic(H, node, ang)
     num = numerator(ang)
     den = denominator(ang)
-    glarms = globalarms(H.adj, node)
-    zero = H.criticalpoint
-    per = zero.period
-    c = shift(zero)
-    q = length(glarms)
+    q = length(globalarms(H.adj, node))
     n = node.period
 
     if den != q
         error("the denominator of the characteristic angle does not match the order of the branch point")
     end
 
-    #the characteristic point has arms towards 1-n,1,1+n,1+2n, where n is the period of the characteristic point
-    #the numerator tells us the arm towards 1 is in position num
-    #with 0-indexing
-    #1-n, 0%q
-    #1,num%q
-    #1+n,2*num
-    indexpairs = [Pair(neighbortowards(H.adj, node, shiftby(c, per + n * x)), mod1(x * num, q)) for x in -1:(q - 2)]
+    arm = neighbortowards(H.adj, node, shift(H.criticalpoint))
+    indexpairs = Pair{typeof(arm), Int}[]
+    for k in 0:(q - 1)
+        push!(indexpairs, Pair(arm, mod1(k * num, q)))
+        arm = imagearm(H.adj, node, arm, n)
+    end
+    allunique(first.(indexpairs)) || error("the first return map does not permute the arms at $node cyclically")
     oriented = [x[1] for x in sort(indexpairs, by = z -> z[2])]
     return Pair(node, oriented)
 end
