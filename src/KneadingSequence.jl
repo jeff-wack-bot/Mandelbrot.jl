@@ -139,8 +139,7 @@ struct Digit{N} #<: Integer #not sure why I wanted this to be a subtype of integ
 end
 
 Base.hash(d::Digit, h::UInt64) = hash(d.value, h)
-Base.string(d::Digit) = Base.string(d.value) #defined because the show method for sequences calls string() on the items
-Base.show(io::IO, d::Digit{N}) where {N} = print(io, d.value)
+Base.show(io::IO, d::Digit{N}) where {N} = print(io, string(d.value; base = N))
 Base.Int(d::Digit) = d.value
 
 separator(::Type{<:Digit}) = ""
@@ -169,19 +168,15 @@ julia> Rational(BinaryExpansion(1//6))
 """
 const BinaryExpansion = Sequence{Digit{2}}
 
-function BinaryExpansion(theta)
-    orb = orbit(double, theta % 1)
-    itinerary = Digit{2}[]
-    zero = Digit{2}(0)
-    one = Digit{2}(1)
+function Sequence{Digit{N}}(theta::Rational) where {N}
+    orb = orbit(x -> N * x % 1, theta % 1)
+    itinerary = Digit{N}[]
+
     for theta in orb.items
-        if theta < 1 // 2
-            push!(itinerary, zero)
-        else
-            push!(itinerary, one)
-        end
+        push!(itinerary, Digit{N}(Int(floor(theta * N))))
     end
-    return Sequence{Digit{2}}(collect(itinerary), orb.preperiod)
+
+    return Sequence{Digit{N}}(itinerary, orb.preperiod)
 end
 
 function Base.isless(a::Sequence{Digit{N}}, b::Sequence{Digit{N}}) where {N}
@@ -197,17 +192,15 @@ function Base.isless(a::Sequence{Digit{N}}, b::Sequence{Digit{N}}) where {N}
 end
 
 
-function Base.Rational(bits::BinaryExpansion)
+function Base.Rational(digits::Sequence{Digit{N}}) where {N}
     theta = BigInt(0)
-    k = bits.period
-    r = BigInt(1) // (BigInt(1) - (BigInt(1) // BigInt(2))^k)
-    for (ii, digit) in enumerate(bits.items)
-        if digit == Digit{2}(1)
-            if ii <= bits.preperiod
-                theta += (BigInt(1) // BigInt(2))^(ii)
-            else
-                theta += r * (BigInt(1) // BigInt(2))^(ii)
-            end
+    k = digits.period
+    r = BigInt(1) // (BigInt(1) - (BigInt(1) // BigInt(N))^k)
+    for (ii, digit) in enumerate(digits.items)
+        if ii <= digits.preperiod
+            theta += digit.value * (BigInt(1) // BigInt(N))^(ii)
+        else
+            theta += r * digit.value * (BigInt(1) // BigInt(N))^(ii)
         end
     end
     if numerator(theta) <= typemax(Int) && denominator(theta) <= typemax(Int)
