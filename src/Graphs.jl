@@ -25,24 +25,6 @@ function adjlist(graph)
     return (E, nodes)
 end
 
-function component(graph::Dict, start)
-    C = Set{Sequence}()
-    activenodes = [start]
-    while !isempty(activenodes)
-        newactivenodes = []
-        for node in activenodes
-            for neighbor in graph[node]
-                if !(neighbor in C)
-                    push!(C, neighbor)
-                    push!(newactivenodes, neighbor)
-                end
-            end
-        end
-        activenodes = newactivenodes
-    end
-    return Pair(start, C)
-end
-
 function addto(graph, node, new)
     G = deepcopy(graph)
     push!(G[node], new)
@@ -63,41 +45,33 @@ function addbetween(graph, A, B, new)
     return G
 end
 
-function removenode(graph::Dict, node)
-    G = deepcopy(graph)
-    neighbors = G[node]
-    G = delete!(G, node)
-
-    for neighbor in neighbors
-        filter!(x -> x != node, G[neighbor])
-    end
-
-    return G
+# The arms of a tree at each vertex: arms[v][nb] is the set of vertices reached from v through its
+# neighbor nb, nb included. It is computed once per tree, so that `towards` is a lookup.
+function armtable(graph::Dict{V}) where {V}
+    return Dict{V, Dict{V, Set{V}}}(v => Dict{V, Set{V}}(nb => branch(graph, v, nb) for nb in graph[v]) for v in keys(graph))
 end
 
-function globalarms(graph::Dict, removed)
-    neighbors = graph[removed]
-
-    cutgraph = removenode(graph, removed)
-
-    C = []
-
-    for neighbor in neighbors
-        push!(C, component(cutgraph, neighbor))
-    end
-
-    return Dict(C)
-
-end
-
-function neighbortowards(graph, base, target)
-    glarms = globalarms(graph, base)
-    for (key, value) in glarms
-        if key == target || target in value
-            return key
+# The vertices reached from v through its neighbor nb, nb included.
+function branch(graph, v, nb)
+    seen = Set([nb])
+    stack = [nb]
+    while !isempty(stack)
+        for y in graph[pop!(stack)]
+            if y != v && !(y in seen)
+                push!(seen, y)
+                push!(stack, y)
+            end
         end
     end
-    return
+    return seen
+end
+
+# The neighbor of v on the path from v to target.
+function towards(arms, v, target)
+    for (nb, beyond) in arms[v]
+        target in beyond && return nb
+    end
+    return error("$target is not in the tree, or it is $v")
 end
 
 """

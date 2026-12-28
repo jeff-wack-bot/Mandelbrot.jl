@@ -38,6 +38,29 @@ using Test
         @test roundtrip(463 // 1023)
     end
 
+    @testset "Angles of branch points" begin
+        # A ray of angle φ lands at the point whose itinerary is the kneading itinerary of φ,
+        # unless the orbit of φ meets θ (then the itinerary has a star where it meets θ/2 or
+        # (θ+1)/2). So every other angle allanglesof gives a branch point must have its itinerary,
+        # and a branch point with q arms has q distinct angles.
+        function anglesland(theta)
+            orb = orbit(Mandelbrot.double, theta).items
+            for (v, angles) in Mandelbrot.allanglesof(theta)
+                length(angles) >= 3 || continue
+                allunique(angles) || return false
+                for phi in Rational.(angles)
+                    phiorbit = orbit(Mandelbrot.double, phi)
+                    any(in(orb), phiorbit.items) && continue
+                    Mandelbrot.thetaitinerary(theta, phiorbit, 2) == v || return false
+                end
+            end
+            return true
+        end
+        @test all(anglesland(k // (2^p - 1)) for p in 3:7 for k in 1:(2^p - 2))
+        @test anglesland(3 // 11)
+        @test anglesland(103 // 255)
+    end
+
     @testset "Spiders" begin
         function lands(theta, z)
             return isapprox(parameter(theta, 1000), z; atol = 1.0e-12)
