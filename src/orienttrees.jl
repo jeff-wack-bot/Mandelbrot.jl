@@ -1,86 +1,110 @@
+# Oriented Hubbard trees and the external angles of their vertices.
+#
+# An angled internal address determines a Hubbard tree together with a cyclic order of the arms
+# at every vertex (TreesBook, Section 11). The construction has three steps.
+#
+# 1. Orientation. At a characteristic point z of period n, the first return map f^n permutes
+#    the arms of z cyclically, with the rotation number given by the angle of the address at its
+#    entry n (TreesBook Lemma 11.14). That fixes the cyclic order at z. Every other branch point
+#    is an iterated preimage of a characteristic point, and f is a local homeomorphism away from
+#    the critical point, so the order at v is the order at f(v) pulled back. Vertices with at most
+#    two arms need no order.
+#
+# 2. Regions. The rays of angles 0 and 1/2 land at β and -β. Together with the path [β, -β]
+#    they cut the plane into the region of angles in (0, 1/2), digit 0, and the region of angles
+#    in (1/2, 1), digit 1. Every vertex off the path lies in one of them.
+#
+# 3. Angles. A ray lands at a vertex v next to an arm, on its counterclockwise or clockwise side.
+#    The first binary digit of its angle is the region of that access, and f maps it to an access
+#    of f(v), so the angle is that digit followed by the angle of the image access. Following an
+#    access forward until it repeats gives the periodic angles; every other angle is a preimage of
+#    one already computed.
+#
+# The cyclic order at each vertex is stored as the order of its neighbors in `adj`, counterclockwise.
+
 """
     OrientedHubbardTree(AIA::AngledInternalAddress)
     OrientedHubbardTree(θ::Rational)
+    OrientedHubbardTree(K::KneadingSequence, rotation)
 
-A combinatorial Hubbard tree with cyclic order at each vertex. 
+A combinatorial Hubbard tree with cyclic order at each vertex.
 It can be constructed from an `AngledInternalAddress`
 or a `Rational` angle, and it can be used to construct an `EmbeddedHubbardTree`.
 Only periodic ``θ`` is supported.
 
+The third form takes the kneading sequence and a function `rotation`, where `rotation(n)` is the
+rotation number of the first return map at the characteristic point of period ``n`` (the angle
+of the angled internal address at its entry ``n``, TreesBook Lemma 11.14).
+
 See also [`HubbardTree`](@ref), [`EmbeddedHubbardTree`](@ref).
 """
 struct OrientedHubbardTree <: AbstractHubbardTree
-    adj::Dict{Sequence, Vector{Sequence}}
-    criticalpoint::Sequence{KneadingSymbol{2}}
-    boundary::Vector{Sequence{KneadingSymbol{2}}}
-    onezero::Dict{Sequence{KneadingSymbol{2}}, Union{Nothing, Digit{2}}}
+    adj::Dict{KneadingSequence{2}, Vector{KneadingSequence{2}}}
+    criticalpoint::KneadingSequence{2}
+    boundary::Vector{KneadingSequence{2}}
+    onezero::Dict{KneadingSequence{2}, Union{Nothing, Digit{2}}}
 end
 
-function forwardimages(htree)
-    return Dict([Pair(key, [shift(key)]) for key in keys(htree)])
+function OrientedHubbardTree(AIA::AngledInternalAddress)
+    K = KneadingSequence(InternalAddress(AIA.addr))
+    return OrientedHubbardTree(K, n -> angleatperiod(AIA, n))
 end
 
-function preimages(htree)
-    fimages = forwardimages(htree)
-    return Dict([Pair(key, filter(x -> key in fimages[x], keys(htree))) for key in keys(htree)])
+function OrientedHubbardTree(angle::Rational)
+    return OrientedHubbardTree(AngledInternalAddress(angle))
 end
 
-function forwardorbit(htree, start)
-    return component(forwardimages(htree), start)
-end
+function OrientedHubbardTree(K::Sequence, rotation)
+    H = addboundary(HubbardTree(K))
+    arms = armtable(H.adj)
+    zero = H.criticalpoint
 
-function grandorbit(htree, start)
-    dynamicadjacency = mergewith(append!, forwardimages(htree), preimages(htree))
-    p = component(dynamicadjacency, start)
-    return Set(push!(p.second, p.first))
-end
-
-#Should be used to plot tree dynamics?
-function dynamiccomponents(htree)
-    return Set([grandorbit(htree, x) for x in keys(htree)])
-end
-
-# Then there are a unique point z ∈ {zk}n k=1 and two different components of T ∖ {z}
-# such that the critical value is contained in one component and 0 and all other points
-# zk not equal to z are in the other one
-function ischaracteristic(htree, periodicpoint)
-
-    glarms = globalarms(htree.adj, periodicpoint)
-
-    if length(collect(keys(glarms))) < 3
-        return false
+    order = Dict{KneadingSequence{2}, Vector{KneadingSequence{2}}}()
+    for z in characteristicset(H, arms)
+        order[z] = orientcharacteristic(arms, z, shift(zero), rotation(z.period))
+    end
+    for v in keys(H.adj)
+        orient!(order, H.adj, arms, v)
     end
 
-    forbit = forwardorbit(htree.adj, periodicpoint)[2]
-
-    zero = htree.criticalpoint
-
-    won = shift(zero)
-
-    zarm = neighbortowards(htree.adj, periodicpoint, zero)
-
-    for point in forbit
-        if point != periodicpoint && !(point in glarms[zarm])
-            return false
-        end
+    # c0 has at most two arms, so this does not change the cyclic order; BrotViz draws the tree
+    # from c0 with the children in this order, and puts the arm on the A side first.
+    if first(order[zero]).items[1] == KneadingSymbol{2}(2)
+        circshift!(order[zero], 1)
     end
 
-    if won in glarms[zarm]
-        return false
-    end
-
-    return true
-
+    boundary = pathbetween(arms, BETA, MINUSBETA)
+    return OrientedHubbardTree(order, zero, boundary, labelregions(order, arms, boundary))
 end
 
+# The angle of the address at its entry n: the rotation number at the characteristic point of
+# period n of the Hubbard tree.
+function angleatperiod(AIA::AngledInternalAddress, n::Int)
+    k = findfirst(==(n), AIA.addr)
+    (k === nothing || k == length(AIA.addr)) && error("no angle at period $n in $AIA")
+    return AIA.angles[k]
+end
 
-#This checks too many points with ischaracteristic.
-#The orbits of the tree should be divided up first,
-#then one characteristic point is found for each orbit
+# β, the landing point of the ray of angle 0, and its other preimage -β.
+const BETA = Sequence{KneadingSymbol{2}}([KneadingSymbol{2}(2)], 0)
+const MINUSBETA = Sequence{KneadingSymbol{2}}([KneadingSymbol{2}(1), KneadingSymbol{2}(2)], 1)
+
+addboundary(H::HubbardTree) = extend(extend(H, BETA), MINUSBETA)
+
+# The vertices on the path from a to b, both included.
+function pathbetween(arms, a, b)
+    path = [a]
+    while path[end] != b
+        push!(path, towards(arms, path[end], b))
+    end
+    return path
+end
+
 """
     characteristicset(H)
 
-Return the set of characteristic points of a Hubbard tree (TreesBook, Definition 4.2).
+Return the characteristic points of a Hubbard tree (TreesBook, Definition 4.2), in order from
+the critical point to the critical value.
 
 # Examples
 ```jldoctest
@@ -90,252 +114,159 @@ julia> characteristicset(HubbardTree(KneadingSequence(19//127)))
  |AAB|
 ```
 """
-function characteristicset(H)
+function characteristicset(H, arms = armtable(H.adj))
     zero = H.criticalpoint
-    crit_value = shift(zero)
-    path = nodepath(H, zero, crit_value)
-
-    D = Sequence{KneadingSymbol{2}}[]
-    for node in path
-        if node.preperiod == 0 && ischaracteristic(H, node)
-            push!(D, node)
-        end
+    c1 = shift(zero)
+    # A periodic branch point z is characteristic if its orbit lies in the arm of z towards c0
+    # and c1 does not (TreesBook, Definition 4.2). Such a z separates c0 from c1.
+    function ischaracteristic(z)
+        (z.preperiod == 0 && length(arms[z]) >= 3) || return false
+        zeroarm = arms[z][towards(arms, z, zero)]
+        return !(c1 in zeroarm) && all(x -> x == z || x in zeroarm, orbit(shift, z).items)
     end
-
-    return D
+    return filter(ischaracteristic, pathbetween(arms, zero, c1))
 end
 
-function characteristicorbits(H)
-    P = preimages(H.adj)
-    return [Pair(c, Dict([Pair(x, P[x]) for x in component(P, c)[2]])) for c in characteristicset(H)]
+# The arm at f^n(v) that contains the image of the arm at v towards its neighbor nb. The critical
+# point is a vertex, so no edge contains it in its interior and f is injective on each edge: f maps
+# the edge [v, nb] onto the path from f(v) to f(nb), and the image arm is the first step of that path.
+function imagearm(arms, v, nb, n = 1)
+    for _ in 1:n
+        v, nb = shift(v), towards(arms, shift(v), shift(nb))
+    end
+    return nb
 end
 
-function OrientedHubbardTree(AIA::AngledInternalAddress)
-    #Construct the unoriented Hubbard tree from the internal address ignoring the angles
-    H = HubbardTree(InternalAddress(AIA.addr))
+# The counterclockwise order of the q arms at a characteristic point z of period n. The first return
+# map f^n permutes them cyclically with combinatorial rotation number p/q. Starting from the arm
+# containing the critical value c1 at position q (≡ 0), the arm f^(kn)(arm of c1) is at position
+# kp mod q. (Which arm comes first in the vector does not matter for the cyclic order, but BrotViz
+# lays trees out in this order.)
+#
+# The arms are followed under f^n directly. Critical orbit points cannot be used to name them: f^n
+# rotates the arms only near z, and an arm can contain the critical point further out, so c_{1+kn}
+# need not lie in the arm f^(kn)(arm of c1). (An earlier version took the arms towards
+# c_{1-n}, c_1, ..., c_{1+(q-2)n}; for 103//255, with period 8, n = 4 and q = 3, c_{1-4} = c_{1+4},
+# so two arms coincided.)
+function orientcharacteristic(arms, z, c1, rotation)
+    q = length(arms[z])
+    n = z.period
+    denominator(rotation) == q || error("the rotation number $rotation at $z does not match its $q arms")
 
-    #Find the boundary between the '0' region and the '1' region as the path between the beta fixed point and its preimage
-    (H, boundary) = addboundary(H)
-
-    #Filter the angles for those describing the characteristic points
-    charangles = filter(x -> denominator(x) != 2, AIA.angles)
-
-    #create empty oriented tree.
-    orientedH = Dict{KneadingSequence, Vector{KneadingSequence}}()
-
-    charorbits = characteristicorbits(H)
-    for (node, ang) in zip(charorbits, charangles)
-        merge!(orientedH, orientpreimages(H.adj, node[2], orientcharacteristic(H, node[1], ang)))
-    end
-
-    #Deal with the critical orbit
-    zero = H.criticalpoint
-    for node in orbit(shift, zero).items
-        push!(orientedH, Pair(node, collect(H.adj[node])))
-    end
-
-    mbeta = Sequence{KneadingSymbol{2}}(KneadingSymbol{2}[KneadingSymbol{2}(1), KneadingSymbol{2}(2)], 1)
-    #deal with beta orbit
-    for node in orbit(shift, mbeta).items
-        push!(orientedH, Pair(node, collect(H.adj[node])))
-    end
-
-    if orientedH[zero][1].items[1] == KneadingSymbol{2}(2)
-        circshift!(orientedH[zero], 1)
-    end
-
-    OZ = labelonezero(orientedH, zero, boundary)
-
-    return OrientedHubbardTree(orientedH, zero, boundary, OZ)
-
-end
-
-function OrientedHubbardTree(angle::Rational)
-    return OrientedHubbardTree(AngledInternalAddress(angle))
-end
-
-function orientnode(H, source, target)
-
-    sourcenode = source
-    sourceneighbors = H[source]
-
-    targetnode = target[1]
-    targetneighbors = target[2]
-
-    targetarms = globalarms(H, targetnode)
-    orientedtargetarms = [push!(targetarms[arm], arm) for arm in targetneighbors]
-    indexpairs = []
-
-    for node in sourceneighbors
-        image = shift(node)
-        #find which arm of the target the image lays in
-        armindex = findone(x -> image in x, orientedtargetarms)
-        push!(indexpairs, Pair(node, armindex))
-    end
-
-    oriented = [keyvalue[1] for keyvalue in sort(indexpairs, by = x -> x[2])]
-
-    return Pair(sourcenode, oriented)
-
-end
-
-function orientcharacteristic(H, node, ang)
-    num = numerator(ang)
-    den = denominator(ang)
-    glarms = globalarms(H.adj, node)
-    zero = H.criticalpoint
-    c = shift(zero)
-    q = length(glarms)
-    n = node.period
-
-    if den != q
-        error("the denominator of the characteristic angle does not match the order of the branch point")
-    end
-
-    # We want to assign an index to each arm. The numerator, 'num,' of the AngledInternalAddress tells us that the arm containing
-    # the critical value is mapped to position 'num' by f^n, which maps the characteristic point to itself and permutes the arms.
-
-    indexpairs = []
-    #start by assigning the index of the arm containing c1, then calculate nth return one step at a time for other arms
-    arm = neighbortowards(H.adj, node, c)
+    order = Vector{KneadingSequence{2}}(undef, q)
+    arm = towards(arms, z, c1)
     for k in 0:(q - 1)
-        push!(indexpairs, Pair(arm, mod1(k * num, q)))
-        base = node
-        for _ in 1:n
-            #track which arm contains the image
-            arm = neighbortowards(H.adj, shift(base), shift(arm))
-            base = shift(base)
-        end
+        order[mod1(k * numerator(rotation), q)] = arm
+        arm = imagearm(arms, z, arm, n)
     end
-
-    oriented = [x[1] for x in sort(indexpairs, by = z -> z[2])]
-    return Pair(node, oriented)
+    allunique(order) || error("the first return map does not permute the arms at $z cyclically")
+    return order
 end
 
-function orientpreimages(H, P, target)
-    keyvaluepairs = Dict(target)
-    activetargets = [target[1]]
-    while !isempty(activetargets)
-        newactivetargets = []
-        for targ in activetargets
-            for preim in P[targ]
-                newkeyvalue = orientnode(H, preim, Pair(targ, keyvaluepairs[targ]))
-                if !(preim in keys(keyvaluepairs))
-                    push!(keyvaluepairs, newkeyvalue)
-                    push!(newactivetargets, preim)
-                end
-            end
-        end
-        activetargets = newactivetargets
+# The counterclockwise order of the neighbors of v, pulled back from the order at f(v): f is a local
+# homeomorphism at every vertex with three or more arms (only c0 is critical, and it has at most two),
+# so it preserves their cyclic order. The orbit of a periodic branch point reaches the characteristic
+# point of its orbit, which is oriented first; a preperiodic branch point reaches a periodic one.
+function orient!(order, adj, arms, v, visiting = Set{KneadingSequence{2}}())
+    haskey(order, v) && return order[v]
+    nbs = collect(adj[v])
+    if length(nbs) >= 3
+        v in visiting && error("the periodic orbit of $v has no characteristic point")
+        push!(visiting, v)
+        image = orient!(order, adj, arms, shift(v), visiting)
+        sort!(nbs, by = nb -> findfirst(==(imagearm(arms, v, nb)), image))
     end
-    return keyvaluepairs
+    return order[v] = nbs
 end
 
-function addboundary(htree::HubbardTree)
-    beta = Sequence{KneadingSymbol{2}}(KneadingSymbol{2}[KneadingSymbol{2}(2)], 0)
-    mbeta = Sequence{KneadingSymbol{2}}(KneadingSymbol{2}[KneadingSymbol{2}(1), KneadingSymbol{2}(2)], 1)
-    H = extend(htree, beta)
-    H = extend(H, mbeta)
-
-    boundary = nodepath(H, beta, mbeta)
-
-    return (H, boundary)
-end
-
-function labelonezero(htree, zero, boundary)
-
-    #We now want to traverse the boundary, assigning 1s and 0s to the entire tree as we go.
-    #We will give the symbols to the neighbors at each vertex, so that in place of the Vector{Sequence{Char}}, we have a Vector{Tuple{Sequence{Char},{Char}}}.
-    #Heading to minus beta from beta, 0 is on the left and 1 is on the right.
-    #As we head along, we have a boundary point behind us and a boundary point ahead of us.
-    #The neighbors which are counterclockwise of the point behind and clockwise of the point ahead are in region 0
-    OZ = Dict{KneadingSequence, Union{Nothing, Digit{2}}}([Pair(node, nothing) for node in boundary])
-
-    lastnode = nothing
-
-    for (ii, activenode) in enumerate(boundary[1:(end - 1)])
-        #first we label all of the activenode's neighbors.
-        #If any of them are not boundary points, we label that entire branch.
-        #what is the next node?
-        #It is the unique boundary point which is a neighbor of the current node and is not the last node.
-
-        nextnode = boundary[ii + 1]
-        idx = findone(x -> x == nextnode, htree[activenode])
-
-        num_neighbors = length(htree[activenode])
-
-        idx = mod1(idx + 1, num_neighbors)
-        sym = Digit{2}(1)
-        arms = globalarms(htree, activenode)
-
-        while htree[activenode][idx] != nextnode
-            if htree[activenode][idx] == lastnode
-                sym = Digit{2}(0)
+# The region (digit 0 or 1) of each vertex off the boundary [β, -β], and `nothing` on it. Walking
+# from β to -β, the rays of angles in (0, 1/2) are on the right. So at a boundary vertex with
+# previous vertex `prev` and next vertex `next`, the arms counterclockwise from `next` to `prev` are
+# on the left (region 1) and those from `prev` to `next` on the right (region 0); each arm carries
+# its whole branch.
+function labelregions(order, arms, boundary)
+    onezero = Dict{KneadingSequence{2}, Union{Nothing, Digit{2}}}(v => nothing for v in boundary)
+    for i in 2:(length(boundary) - 1)
+        v, prev, next = boundary[i], boundary[i - 1], boundary[i + 1]
+        nbs = order[v]
+        k = findfirst(==(next), nbs)
+        region = Digit{2}(1)
+        for j in 1:(length(nbs) - 1)
+            nb = nbs[mod1(k + j, length(nbs))]
+            if nb == prev
+                region = Digit{2}(0)
             else
-                push!(OZ, Pair(htree[activenode][idx], sym))
-                #go down the rabbit hole
-                for child in arms[htree[activenode][idx]]
-                    push!(OZ, Pair(child, sym))
+                for x in arms[v][nb]
+                    onezero[x] = region
                 end
             end
-            idx = mod1(idx + 1, num_neighbors)
         end
-        lastnode = activenode
-        activenode = nextnode
     end
-
-    return OZ
+    return onezero
 end
 
-function anglesofbranch(OH, node)
-    OZ = OH.onezero
-    htree = OH.adj
-    boundary = OH.boundary
-    l = node.preperiod
-    initialneighbors = collect(htree[node])
-    if length(initialneighbors) < 3
-        error("$node is not a branch point")
-    end
-    neighbors = copy(initialneighbors)
-    angles = [Digit{2}[] for x in neighbors]
-    visited = []
-    while !((node, neighbors) in visited) || isempty(visited)
-        push!(visited, (node, copy(neighbors)))
-        if OZ[node] === nothing #We are on the boundary and need to use neighbor info
-            for (ii, neighb) in enumerate(neighbors)
-                if OZ[neighb] === nothing
-                    #Are we before or after the node on the boundary?
-                    nodeidx = findone(x -> x == node, boundary)
-                    neighbidx = findone(x -> x == neighb, boundary)
-                    if nodeidx > neighbidx
-                        push!(angles[ii], Digit{2}(0))
-                    else
-                        push!(angles[ii], Digit{2}(1))
-                    end
-                else
-                    push!(angles[ii], OZ[neighb])
-                end
-            end
-        else #We are not on the boundary and need no neighbor info
-            for angle in angles
-                push!(angle, OZ[node])
-            end
-        end
+# The data needed to compute the angles of the rays landing at the vertices of an oriented tree,
+# and the angles computed so far. An access (v, nb, ccw) is where a ray lands at v next to the arm
+# towards nb, on its counterclockwise side if ccw and on its clockwise side otherwise.
+struct Accesses
+    arms::Dict{KneadingSequence{2}, Dict{KneadingSequence{2}, Set{KneadingSequence{2}}}}
+    onezero::Dict{KneadingSequence{2}, Union{Nothing, Digit{2}}}
+    position::Dict{KneadingSequence{2}, Int}
+    angles::Dict{Tuple{KneadingSequence{2}, KneadingSequence{2}, Bool}, BinaryExpansion}
+end
 
-        node = shift(node)
-        for (ii, neighb) in enumerate(neighbors)
-            neighbors[ii] = neighbortowards(htree, node, shift(neighb))
+function Accesses(OH::OrientedHubbardTree)
+    position = Dict(v => i for (i, v) in enumerate(OH.boundary))
+    return Accesses(armtable(OH.adj), OH.onezero, position, Dict())
+end
+
+# The first binary digit of the angle of the ray at the access (v, nb, ccw): the region of v off the
+# boundary, or the region of the arm towards nb if that arm leaves the boundary. For an arm along the
+# boundary, the counterclockwise side of the arm back towards β is on the right (region 0) and the
+# counterclockwise side of the arm towards -β on the left (region 1); the clockwise sides are opposite.
+function accessdigit(A::Accesses, (v, nb, ccw))
+    A.onezero[v] === nothing || return A.onezero[v]
+    A.onezero[nb] === nothing || return A.onezero[nb]
+    towardsbeta = A.position[nb] < A.position[v]
+    return Digit{2}(towardsbeta == ccw ? 0 : 1)
+end
+
+# The access of f(v) that f maps the access (v, nb, ccw) to; f preserves orientation.
+imageaccess(A::Accesses, (v, nb, ccw)) = (shift(v), imagearm(A.arms, v, nb), ccw)
+
+# The binary expansion of the angle of the ray at an access. Follow the access forward, recording
+# digits, until it reaches an access whose angle is known or repeats one met on the way. In the first
+# case each angle on the way is a digit followed by the next angle; in the second the digits are the
+# expansion, periodic from the repeated access on. All accesses met are remembered.
+function accessangle!(A::Accesses, access)
+    walk = typeof(access)[]
+    digits = Digit{2}[]
+    a = access
+    while !haskey(A.angles, a) && !(a in walk)
+        push!(walk, a)
+        push!(digits, accessdigit(A, a))
+        a = imageaccess(A, a)
+    end
+    if haskey(A.angles, a)
+        angle = A.angles[a]
+        for i in reverse(eachindex(walk))
+            angle = A.angles[walk[i]] = prepend(angle, digits[i])
+        end
+    else
+        angle = BinaryExpansion(digits, findfirst(==(a), walk) - 1)
+        for w in walk
+            A.angles[w] = angle
+            angle = shift(angle)
         end
     end
-    thetas = [BinaryExpansion(digits, l) for digits in angles]
-    return thetas
+    return A.angles[access]
 end
 
 """
     criticalanglesof(H::OrientedHubbardTree)
     criticalanglesof(AIA::AngledInternalAddress)
 
-Return the binary expansion of the two external angles of the critical value of 
+Return the binary expansion of the two external angles of the critical value of
 an OrientedHubbardTree (TreesBook, Algorithm 13.6).
 
 # Examples
@@ -348,108 +279,46 @@ julia> criticalanglesof(AngledInternalAddress(6//7))
 
 See also [`AngledInternalAddress`](@ref), [`parameter`](@ref).
 """
-function criticalanglesof(OH::OrientedHubbardTree)
-    OZ = OH.onezero
-    H = OH.adj
+criticalanglesof(OH::OrientedHubbardTree) = criticalanglesof(OH, Accesses(OH))
+
+# The two rays land on either side of the arm of c1 towards c0. (c1 is an endpoint of the Hubbard
+# tree, but β or -β can be attached beyond it, and f^p need not map that second arm to itself.)
+function criticalanglesof(OH::OrientedHubbardTree, A::Accesses)
     zero = OH.criticalpoint
-    node = shift(zero)
-    boundary = OH.boundary
-
-    initialneighb = first(collect(H[node]))
-    neighb = initialneighb
-    angles = [Digit{2}[] for x in 1:2]
-    visited = []
-    while !(node in visited)
-        push!(visited, node)
-        if OZ[node] === nothing #We are on the boundary and need to use neighbor info
-            for ii in 1:2
-                if OZ[neighb] === nothing
-                    #Are we before or after the node on the boundary?
-                    nodeidx = findone(x -> x == node, boundary)
-                    neighbidx = findone(x -> x == neighb, boundary)
-                    if nodeidx > neighbidx
-                        if ii == 1
-                            push!(angles[ii], Digit{2}(0))
-                        else
-                            push!(angles[ii], Digit{2}(1))
-                        end
-                    else
-                        if ii == 1
-                            push!(angles[ii], Digit{2}(1))
-                        else
-                            push!(angles[ii], Digit{2}(0))
-                        end
-                    end
-                else
-                    push!(angles[ii], OZ[neighb])
-                end
-            end
-        else #We are not on the boundary and need no neighbor info
-            for angle in angles
-                push!(angle, OZ[node])
-            end
-        end
-        node = shift(node)
-        neighb = neighbortowards(H, node, shift(neighb))
-    end
-    thetadigits = [BinaryExpansion(digits, node.preperiod) for digits in angles]
-    return thetadigits
+    c1 = shift(zero)
+    nb = towards(A.arms, c1, zero)
+    return [accessangle!(A, (c1, nb, true)), accessangle!(A, (c1, nb, false))]
 end
-
-function angleclusters(H::OrientedHubbardTree)
-    charset = characteristicset(H)
-    allangles = allanglesof(H)
-    anglegroups = [allangles[branch] for branch in charset]
-    return anglegroups
-end
-
 
 function criticalanglesof(aia::AngledInternalAddress)
-    OH = OrientedHubbardTree(aia)
-    return criticalanglesof(OH)
+    return criticalanglesof(OrientedHubbardTree(aia))
 end
 
+# Angles of rays landing at each vertex. At a branch point, the ray at the access counterclockwise
+# of each arm, in the order of the arms. (A gap between two arms can hold more than one ray: for
+# 5//63, -α = B|A| has four rays but three arms in the tree. Then this is one of them.) The critical
+# orbit has the images of the two rays at c1, β has the ray 0 and -β the ray 1/2.
 function allanglesof(OH::OrientedHubbardTree)
-    #first we do the critical orbit
-    pairs = Dict()
+    A = Accesses(OH)
+    angles = Dict{KneadingSequence{2}, Vector{BinaryExpansion}}()
 
-    H = OH.adj
-    boundary = OH.boundary
-    zero = OH.criticalpoint
-    seq = shift(zero)
-
-    angles = criticalanglesof(OH)
-    while !(seq in keys(pairs))
-        push!(pairs, Pair(seq, angles))
-        seq = shift(seq)
-        angles = [shift(angle) for angle in angles]
+    v = shift(OH.criticalpoint)
+    critical = criticalanglesof(OH, A)
+    while !haskey(angles, v)
+        angles[v] = critical
+        v = shift(v)
+        critical = shift.(critical)
     end
 
-    #next we do the periodic orbits
-    for c in characteristicset(OH)
-        angles = anglesofbranch(OH, c)
-        seq = c
-        while !(seq in keys(pairs))
-            push!(pairs, Pair(seq, angles))
-            seq = shift(seq)
-            angles = [shift(angle) for angle in angles]
-        end
+    angles[BETA] = [BinaryExpansion(0 // 1)]
+    angles[MINUSBETA] = [BinaryExpansion(1 // 2)]
+
+    for (v, nbs) in OH.adj
+        haskey(angles, v) || (angles[v] = [accessangle!(A, (v, nb, true)) for nb in nbs])
     end
-
-    push!(pairs, Pair(Sequence{KneadingSymbol{2}}(KneadingSymbol{2}[KneadingSymbol{2}(2)], 0), [BinaryExpansion([Digit{2}(0)], 0)]))
-    push!(pairs, Pair(Sequence{KneadingSymbol{2}}(KneadingSymbol{2}[KneadingSymbol{2}(1), KneadingSymbol{2}(2)], 1), [BinaryExpansion([Digit{2}(1), Digit{2}(0)], 1)]))
-
-    #last we do the preperiodic branch points. This is slow!
-    for node in keys(H)
-        if !(node in keys(pairs))
-            push!(pairs, Pair(node, anglesofbranch(OH, node)))
-        end
-    end
-
-    return pairs
+    return angles
 end
 
 function allanglesof(theta::Rational)
-    OH = OrientedHubbardTree(theta)
-    return allanglesof(OH)
+    return allanglesof(OrientedHubbardTree(theta))
 end
