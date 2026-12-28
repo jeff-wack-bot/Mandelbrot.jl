@@ -25,6 +25,25 @@ function adjlist(graph)
     return (E, nodes)
 end
 
+# The connected component of the graph containing start.
+function component(graph::Dict, start)
+    C = Set{eltype(keys(graph))}([start])
+    activenodes = [start]
+    while !isempty(activenodes)
+        newactivenodes = eltype(activenodes)[]
+        for node in activenodes
+            for neighbor in graph[node]
+                if !(neighbor in C)
+                    push!(C, neighbor)
+                    push!(newactivenodes, neighbor)
+                end
+            end
+        end
+        activenodes = newactivenodes
+    end
+    return Pair(start, C)
+end
+
 function addto(graph, node, new)
     G = deepcopy(graph)
     push!(G[node], new)
@@ -45,31 +64,26 @@ function addbetween(graph, A, B, new)
     return G
 end
 
-# The arms of a tree at each vertex: arms[v][nb] is the set of vertices reached from v through its
-# neighbor nb, nb included. It is computed once per tree, so that `towards` is a lookup.
-function armtable(graph::Dict{V}) where {V}
-    return Dict{V, Dict{V, Set{V}}}(v => Dict{V, Set{V}}(nb => branch(graph, v, nb) for nb in graph[v]) for v in keys(graph))
+# The graph without `node`. The neighbor lists are new, the vertices are shared (they are never
+# mutated), so this costs one pass over the graph instead of a deepcopy of every vertex.
+function removenode(graph::Dict, node)
+    return Dict(v => filter(!=(node), neighbors) for (v, neighbors) in graph if v != node)
 end
 
-# The vertices reached from v through its neighbor nb, nb included.
-function branch(graph, v, nb)
-    seen = Set([nb])
-    stack = [nb]
-    while !isempty(stack)
-        for y in graph[pop!(stack)]
-            if y != v && !(y in seen)
-                push!(seen, y)
-                push!(stack, y)
-            end
-        end
-    end
-    return seen
+# The arms of a tree at `removed`: the connected components of the graph with that vertex removed,
+# keyed by the neighbor of `removed` in each.
+function globalarms(graph::Dict, removed)
+    cutgraph = removenode(graph, removed)
+    return Dict(component(cutgraph, neighbor) for neighbor in graph[removed])
 end
+
+# globalarms at every vertex, computed once per tree, so that `towards` is a lookup.
+armtable(graph::Dict) = Dict(v => globalarms(graph, v) for v in keys(graph))
 
 # The neighbor of v on the path from v to target.
 function towards(arms, v, target)
-    for (nb, beyond) in arms[v]
-        target in beyond && return nb
+    for (neighbor, beyond) in arms[v]
+        target in beyond && return neighbor
     end
     return error("$target is not in the tree, or it is $v")
 end
