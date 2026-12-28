@@ -209,7 +209,7 @@ end
 # and the angles computed so far. An access (v, nb, ccw) is where a ray lands at v next to the arm
 # towards nb, on its counterclockwise side if ccw and on its clockwise side otherwise.
 struct Accesses
-    arms::Dict{KneadingSequence{2}, Dict{KneadingSequence{2}, Set{KneadingSequence{2}}}}
+    arms::Dict{KneadingSequence{2}, Dict{KneadingSequence{2}, Set{KneadingSequence{2}}}}  # armtable
     onezero::Dict{KneadingSequence{2}, Union{Nothing, Digit{2}}}
     position::Dict{KneadingSequence{2}, Int}
     angles::Dict{Tuple{KneadingSequence{2}, KneadingSequence{2}, Bool}, BinaryExpansion}
